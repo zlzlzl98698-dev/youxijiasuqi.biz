@@ -1,0 +1,198 @@
+---
+---
+
+<section class="obs-panel p-5 sm:p-6 space-y-5 border-teal-500/25" id="cost-calculator-widget">
+  <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-800">
+    <div>
+      <div class="text-[10px] font-mono uppercase tracking-wider text-teal-400">Interactive Cost & Multiplier Lab</div>
+      <h2 class="text-lg font-bold text-slate-100 mt-0.5">流量倍率、有效成本与年付盈亏平衡计算器</h2>
+      <p class="text-xs text-slate-400 mt-1">
+        本地纯公式计算，不采集任何隐私或虚构报价：一键算清「节点倍率缩水」「浪费比例」以及「游戏加速器买包月还是按小时暂停划算」。
+      </p>
+    </div>
+    <div class="flex gap-1.5 text-xs">
+      <button type="button" id="calc-tab-traffic" class="px-3 py-1.5 rounded-md font-semibold bg-sky-400 text-slate-950">
+        跨境流量套餐精算
+      </button>
+      <button type="button" id="calc-tab-acc" class="px-3 py-1.5 rounded-md font-semibold bg-slate-900 border border-slate-700 text-slate-300">
+        游戏加速器包月 vs 时长
+      </button>
+    </div>
+  </div>
+
+  <!-- Mode 1: Cross-Border Traffic & Multiplier -->
+  <div id="calc-panel-traffic" class="space-y-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div>
+        <label for="calc-price" class="block font-mono text-[11px] text-slate-400 mb-1">套餐实付总价（元）</label>
+        <input id="calc-price" type="number" min="1" step="1" value="25" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-slate-100" />
+      </div>
+      <div>
+        <label for="calc-months" class="block font-mono text-[11px] text-slate-400 mb-1">周期长度（月数 / 一次性填 1）</label>
+        <input id="calc-months" type="number" min="1" step="1" value="1" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-slate-100" />
+      </div>
+      <div>
+        <label for="calc-quota" class="block font-mono text-[11px] text-slate-400 mb-1">标称流量配额（GB/周期）</label>
+        <input id="calc-quota" type="number" min="1" step="10" value="200" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-slate-100" />
+      </div>
+      <div>
+        <label for="calc-mult" class="block font-mono text-[11px] text-slate-400 mb-1">常用节点倍率（如 1 / 2 / 3）</label>
+        <input id="calc-mult" type="number" min="0.1" step="0.5" value="1" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-slate-100" />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+      <div>
+        <label for="calc-real-use" class="block font-mono text-[11px] text-slate-400 mb-1">你周期内实际只用掉多少真实流量？（GB）</label>
+        <input id="calc-real-use" type="number" min="1" step="5" value="60" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-slate-100" />
+      </div>
+      <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-3 flex items-center text-[11px] text-slate-400">
+        提示：若实际用量 × 节点倍率 &gt; 标称配额，意味着当期流量将被提前耗尽，需调高档位或改用规则直连分流。
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div class="rounded-lg bg-slate-950/90 border border-slate-800 p-3">
+        <div class="text-[10px] font-mono text-slate-500">折算月均实付</div>
+        <div id="res-monthly-eq" class="text-lg font-mono font-bold text-sky-300 mt-1">¥25.00/月</div>
+      </div>
+      <div class="rounded-lg bg-slate-950/90 border border-slate-800 p-3">
+        <div class="text-[10px] font-mono text-slate-500">倍率折算有效上限</div>
+        <div id="res-eff-cap" class="text-lg font-mono font-bold text-teal-300 mt-1">200.0 GB</div>
+      </div>
+      <div class="rounded-lg bg-slate-950/90 border border-slate-800 p-3">
+        <div class="text-[10px] font-mono text-slate-500">有效每 100GB 成本</div>
+        <div id="res-cost-100g" class="text-lg font-mono font-bold text-amber-300 mt-1">¥41.67</div>
+      </div>
+      <div class="rounded-lg bg-slate-950/90 border border-slate-800 p-3">
+        <div class="text-[10px] font-mono text-slate-500">配额利用与盈余</div>
+        <div id="res-util" class="text-sm font-mono font-bold text-slate-200 mt-1">利用 30%（冗余 70%）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mode 2: Game Accelerator Monthly vs Pauseable Hourly & Annual Break-Even -->
+  <div id="calc-panel-acc" class="hidden space-y-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div>
+        <label for="acc-monthly-price" class="block font-mono text-[11px] text-slate-400 mb-1">加速器包月价（元/月）</label>
+        <input id="acc-monthly-price" type="number" min="1" step="1" value="30" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-slate-100" />
+      </div>
+      <div>
+        <label for="acc-yearly-price" class="block font-mono text-[11px] text-slate-400 mb-1">加速器包年价（元/年）</label>
+        <input id="acc-yearly-price" type="number" min="1" step="10" value="210" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-slate-100" />
+      </div>
+      <div>
+        <label for="acc-hourly-rate" class="block font-mono text-[11px] text-slate-400 mb-1">可暂停时长包折算（元/小时）</label>
+        <input id="acc-hourly-rate" type="number" min="0.01" step="0.02" value="0.15" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-slate-100" />
+      </div>
+      <div>
+        <label for="acc-weekly-hours" class="block font-mono text-[11px] text-slate-400 mb-1">每周外服联机时长（小时/周）</label>
+        <input id="acc-weekly-hours" type="number" min="1" step="1" value="8" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-slate-100" />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+      <div class="rounded-lg bg-slate-950/90 border border-slate-800 p-3">
+        <div class="text-[10px] font-mono text-slate-500">按你当前周时长折算月支出（小时包）</div>
+        <div id="acc-res-hourly-mo" class="text-lg font-mono font-bold text-teal-300 mt-1">¥5.14/月</div>
+      </div>
+      <div class="rounded-lg bg-slate-950/90 border border-slate-800 p-3">
+        <div class="text-[10px] font-mono text-slate-500">年卡回本至少需要活跃月数</div>
+        <div id="acc-res-breakeven" class="text-lg font-mono font-bold text-amber-300 mt-1">7.0 个月/年</div>
+      </div>
+      <div class="rounded-lg bg-slate-950/90 border border-slate-800 p-3">
+        <div class="text-[10px] font-mono text-slate-500">决策建议</div>
+        <div id="acc-res-verdict" class="text-xs font-semibold text-sky-300 mt-1 leading-snug">优选可暂停时长包（较包月省 ¥24.86/月）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabTraffic = document.getElementById('calc-tab-traffic');
+  const tabAcc = document.getElementById('calc-tab-acc');
+  const panelTraffic = document.getElementById('calc-panel-traffic');
+  const panelAcc = document.getElementById('calc-panel-acc');
+
+  tabTraffic?.addEventListener('click', () => {
+    panelTraffic?.classList.remove('hidden');
+    panelAcc?.classList.add('hidden');
+    tabTraffic.className = 'px-3 py-1.5 rounded-md font-semibold bg-sky-400 text-slate-950';
+    if (tabAcc) tabAcc.className = 'px-3 py-1.5 rounded-md font-semibold bg-slate-900 border border-slate-700 text-slate-300';
+  });
+  tabAcc?.addEventListener('click', () => {
+    panelAcc?.classList.remove('hidden');
+    panelTraffic?.classList.add('hidden');
+    tabAcc.className = 'px-3 py-1.5 rounded-md font-semibold bg-sky-400 text-slate-950';
+    if (tabTraffic) tabTraffic.className = 'px-3 py-1.5 rounded-md font-semibold bg-slate-900 border border-slate-700 text-slate-300';
+  });
+
+  function updateTrafficCalc() {
+    const price = Math.max(0.01, Number((document.getElementById('calc-price') as HTMLInputElement)?.value || 25));
+    const months = Math.max(1, Number((document.getElementById('calc-months') as HTMLInputElement)?.value || 1));
+    const quota = Math.max(1, Number((document.getElementById('calc-quota') as HTMLInputElement)?.value || 200));
+    const mult = Math.max(0.1, Number((document.getElementById('calc-mult') as HTMLInputElement)?.value || 1));
+    const realUse = Math.max(0.1, Number((document.getElementById('calc-real-use') as HTMLInputElement)?.value || 60));
+
+    const effCap = quota / mult;
+    const billedUse = realUse * mult;
+    const usedQuotaRatio = billedUse / quota;
+    const effectiveGb = Math.min(effCap, realUse);
+    const costPer100g = (price / effectiveGb) * 100;
+
+    const elMonthly = document.getElementById('res-monthly-eq');
+    const elEffCap = document.getElementById('res-eff-cap');
+    const elCost100 = document.getElementById('res-cost-100g');
+    const elUtil = document.getElementById('res-util');
+
+    if (elMonthly) elMonthly.textContent = `¥${(price / months).toFixed(2)}/月`;
+    if (elEffCap) elEffCap.textContent = `${effCap.toFixed(1)} GB`;
+    if (elCost100) elCost100.textContent = `¥${costPer100g.toFixed(2)}`;
+    if (elUtil) {
+      if (usedQuotaRatio > 1) {
+        elUtil.textContent = `超额 ${(usedQuotaRatio * 100).toFixed(0)}%（流量不够用）`;
+        elUtil.className = 'text-sm font-mono font-bold text-rose-400 mt-1';
+      } else {
+        const pct = Math.round(usedQuotaRatio * 100);
+        elUtil.textContent = `利用 ${pct}%（冗余 ${100 - pct}%）`;
+        elUtil.className = 'text-sm font-mono font-bold text-slate-200 mt-1';
+      }
+    }
+  }
+
+  function updateAccCalc() {
+    const mo = Math.max(1, Number((document.getElementById('acc-monthly-price') as HTMLInputElement)?.value || 30));
+    const yr = Math.max(1, Number((document.getElementById('acc-yearly-price') as HTMLInputElement)?.value || 210));
+    const hrRate = Math.max(0.01, Number((document.getElementById('acc-hourly-rate') as HTMLInputElement)?.value || 0.15));
+    const wkHrs = Math.max(1, Number((document.getElementById('acc-weekly-hours') as HTMLInputElement)?.value || 8));
+
+    const moHourlyCost = wkHrs * 4.33 * hrRate;
+    const breakEvenMonths = yr / mo;
+
+    const elHrMo = document.getElementById('acc-res-hourly-mo');
+    const elBE = document.getElementById('acc-res-breakeven');
+    const elVer = document.getElementById('acc-res-verdict');
+
+    if (elHrMo) elHrMo.textContent = `¥${moHourlyCost.toFixed(2)}/月`;
+    if (elBE) elBE.textContent = `${breakEvenMonths.toFixed(1)} 个月/年`;
+    if (elVer) {
+      if (moHourlyCost < mo * 0.85) {
+        elVer.textContent = `优选可暂停时长包（较包月省 ¥${(mo - moHourlyCost).toFixed(2)}/月，记得退出游戏暂停）`;
+      } else if (moHourlyCost <= yr / 12) {
+        elVer.textContent = '高频玩家且玩满半年以上才评估包年；首次务必先包月实测';
+      } else {
+        elVer.textContent = `高强度玩家直接选包月（¥${mo}）更省心；连续稳用 1 月后再看年卡（≥${Math.ceil(breakEvenMonths)} 月回本）`;
+      }
+    }
+  }
+
+  ['calc-price', 'calc-months', 'calc-quota', 'calc-mult', 'calc-real-use'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', updateTrafficCalc);
+  });
+  ['acc-monthly-price', 'acc-yearly-price', 'acc-hourly-rate', 'acc-weekly-hours'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', updateAccCalc);
+  });
+  updateTrafficCalc();
+  updateAccCalc();
+</script>

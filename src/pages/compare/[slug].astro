@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import StatusBadge from '../../components/ui/StatusBadge.astro';
+import FAQAccordion from '../../components/ui/FAQAccordion.astro';
+import { BRAND_COMPARISONS, getBrandSummary } from '../../data/brand-comparisons';
+import { formatInline } from '../../utils/formatInline';
+
+export async function getStaticPaths() {
+  return BRAND_COMPARISONS.map((cmp) => ({
+    params: { slug: cmp.slug },
+    props: { cmp },
+  }));
+}
+
+const { cmp } = Astro.props;
+const relatedBrands = cmp.brandSlugs.map((s) => getBrandSummary(s)).filter(Boolean);
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '品牌横向对比中心', href: '/compare/' },
+  { name: cmp.primaryKeyword, href: `/compare/${cmp.slug}/` },
+];
+---
+
+<BaseLayout
+  title={cmp.seoTitle}
+  headline={cmp.title}
+  description={cmp.seoDescription}
+  pageType="article"
+  publishedTime="2026-11-29"
+  modifiedTime={cmp.updatedAt}
+  breadcrumbs={breadcrumbs}
+  faq={cmp.faq}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <Breadcrumb items={breadcrumbs} />
+
+    <header class="obs-panel obs-grid p-6 sm:p-8 space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="/compare/" class="font-mono text-xs px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-teal-300">
+          HEAD-TO-HEAD · 实证横评
+        </a>
+        <StatusBadge status="review" />
+        <span class="font-mono text-xs text-slate-400">核心词：{cmp.primaryKeyword}</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-50 tracking-tight">{cmp.title}</h1>
+      <div data-compare-answer class="rounded-lg bg-sky-500/8 border border-sky-500/30 p-4 space-y-1.5">
+        <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400">Answer-First · 简明比较结论</div>
+        <p class="text-sm text-slate-100 leading-relaxed" set:html={formatInline(cmp.directAnswer)} />
+      </div>
+    </header>
+
+    <!-- Same-Metric Core Table -->
+    <section data-compare-body class="obs-panel p-5 sm:p-7 space-y-6">
+      <div class="space-y-3">
+        <h2 class="text-lg font-bold text-slate-100">一、同口径核心参数对照表</h2>
+        <div class="overflow-x-auto rounded-lg border border-slate-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-950 border-b border-slate-800 text-slate-300">
+                <th class="py-3 px-4 font-mono">对比维度</th>
+                <th class="py-3 px-4 text-sky-300">{cmp.leftHeader}</th>
+                <th class="py-3 px-4 text-teal-300">{cmp.rightHeader}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70">
+              {cmp.comparisonRows.map((row) => (
+                <tr class="hover:bg-slate-900/50">
+                  <td class="py-3 px-4 font-semibold text-slate-200 whitespace-nowrap">{row.metric}</td>
+                  <td class="py-3 px-4 text-slate-300 leading-relaxed" set:html={formatInline(row.left)} />
+                  <td class="py-3 px-4 text-slate-300 leading-relaxed" set:html={formatInline(row.right)} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-lg font-bold text-slate-100">二、价格与流量成本深度比较</h2>
+        {cmp.pricingAnalysis.map((p) => (
+          <p class="text-sm text-slate-300 leading-relaxed" set:html={formatInline(p)} />
+        ))}
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-lg font-bold text-slate-100">三、线路资料与客户端生态差异</h2>
+        {cmp.routeAndClientAnalysis.map((p) => (
+          <p class="text-sm text-slate-300 leading-relaxed" set:html={formatInline(p)} />
+        ))}
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-lg font-bold text-slate-100">四、不同使用场景与人群怎么选？</h2>
+        <div class="space-y-2.5">
+          {cmp.scenarioMatrix.map((sc) => (
+            <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+              <div class="space-y-1">
+                <div class="text-sm font-bold text-slate-100">{sc.scenario}</div>
+                <p class="text-xs text-slate-400 leading-relaxed">{sc.reason}</p>
+              </div>
+              <span class="text-xs font-mono px-2.5 py-1 rounded bg-sky-500/12 border border-sky-500/35 text-sky-300 shrink-0 self-start">
+                优先：{sc.winner}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="rounded-lg bg-amber-500/8 border border-amber-500/30 p-4 space-y-2">
+        <h2 class="text-sm font-bold text-amber-300">五、资料与测试边界限制声明</h2>
+        <ul class="list-disc pl-5 text-xs text-slate-300 space-y-1.5 leading-relaxed">
+          {cmp.limitations.map((lim) => <li>{lim}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Dual Entry Handoff: Reviews + Commercial Pages -->
+    <section class="obs-panel p-5 sm:p-6 space-y-4">
+      <h2 class="text-lg font-bold text-slate-100">六、进入涉及品牌的独立评测与商业详情页</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {relatedBrands.map((b) => b && (
+          <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-4 space-y-3" style={`border-top: 2px solid ${b.accentColor};`}>
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-base font-bold text-slate-100">{b.name}（{b.englishName}）</div>
+              <StatusBadge status={b.dataStatus} />
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">{b.summary}</p>
+            <div class="flex flex-wrap gap-3 text-xs pt-2 border-t border-slate-800/80">
+              <a href={`/reviews/${b.slug}/`} data-track-event="review_click" class="px-3 py-1.5 rounded bg-sky-500/15 border border-sky-500/35 text-sky-300 font-semibold hover:bg-sky-500/25">
+                阅读 {b.name} 独立评测 →
+              </a>
+              <a href={`/network-services/${b.slug}/`} data-track-event="pricing_view" class="px-3 py-1.5 rounded bg-slate-900 border border-slate-700 text-slate-200 hover:border-sky-400/50">
+                查看套餐与注册入口 →
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <FAQAccordion items={cmp.faq} title={`${cmp.primaryKeyword} 常见对比问题（${cmp.faq.length} 问）`} />
+  </div>
+</BaseLayout>

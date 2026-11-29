@@ -1,0 +1,303 @@
+import type { SecondaryTopicData } from './types';
+
+export const CLIENTS_L2: SecondaryTopicData[] = [
+  {
+    section: 'clients',
+    slug: 'windows',
+    seoTitle: 'Windows 代理客户端推荐与安全下载（8 款）：Clash Verge Rev / v2rayN / FlClash 对比',
+    seoDescription: '汇总 Windows 电脑端 8 款第三方代理客户端：横向对比 Mihomo、Xray 与 sing-box 内核，提供官方 GitHub 下载核验、TUN 服务模式配置与 Mihomo Party 维护提醒。',
+    h1: 'Windows 电脑代理客户端专题（8 款对比与安全指南）',
+    topicType: '桌面客户端选型与安全型',
+    primaryKeyword: 'Windows 代理客户端',
+    longTailKeywords: ['Clash Verge Rev 下载', 'v2rayN 下载', '电脑代理软件推荐'],
+    searchIntent: '为 Windows 电脑选出安全活跃的代理客户端',
+    keywordBoundary: '本页聚焦 Windows 平台 8 款代理软件横评与安全安装；每款软件详细操作步骤见对应独立详情页，一级总览见 /clients/。',
+    directAnswer: 'Windows 平台优先从维护活跃、仓库可核实的开源客户端中按订阅格式二选一：使用标准 Clash YAML 订阅并看重规则覆写与 TUN 模式，首选 **Clash Verge Rev** 或界面极简的 **FlClash**；使用多协议单节点（VLESS-Reality / Hysteria 2）或需切换 Xray/sing-box 核心，首选 **v2rayN**；新手全自动多格式选 **Hiddify / Karing**。Mihomo Party 须单独核实维护状态，不宜未经核实列为首选。',
+    sections: [
+      {
+        id: 'win-client-matrix',
+        heading: '一、Windows 8 款客户端核心定位与内核速查',
+        paragraphs: ['第三方代理客户端本身不含线路，也不是专用游戏加速器。按你的订阅与技术基础对号入座：'],
+        table: {
+          headers: ['客户端名称', '核心引擎', '最适合场景', '核实状态提醒'],
+          rows: [
+            ['Clash Verge Rev', 'Mihomo (Clash.Meta)', 'Clash 订阅主力、精细覆写、TUN 服务模式', '活跃开源（GitHub Releases）'],
+            ['v2rayN', 'Xray / sing-box 多核', '多协议测试、VLESS-Reality、自定义路由', '活跃开源（需匹配 .NET 运行时）'],
+            ['FlClash', 'Mihomo (Clash.Meta)', '偏好简洁现代 UI、与安卓手机界面统一', '活跃跨平台开源项目'],
+            ['Hiddify / Karing', 'sing-box', '新手免折腾、兼容多订阅格式与自动选点', '活跃跨平台项目'],
+            ['Clash Nyanpasu / Clash Mi', '多核 / Mihomo', '脚本合并配置增强 / 轻量全平台 Clash', '按官方 GitHub 核验发行版'],
+            ['Mihomo Party', 'Mihomo', '历史教程参考与存量配置迁移', '需单独核实最新仓库维护状态'],
+          ],
+        },
+      },
+      {
+        id: 'win-safety-tips',
+        heading: '二、Windows 安装与防冲突三条铁律',
+        paragraphs: ['避免 90% 的 Windows 客户端启动失败与断网报错：'],
+        bullets: [
+          '绝不通过百度/搜索引擎置顶的“中文官网下载站”下载安装包，只认准每款软件档案页提供的官方 GitHub 仓库；',
+          '开启 TUN 虚拟网卡模式前须先在软件内安装“服务模式（Service Mode）”，且游玩竞技游戏开游戏加速器前务必关闭代理 TUN；',
+          '若强制结束软件导致浏览器全断网，打开 Windows 设置 → 网络和 Internet → 代理，手动关闭残留的 127.0.0.1 代理开关即可恢复。',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { title: 'Clash Verge Rev 完整安装教程', href: '/clients/clash-verge-rev/', note: 'Windows 最受欢迎的 Mihomo 图形客户端配置步骤。' },
+      { title: 'v2rayN 多核心客户端教程', href: '/clients/v2rayn/', note: 'Xray 与 sing-box 双核心协议管理指南。' },
+      { title: '游戏加速器与 VPN/代理区别', href: '/accelerators/game-accelerator-vs-vpn/', note: '厘清代理软件为何不能直接等同于游戏加速器。' },
+    ],
+    backlogTopics: [
+      { title: 'Windows Clash Verge Rev 服务模式安装失败与权限排错', keyword: 'Clash Verge 服务模式失败', intent: '故障排查', priority: 'P1' },
+      { title: 'v2rayN 升级核心后无法启动（.NET 缺失与目录权限修复）', keyword: 'v2rayN 打不开怎么办', intent: '故障排查', priority: 'P1' },
+    ],
+    faq: [
+      { q: '以前的 Clash for Windows (CFW) 还能继续下载使用吗？', a: '原项目早已归档删库停更，网络上流传的所谓“CFW 最新版”极易被植入木马，强烈建议直接迁移至维护活跃的 Clash Verge Rev 或 FlClash。' },
+      { q: 'Windows 选 x64 还是 arm64 安装包？', a: '绝大多数 Intel/AMD 处理器台式机与笔记本选 x64 (amd64)；仅高通骁龙 ARM 架构 Windows 笔记本选 arm64。' },
+      { q: '为什么安装 v2rayN 解压后双击没反应？', a: '常见原因一是缺少官方要求的 .NET 桌面运行时，二是解压到了受权限限制的 C 盘系统目录或含特殊字符路径。' },
+    ],
+    dataNote: '清单与安全提示严格承接 source-materials/第三方代理客户端.txt 原始核查记录。',
+    updatedAt: '2026-11-29',
+  },
+  {
+    section: 'clients',
+    slug: 'android',
+    seoTitle: 'Android 安卓代理客户端推荐（8 款）：v2rayNG / FlClash / Hiddify 及安全警示',
+    seoDescription: '整理 Android 安卓端 8 款第三方代理客户端下载与选型：推荐 v2rayNG、FlClash、Hiddify 与 Karing，并重点警示 NekoBox 第三方 Google Play 风险。',
+    h1: 'Android 安卓代理客户端专题（8 款与安全警示）',
+    topicType: '安卓选型与安全防骗型',
+    primaryKeyword: 'Android 代理客户端',
+    longTailKeywords: ['v2rayNG 下载', '安卓 Clash 客户端', 'NekoBox Google Play 警告'],
+    searchIntent: '安全挑选并安装安卓端代理软件',
+    keywordBoundary: '本页聚焦安卓 8 款代理软件对比与 APK 安全架构选择；安卓手游网络调优归口 /platforms/android/。',
+    directAnswer: 'Android 端优先推荐维护活跃、协议跟进快的 **v2rayNG**（Xray 生态轻快首选）、**FlClash**（Mihomo 规则简洁首选）、**Hiddify** 与 **Karing**（sing-box 新手多格式首选）。特别高危提醒：严禁从 Google Play 下载 **NekoBox**（官方已警告同名 Play 版本被第三方控制）！',
+    sections: [
+      {
+        id: 'android-apk-arch',
+        heading: '一、GitHub 下载安卓 APK 怎么选对 CPU 架构',
+        paragraphs: ['打开 GitHub Releases 看到五六个 APK 文件不知下哪个？只需认准一条规律：'],
+        bullets: [
+          'arm64-v8a：99% 现代 64 位安卓手机与平板的首选（体积小、性能最佳）；',
+          'armeabi-v7a：仅限非常老旧的 32 位百元机或古董平板；',
+          'universal：全架构通用整合包，不确定架构时可直接选它，仅体积稍大。',
+        ],
+      },
+      {
+        id: 'android-per-app',
+        heading: '二、善用“分应用代理”隔离国产 App 与手游',
+        paragraphs: [
+          '安卓端 v2rayNG、FlClash、Clash Meta for Android 等均支持强大的分应用代理（Per-App Proxy）。建议将网银 App、本地生活软件以及无需代理的国服游戏加入“绕过代理”名单，既省电省流量，又彻底避免支付风控或游戏延迟升高。',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { title: 'v2rayNG 安卓下载与配置教程', href: '/clients/v2rayng/', note: '安卓端装机量最大的 Xray 开源客户端设置步骤。' },
+      { title: 'FlClash 跨平台客户端教程', href: '/clients/flclash/', note: '电脑与安卓界面统一的 Mihomo 客户端。' },
+      { title: 'NekoBox 安全风险警示档案', href: '/clients/nekobox/', note: '查阅官方维护资源受限与 Google Play 第三方接管警告。' },
+    ],
+    backlogTopics: [
+      { title: 'v2rayNG 与 FlClash 分应用代理白名单配置实战教程', keyword: '安卓分应用代理怎么设', intent: '配置教程', priority: 'P1' },
+    ],
+    faq: [
+      { q: '安装从 GitHub 下载的开源 APK 时，手机弹窗提示“风险应用/未备案”怎么办？', a: '国产手机应用商店安全管家常对所有非本机商店来源的 APK 弹出通用风险拦截。前提是你已亲自核实下载网址确实为官方 GitHub 仓库 Releases，再按系统纯净模式指引放行。' },
+      { q: '老版本 Clash for Android (CFA) 还能继续用吗？', a: '原 CFA 早已停更，不支持 VLESS-Reality 与 Hysteria 2 等现代协议，请平滑迁移至 Clash Meta for Android、FlClash 或 Clash Mi。' },
+      { q: '安卓手机玩游戏时同时挂着 v2rayNG，为什么切后台就断网？', a: '国产系统激进省电会杀掉后台 VPNService，必须在应用电池管理中设为“无限制”并在最近任务视图加锁。' },
+    ],
+    dataNote: '严格保留原始核查素材中的 NekoBox Google Play 安全警示，所有链接直指官方 GitHub / 文档。',
+    updatedAt: '2026-11-29',
+  },
+  {
+    section: 'clients',
+    slug: 'ios',
+    seoTitle: 'iPhone / iPad (iOS) 代理客户端专题（11 款）：Shadowrocket / Stash / Surge 对比与付费说明',
+    seoDescription: '全面盘点 iOS 11 款代理软件：区分付费买断（Shadowrocket/Stash/Quantumult X/Surge 5）与免费/内购选项（Karing/Clash Mi/Hiddify/Streisand），附防锁机安全提醒。',
+    h1: 'iPhone / iPad (iOS) 代理客户端专题（11 款）',
+    topicType: '苹果生态工具对比型',
+    primaryKeyword: 'iOS 代理客户端',
+    longTailKeywords: ['Shadowrocket 小火箭', 'Stash 教程', 'iPhone 免费代理软件'],
+    searchIntent: '对比 iOS 端付费与免费代理软件并安全获取',
+    keywordBoundary: '本页聚焦 iOS/iPadOS 11 款客户端功能与收费对比；iPhone 游戏网络设置归口 /platforms/ios/。',
+    directAnswer: 'iPhone / iPad 代理软件并非全免费：综合性价比与新手普及度最高的是买断制 **Shadowrocket（小火箭）**；习惯 Clash 策略组选 **Stash** 或 **Clash Mi**；高阶脚本与调试选 **Quantumult X** 或 **Surge 5**；希望先免费试手多格式订阅可考察 **Karing / Hiddify / Streisand**。实际售价与上架以所属地区 App Store 为准，严禁在系统 iCloud 登录陌生共享账号！',
+    sections: [
+      {
+        id: 'ios-paid-vs-free',
+        heading: '一、iOS 11 款客户端付费层级与适用定位',
+        paragraphs: ['按功能复杂度与常见商店收费模式快速分流：'],
+        table: {
+          headers: ['客户端', '常见收费属性（以实区 App Store 为准）', '核心特色与适用人群'],
+          rows: [
+            ['Shadowrocket（小火箭）', '付费买断', '全协议支持、生态教程最多、大众综合首选'],
+            ['Stash', '付费应用', '原生兼容 Clash YAML 策略组与覆写，电脑用 Clash 首选'],
+            ['Quantumult X（圈 X）', '付费应用', '请求重写、JS 脚本与自定义 DNS，偏进阶玩家'],
+            ['Surge 5', '高阶商业付费 / 内购', '开发者与网络工程师级抓包与深度策略套件'],
+            ['Karing / Clash Mi / Hiddify / sing-box / Streisand', '免费 / 部分含内购', '支持现代 VLESS/Hysteria 2 等协议的轻量与跨平台选项'],
+            ['Potatso / OneClick', '基础免费/内购', '偏早期基础协议（SS/VMess/Trojan），不支持部分最新协议'],
+          ],
+        },
+      },
+      {
+        id: 'ios-id-security',
+        heading: '二、苹果账号下载安全铁律（严防恶意锁机）',
+        paragraphs: [
+          '非国区 App Store 获取软件时，**绝对不要在 iPhone 的“设置 → 顶部 Apple ID (iCloud)”登录任何网购或免费共享账号**！一旦对方远程开启“查找我的 iPhone”锁定设备，你的手机将彻底变砖被勒索。务必只使用本人独立合规注册账号，并仅在 App Store 应用商店内切换下载。',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { title: 'Shadowrocket（小火箭）配置教程', href: '/clients/shadowrocket/', note: '订阅导入、全局路由选“配置”与连通性测试步骤。' },
+      { title: 'Stash 与 Clash Mi 独立档案', href: '/clients/stash/', note: '适合习惯 Clash 规则配置的苹果用户。' },
+      { title: 'iPhone 游戏网络设置指南', href: '/platforms/iphone-game-network-settings/', note: '排查 iOS 联机切网与 iCloud 占网问题。' },
+    ],
+    backlogTopics: [
+      { title: 'Shadowrocket vs Stash vs Quantumult X 深度功能与协议支持横评', keyword: '小火箭 Stash 圈X 区别', intent: '深度对比', priority: 'P1' },
+    ],
+    faq: [
+      { q: '为什么我在国区 App Store 搜不到 Shadowrocket 和 Stash？', a: '该类网络代理工具依商店区域合规政策未在国区上架，仅在美区等海外 App Store 区域可见。' },
+      { q: '买了 Shadowrocket 之后，里面自带节点可以直接上网吗？', a: '不自带任何节点！App Store 里支付的费用仅是购买客户端软件本身，节点订阅需要另行从合规网络服务商获取或自建。' },
+      { q: '用光速云等支持 VLESS 的服务，能用 Potatso 吗？', a: '不能。Potatso 仅覆盖 Shadowsocks/SSR/SOCKS5 等传统协议，VLESS 节点请选用 Shadowrocket、Stash、Karing、Hiddify 或 Clash Mi。' },
+    ],
+    dataNote: '收费与上架提醒严格依据素材核实编写，具体售价请以所属地区 App Store 实时展示为准。',
+    updatedAt: '2026-11-29',
+  },
+  {
+    section: 'clients',
+    slug: 'macos',
+    seoTitle: 'macOS 苹果电脑代理客户端专题（9 款）：Apple Silicon vs Intel 架构选包指南',
+    seoDescription: '汇总 macOS 平台 9 款代理客户端（Clash Verge Rev、FlClash、v2rayN、Surge Mac、sing-box 等），详解 M 系列芯片与 Intel 安装包区别。',
+    h1: 'macOS 苹果电脑代理客户端专题（9 款）',
+    topicType: '桌面客户端选型型',
+    primaryKeyword: 'macOS 代理客户端',
+    longTailKeywords: ['Mac Clash Verge 下载', 'Apple Silicon 代理软件', 'Surge Mac'],
+    searchIntent: '为 Mac 选对匹配芯片架构的代理客户端',
+    keywordBoundary: '本页聚焦 macOS 9 款代理软件与架构选包；Mac 游戏与 AWDL 网络调优归口 /platforms/macos/。',
+    directAnswer: 'macOS 端开源主力推荐 **Clash Verge Rev**、**FlClash**、**v2rayN** 与 **Hiddify/Karing**；苹果生态开发者及需要专业抓包或充当局域网增强网关的进阶用户可选商业套件 **Surge Mac**。下载 DMG 安装包时务必核清 **Apple Silicon (M1–M4 选 aarch64/arm64)** 与 **Intel (选 x64/x86_64)**，避免下错架构报错。',
+    sections: [
+      {
+        id: 'mac-arch-check',
+        heading: '一、三秒确认你的 Mac 芯片架构，永不下错包',
+        paragraphs: ['点击屏幕左上角苹果图标 →“关于本机”查看处理器/芯片一行：'],
+        bullets: [
+          '显示 Apple M1 / M2 / M3 / M4（含 Pro/Max/Ultra）→ 下载文件名含 `aarch64` 或 `arm64` 的 DMG 包；',
+          '显示 Intel Core i5 / i7 / i9 → 下载文件名含 `x64` 或 `x86_64` 的 DMG 包；',
+          '若开源软件无苹果公证导致首次双击提示“已损坏无法打开”，在核验官方仓库来源无误后，按项目官方文档通过 `xattr` 解除系统隔离属性即可。',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { title: 'Clash Verge Rev 安装与配置教程', href: '/clients/clash-verge-rev/', note: '含 macOS Intel / Apple Silicon 安装要点。' },
+      { title: 'Surge Mac 专业网络套件档案', href: '/clients/surge/', note: '了解 Surge Mac 网关接管与抓包调试能力。' },
+      { title: 'macOS 网络优化专题', href: '/platforms/macos/', note: '设置千兆有线优先级与关闭 AWDL 干扰。' },
+    ],
+    backlogTopics: [
+      { title: 'macOS 安装开源代理客户端提示“无法验证开发者/已损坏”安全核验与处理', keyword: 'Mac Clash 已损坏修复', intent: '排错教程', priority: 'P1' },
+    ],
+    faq: [
+      { q: 'Mac 上开启 TUN 模式为什么总是弹出输入开机密码？', a: '因为创建虚拟网卡（utun）与接管系统路由表需要 macOS 管理员（root）权限，授权安装后台辅助服务后即可免重复输密。' },
+      { q: 'Clash Verge Rev 和 Surge Mac 值得花大钱买 Surge Mac 吗？', a: '普通查资料、用 AI 工具和日常分流，免费开源的 Clash Verge Rev / FlClash 已绰绰有余；仅网络工程师、iOS/Web 抓包开发者或需要 Ponte/网关调试的资深用户才有必要购买 Surge Mac。' },
+      { q: '为什么退出 Mac 代理客户端后，终端（Terminal）里 git clone 还是连不上？', a: '检查 `~/.zshrc` 里是否手写或残留了 `http_proxy` / `all_proxy` 环境变量，清掉或执行 `unset all_proxy http_proxy https_proxy` 即可。' },
+    ],
+    dataNote: '覆盖全部 9 款 macOS 客户端原始清单，并强调 Apple Silicon / Intel 架构区分。',
+    updatedAt: '2026-11-29',
+  },
+  {
+    section: 'clients',
+    slug: 'linux',
+    seoTitle: 'Linux 代理客户端专题（9 款）：DEB / RPM / AppImage 选包与 v2rayA 无头服务器方案',
+    seoDescription: '面向 Ubuntu、Debian、Fedora、Arch 与无桌面 Linux 服务器的 9 款代理客户端指南，对比桌面 GUI 客户端与 v2rayA WebUI 透明代理。',
+    h1: 'Linux 代理客户端专题（9 款 · 桌面与服务器）',
+    topicType: 'Linux 发行版与服务器工具型',
+    primaryKeyword: 'Linux 代理客户端',
+    longTailKeywords: ['Ubuntu 代理客户端', 'Linux Clash Verge', 'v2rayA 透明代理'],
+    searchIntent: '为 Linux 桌面或无桌面服务器选型并部署客户端',
+    keywordBoundary: '本页聚焦 Linux 发行版包格式与无头服务方案；OpenWrt 嵌入式路由器归口 /clients/openwrt/。',
+    directAnswer: 'Linux 选客户端按有无图形桌面一分为二：**有桌面环境（Ubuntu / Fedora / Arch Desktop）**首选 **Clash Verge Rev**、**FlClash** 或 **v2rayN**，按发行版选对应 DEB / RPM / AppImage 安装包；**无桌面 Linux 服务器/开发机**首选提供浏览器 Web 管理界面的 **v2rayA** 或命令行原生 **sing-box**。',
+    sections: [
+      {
+        id: 'linux-pkg-types',
+        heading: '一、Linux 三种常见安装包格式快速匹配',
+        paragraphs: ['在 GitHub Releases 页面按你的发行版选择正确格式：'],
+        bullets: [
+          '.deb 安装包：适用于 Ubuntu、Debian、Linux Mint、Deepin、Pop!_OS（用 `sudo apt install ./xxx.deb` 安装）；',
+          '.rpm 安装包：适用于 Fedora、RHEL、CentOS Stream、openSUSE；',
+          '.AppImage 便携包：几乎全发行版通用，赋予可执行权限 `chmod +x` 即可运行（Ubuntu 22.04+ 需确认已安装 `libfuse2`）。',
+        ],
+      },
+      {
+        id: 'linux-headless',
+        heading: '二、无桌面 Linux 服务器部署透明代理的安全底线',
+        paragraphs: [
+          '在远程 SSH 管理的 Linux 主机部署 v2rayA 或 sing-box 透明代理会改写 iptables/nftables 防火墙规则。**操作前务必先将 SSH 22 端口与本地管理网段列入直连白名单**，并预留控制台/VNC 应急入口，防止一条错误规则把自己锁在服务器门外。',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { title: 'v2rayA WebUI 客户端档案', href: '/clients/v2raya/', note: '无桌面 Linux 主机与网关透明代理安装步骤。' },
+      { title: 'sing-box 官方内核与客户端档案', href: '/clients/sing-box/', note: '适合追求极致低内存开销的 Linux 服务器原生 JSON 部署。' },
+    ],
+    backlogTopics: [
+      { title: 'Ubuntu 24.04 配置 Clash Verge Rev TUN 模式与 systemd 权限指南', keyword: 'Ubuntu Clash TUN 配置', intent: '教程操作', priority: 'P2' },
+    ],
+    faq: [
+      { q: 'Linux 下为什么浏览器能走代理，终端 apt / docker / curl 却不走？', a: '因为 Linux 命令行工具默认读取环境变量（HTTP_PROXY/HTTPS_PROXY）而非桌面系统代理设置，需手动 export 代理变量，或开启客户端 TUN/透明代理模式。' },
+      { q: 'Docker 拉镜像慢可以用 v2rayA 吗？', a: '可以，或者在 `/etc/systemd/system/docker.service.d/http-proxy.conf` 中单独为 Docker Daemon 配置本地代理端口，不影响宿主机其他服务。' },
+      { q: 'ARM 开发板（如树莓派、香橙派）能用桌面版客户端吗？', a: '需确认下载 arm64 (aarch64) 架构构建包；无桌面树莓派建议直接跑 v2rayA 或原生 sing-box 服务，资源占用极低。' },
+    ],
+    dataNote: '覆盖全部 9 款 Linux 客户端，强调 DEB/RPM/AppImage 与无头服务器场景区分。',
+    updatedAt: '2026-11-29',
+  },
+  {
+    section: 'clients',
+    slug: 'openwrt',
+    seoTitle: 'OpenWrt / 软路由代理客户端专题（5 款）：OpenClash / PassWall2 / Nikki / HomeProxy 选型',
+    seoDescription: '软路由与 OpenWrt 游戏网络配置核心资料库：对比 OpenClash、PassWall2、Nikki（需 24.10+）、HomeProxy 与 v2rayA，附防火墙 fw3/fw4 兼容与主机 NAT 避坑。',
+    h1: 'OpenWrt / 软路由代理客户端专题（5 款）',
+    topicType: '路由固件与透明代理选型型',
+    primaryKeyword: 'OpenWrt 游戏网络配置',
+    longTailKeywords: ['OpenClash 配置', 'PassWall2 教程', 'Nikki OpenWrt 24.10', 'HomeProxy'],
+    searchIntent: '按 OpenWrt 固件版本与主机需求选对软路由插件',
+    keywordBoundary: '本页聚焦 OpenWrt 5 款透明代理插件的固件兼容性与选型；具体每款插件安装步骤见独立详情页，主机 NAT 原理见 /network-tech/nat-qos/。',
+    directAnswer: 'OpenWrt 软路由选插件必须先查固件版本与防火墙后端（fw3 iptables vs fw4 nftables）：需要完整 Clash 策略组选 **OpenClash**；硬件性能有限、只需按设备 IP/MAC 精细分流选 **PassWall2**；新版 ImmortalWrt/fw4 + sing-box 选 **HomeProxy**；固件已升级至 **OpenWrt 24.10 及以上**可评估现代简洁的 **Nikki**。严禁同时启用两个透明代理插件！',
+    sections: [
+      {
+        id: 'openwrt-matrix',
+        heading: '一、OpenWrt 5 款软路由客户端固件兼容与选型对比',
+        paragraphs: ['路由器刷错包或插件混开极易导致全屋断网，安装前务必先对照下表：'],
+        table: {
+          headers: ['插件名称', '核心引擎', '固件与防火墙要求', '适用玩家与注意事项'],
+          rows: [
+            ['OpenClash', 'Mihomo', '兼容 fw3 与 fw4（依赖 dnsmasq-full 等）', '生态最全；游戏主机建议注意 Fake-IP 对 STUN/NAT 的影响'],
+            ['PassWall2', 'Xray / sing-box', '兼容主流 OpenWrt 架构', '按设备 MAC/IP 控制极方便，可只让主机/特定设备走代理'],
+            ['Nikki', 'Mihomo', '硬性要求 OpenWrt 24.10 及以上 (nftables)', '架构现代简洁，旧版 21.02/22.03/23.05 固件不兼容'],
+            ['HomeProxy', 'sing-box', '面向 ImmortalWrt / OpenWrt fw4 (nftables)', '界面贴合新版 LuCI，强依赖匹配版本 sing-box 包'],
+            ['v2rayA', 'Xray / v2ray', '部分 Linux 网关与高配软路由', '独立 WebUI 端口管理，适合熟悉 Linux 网关用户'],
+          ],
+        },
+      },
+      {
+        id: 'openwrt-game-tips',
+        heading: '二、用软路由给 PS5 / Switch 联机的三条保命经验',
+        paragraphs: ['给客厅游戏主机配置透明代理时，比普通翻墙多三道坎：'],
+        bullets: [
+          '务必先做单设备 MAC 白名单测试，确认稳定再扩展到全屋设备，不要一上来就全网接管；',
+          '排查节点 UDP 转发能力：若所连代理节点是 UDP Unknown 或 Restricted，主机依然会掉回 NAT D/Type 3；',
+          '软路由最大隐藏红利其实是开启 SQM（CAKE 算法）消除全家并发下载引发的 Bufferbloat 缓冲膨胀，哪怕直连也能显著稳 Ping。',
+        ],
+      },
+    ],
+    relatedLinks: [
+      { title: 'OpenClash 详细安装与主机避坑档案', href: '/clients/openclash/', note: 'Fake-IP vs Redir-Host 与主机 UDP 分流要点。' },
+      { title: 'Nikki (OpenWrt 24.10+) 档案', href: '/clients/nikki/', note: '核对 24.10+ 版本命令与 nftables 透明代理说明。' },
+      { title: '主机游戏网络优化专题', href: '/accelerators/console/', note: '对比软路由插件与专用硬件加速盒的长期成本。' },
+    ],
+    backlogTopics: [
+      { title: 'OpenWrt 主路由 vs 旁路由拓扑对游戏主机延迟与 NAT 的实测对比', keyword: '旁路由打游戏延迟', intent: '拓扑对比', priority: 'P1' },
+      { title: 'OpenWrt SQM (CAKE) 消除家庭 Bufferbloat 缓冲膨胀保姆级配置', keyword: 'OpenWrt SQM 游戏设置', intent: '教程操作', priority: 'P1' },
+    ],
+    faq: [
+      { q: '为什么我在 OpenWrt 同时装了 OpenClash 和 PassWall2，打开后全屋没网了？', a: '两个透明代理插件都会抢占 DNS 53 端口与防火墙流量劫持链，同时开启必然冲突断网。同一台路由器只允许启用其中一款，其余彻底停用或卸载。' },
+      { q: '几十块钱的百元二手硬路由刷 OpenWrt 跑软路由插件够用吗？', a: '低配 MIPS/低频 ARM 硬路由在开启 Mihomo/sing-box 加密转发时 CPU 极易跑满 100%，引发剧烈游戏抖动。千兆宽带与游戏并发建议选择主流多核 ARM（如 MT7981/MT7986）或 x86 软路由。' },
+      { q: '怎么查看我当前 OpenWrt 固件能不能装 Nikki？', a: 'SSH 登录路由器执行 `cat /etc/openwrt_release`，确认版本号 ≥ 24.10 且包管理器与 CPU 架构匹配官方发布要求。' },
+    ],
+    dataNote: '严格保留 Nikki 要求 OpenWrt 24.10+ 及架构/防火墙核验提醒。',
+    updatedAt: '2026-11-29',
+  },
+];

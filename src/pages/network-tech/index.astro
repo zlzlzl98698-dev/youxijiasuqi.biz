@@ -1,0 +1,20 @@
+---
+import SectionHubLayout from '../../layouts/SectionHubLayout.astro';
+import NetworkTopology from '../../components/charts/NetworkTopology.astro';
+import { getNavSection } from '../../data/navigation';
+import { getSectionArticles, getPillarEntry } from '../../utils/content';
+
+const section = getNavSection('network-tech')!;
+const articles = await getSectionArticles('network-tech');
+const pillar = await getPillarEntry('network-tech');
+---
+
+<SectionHubLayout section={section} articles={articles} pillar={pillar}>
+  <NetworkTopology
+    title="BGP / CN2 / IEPL / IPLC 跨境传输架构技术对比示意"
+    dataStatus="Vendor Data"
+    routeLabel="专线 / 多线 BGP 骨干段"
+    protocolLabel="路由封装分层"
+    caption="线路名称仅说明网络传输架构层级，不构成任何商家的实际游戏性能承诺。请结合本地实测与晚高峰 P95 抖动验证。"
+  />
+</SectionHubLayout>

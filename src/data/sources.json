@@ -1,0 +1,53 @@
+{
+  "lastAudited": "2026-11-29",
+  "sources": [
+    {
+      "id": "src-guangsuyun-doc",
+      "title": "主推光速云品牌信息.txt",
+      "type": "vendor-material",
+      "path": "source-materials/主推光速云品牌信息.txt",
+      "recordedDate": "2026-11-29",
+      "notes": "含光速云 2020 年运营资料、IEPL/IPLC 套餐结构、优惠码 AMM、推广链接及 59GB/69GB 冲突记录。"
+    },
+    {
+      "id": "src-brand-list",
+      "title": "推广机场品牌清单.txt",
+      "type": "vendor-material",
+      "path": "source-materials/推广机场品牌清单.txt",
+      "recordedDate": "2026-10-19 / 2026-08-09",
+      "notes": "扫描全文件 1257 行，提取 32 家去重跨境网络服务品牌、套餐、推广链接及历史补充记录，审计并标记所有链接与优惠码冲突。"
+    },
+    {
+      "id": "src-clients",
+      "title": "第三方代理客户端.txt",
+      "type": "reference-material",
+      "path": "source-materials/第三方代理客户端.txt",
+      "recordedDate": "2026-11-29",
+      "notes": "六大操作系统共 24 款客户端分类、内核与安全/维护提醒（含 NekoBox Google Play 警告、Mihomo Party 维护状态与 Nikki OpenWrt 24.10+ 要求）。"
+    },
+    {
+      "id": "src-speedtest-v2",
+      "title": "机场测速实测资料包_2026-08-11_发布整理版_V2.zip",
+      "type": "measured-evidence",
+      "path": "source-materials/speedtest-pack/",
+      "recordedDate": "2026-08-11",
+      "notes": "16 家清单测速 PNG（SHA-256 已登记）+ 附带微风与无忧链接图片，按 Measured Data + review-required 管理。"
+    },
+    {
+      "id": "src-gsy-miaoko",
+      "title": "光速云测试图解锁图（5张 MiaoKo 截图）",
+      "type": "measured-evidence",
+      "path": "source-materials/guangsuyun-images/",
+      "recordedDate": "2026-08-19",
+      "notes": "涵盖长沙电信/广西移动/河北联通 2Gbps SS 普通测速与珠海联通 9Gbps VLESS 流媒体/单线程测速。"
+    },
+    {
+      "id": "src-chart-style",
+      "title": "机场品牌图表样式.txt",
+      "type": "design-spec",
+      "path": "source-materials/机场品牌图表样式.txt",
+      "recordedDate": "2026-11-29",
+      "notes": "Dark Network Observatory + Infrastructure Dashboard + Performance Monitoring Report 视觉语言规范。"
+    }
+  ]
+}

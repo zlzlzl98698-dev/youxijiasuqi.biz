@@ -1,0 +1,570 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import StatusBadge from '../../components/ui/StatusBadge.astro';
+import NetworkTopology from '../../components/charts/NetworkTopology.astro';
+import PerformanceReport from '../../components/charts/PerformanceReport.astro';
+import UnlockMatrix from '../../components/charts/UnlockMatrix.astro';
+import AffiliateCTA from '../../components/brands/AffiliateCTA.astro';
+import BrandDirectory from '../../components/brands/BrandDirectory.astro';
+import PricingDatabase from '../../components/pricing/PricingDatabase.astro';
+import FAQAccordion from '../../components/ui/FAQAccordion.astro';
+import SecondaryTopicBody from '../../components/sections/SecondaryTopicBody.astro';
+import { getNavSection } from '../../data/navigation';
+import { getSecondaryTopic } from '../../data/secondary-topics';
+import { formatInline } from '../../utils/formatInline';
+import brandsData from '../../data/brands.json';
+import acceleratorsData from '../../data/accelerators.json';
+import testsData from '../../data/tests.json';
+import clientsData from '../../data/clients.json';
+
+export async function getStaticPaths() {
+  const section = getNavSection('network-services')!;
+  const otherBrands = brandsData.filter((b) => b.slug !== 'guangsuyun');
+
+  return [
+    ...section.subcategories.map((sub) => ({
+      params: { slug: sub.slug },
+      props: { kind: 'sub' as const, sub },
+    })),
+    ...otherBrands.map((brand) => ({
+      params: { slug: brand.slug },
+      props: { kind: 'brand' as const, brand },
+    })),
+  ];
+}
+
+const section = getNavSection('network-services')!;
+const props = Astro.props;
+
+const billingLabels: Record<string, string> = {
+  monthly: '月付',
+  quarterly: '季付',
+  annual: '年付',
+  'one-time': '一次性不限时',
+};
+---
+
+{props.kind === 'sub' ? (
+  (() => {
+    const sub = props.sub;
+    const topic = getSecondaryTopic('network-services', sub.slug);
+    const breadcrumbs = [
+      { name: '首页', href: '/' },
+      { name: section.title, href: section.href },
+      { name: sub.title, href: `/network-services/${sub.slug}/` },
+    ];
+    const conflictBrands = brandsData.filter((b) => b.conflicts.length > 0 || b.missingFields.length > 0);
+    const itemListEntries =
+      sub.slug === 'game-accelerators'
+        ? acceleratorsData.map((acc) => ({ name: acc.name, url: `/network-services/game-accelerators/#${acc.slug}` }))
+        : brandsData.slice(0, 12).map((b) => ({ name: b.name, url: `/network-services/${b.slug}/` }));
+    return (
+      <BaseLayout
+        title={topic ? topic.seoTitle : `${sub.title} — ${section.title}`}
+        description={topic ? topic.seoDescription : sub.description}
+        pageType="collection"
+        modifiedTime={topic?.updatedAt}
+        breadcrumbs={breadcrumbs}
+        faq={topic?.faq}
+        itemList={itemListEntries}
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+          <Breadcrumb items={breadcrumbs} />
+
+          <section class="obs-panel obs-grid p-6 sm:p-8 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="/network-services/" class="font-mono text-xs px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-sky-300">
+                10 · 网络服务品牌库与风险
+              </a>
+              <StatusBadge status={sub.contentSystem} />
+              {topic && (
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-teal-500/10 border border-teal-500/30 text-teal-300">
+                  {topic.topicType}
+                </span>
+              )}
+              <span class="font-mono text-xs text-slate-400">目标主词：{topic ? topic.primaryKeyword : sub.primaryKeyword}</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-50">{topic ? topic.h1 : sub.title}</h1>
+            <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">{sub.description}</p>
+            {topic && (
+              <div data-secondary-answer class="rounded-lg bg-sky-500/8 border border-sky-500/30 p-4 space-y-1.5">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400">Answer-First 核心结论</div>
+                <p class="text-sm text-slate-100 leading-relaxed" set:html={formatInline(topic.directAnswer)} />
+              </div>
+            )}
+          </section>
+
+          {/* 1. Dedicated Game Accelerators Subcategory */}
+          {sub.slug === 'game-accelerators' && (
+            <div class="space-y-5">
+              <div class="rounded-lg bg-emerald-500/8 border border-emerald-500/30 p-4 text-xs text-slate-300">
+                <strong class="text-emerald-300">独立产品分类声明：</strong>本页仅收录专用游戏加速器产品，与跨境网络服务（机场）彻底隔离。下列档案记录厂商公开功能与计费模式，受控对照实测完成前均标注 Not Tested，不编造实时定价或评分。
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {acceleratorsData.map((acc) => (
+                  <article id={acc.slug} class="obs-panel p-5 space-y-4" style={`border-top: 3px solid ${acc.accentColor};`}>
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <h2 class="text-lg font-bold text-slate-100">{acc.name}</h2>
+                        <div class="text-[11px] font-mono text-slate-400">{acc.englishName} · {acc.operator}</div>
+                      </div>
+                      <StatusBadge status={acc.gameTestStatus} />
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">{acc.summary}</p>
+                    <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-3 text-xs space-y-1">
+                      <div><strong class="text-sky-300">计费结构：</strong>{acc.billingModel}</div>
+                      <div><strong class="text-teal-300">支持平台：</strong>{acc.platforms.join(' / ')}</div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                      <div>
+                        <div class="font-semibold text-emerald-300 mb-1">特点与适用</div>
+                        <ul class="list-disc pl-4 text-slate-400 space-y-1">
+                          {acc.pros.map((x) => <li>{x}</li>)}
+                        </ul>
+                      </div>
+                      <div>
+                        <div class="font-semibold text-amber-300 mb-1">局限与注意</div>
+                        <ul class="list-disc pl-4 text-slate-400 space-y-1">
+                          {acc.cons.map((x) => <li>{x}</li>)}
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+                      <span class="font-mono text-[10px] text-slate-500">核实日期：{acc.lastVerifiedDate}</span>
+                      <a href={acc.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="text-sky-400 font-semibold hover:underline">
+                        访问官方公开主页 ↗
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 2. Database / Cross-Border / Reviews / Alternatives / Selection Guide */}
+          {['database', 'cross-border', 'reviews', 'alternatives', 'selection-guide'].includes(sub.slug) && (
+            <BrandDirectory title={`${sub.title}（全部 ${brandsData.length} 家跨境服务独立档案）`} showFeaturedHighlight={true} />
+          )}
+
+          {/* 3. Price Compare */}
+          {sub.slug === 'price-compare' && <PricingDatabase initialProductType="all" initialCycle="all" />}
+
+          {/* 4. Routes Comparison Table */}
+          {sub.slug === 'routes' && (
+            <section class="obs-panel p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-base font-bold text-slate-100">全部 32 家品牌声明线路、协议与客户端支持对照表（Vendor Data）</h2>
+                <StatusBadge status="Vendor Data" />
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-950 border-b border-slate-800 text-slate-400 font-mono">
+                      <th class="py-2.5 px-3">品牌</th>
+                      <th class="py-2.5 px-3">声明线路类型</th>
+                      <th class="py-2.5 px-3">协议记录</th>
+                      <th class="py-2.5 px-3">客户端开放度</th>
+                      <th class="py-2.5 px-3">实测截图</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/70">
+                    {brandsData.map((b) => (
+                      <tr class="hover:bg-slate-900/50">
+                        <td class="py-2.5 px-3 font-semibold whitespace-nowrap">
+                          <a href={`/network-services/${b.slug}/`} class="text-sky-300 hover:underline">{b.name}</a>
+                        </td>
+                        <td class="py-2.5 px-3 text-slate-300">{b.routeTypes.join(' · ')}</td>
+                        <td class="py-2.5 px-3 font-mono text-slate-400">{b.protocols.join(' / ')}</td>
+                        <td class="py-2.5 px-3 text-slate-400">{b.clientSupport.label}</td>
+                        <td class="py-2.5 px-3 font-mono">{b.speedtestAssetSlug ? '有 (08-11)' : '无'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* 5. Risks & Conflicts Audit Center */}
+          {sub.slug === 'risks' && (
+            <section class="space-y-5">
+              <div class="rounded-xl bg-rose-500/8 border border-rose-500/35 p-5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <strong class="text-rose-300">风险与冲突审计原则：</strong>
+                凡原始资料中出现同一品牌不同推广代码、不同优惠码、不同流量额度或缺失当期套餐/实测截图的，本站一律保留全部原始记录并公开警示，绝不私自篡改或静默覆盖。
+              </div>
+              <div class="space-y-4">
+                {conflictBrands.map((b) => (
+                  <article class="obs-panel p-5 space-y-3" style={`border-left: 3px solid ${b.conflicts.length > 0 ? '#F43F5E' : '#F59E0B'};`}>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h2 class="text-base font-bold text-slate-100">
+                        <a href={`/network-services/${b.slug}/`} class="hover:text-sky-300">{b.name}（{b.slug}） →</a>
+                      </h2>
+                      <StatusBadge status={b.dataStatus} />
+                    </div>
+                    {b.conflicts.length > 0 && (
+                      <div class="space-y-2">
+                        {b.conflicts.map((c) => (
+                          <div class="rounded-md bg-rose-950/35 border border-rose-500/25 p-3 text-xs space-y-1">
+                            <div class="font-bold text-rose-300">冲突字段：{c.field}</div>
+                            <div class="text-slate-300">记录 A：{c.recordA}</div>
+                            <div class="text-slate-300">记录 B：{c.recordB}</div>
+                            <div class="text-amber-300">处理：{c.resolution}</div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {b.missingFields.length > 0 && (
+                      <div class="text-xs text-slate-400">
+                        <span class="font-mono text-amber-300">待核实缺口：</span>{b.missingFields.join('；')}
+                      </div>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section class="obs-panel p-5 space-y-3">
+            <h2 class="text-sm font-bold text-slate-200">{section.title} · 同级二级专题</h2>
+            <div class="flex flex-wrap gap-2">
+              {section.subcategories.map((sc) => (
+                <a
+                  href={`/network-services/${sc.slug}/`}
+                  class:list={[
+                    'px-3 py-1.5 rounded-md text-xs border transition-colors',
+                    sc.slug === sub.slug
+                      ? 'bg-sky-500/15 border-sky-500/40 text-sky-300 font-semibold'
+                      : 'bg-slate-950/75 border-slate-800 text-slate-300 hover:border-sky-500/40 hover:text-sky-300',
+                  ]}
+                >
+                  {sc.title}
+                </a>
+              ))}
+            </div>
+          </section>
+
+          {topic && <SecondaryTopicBody topic={topic} />}
+        </div>
+      </BaseLayout>
+    );
+  })()
+) : (
+  (() => {
+    const brand = props.brand;
+    const speedtestAsset = brand.speedtestAssetSlug
+      ? testsData.crossBorderSpeedtestBatch.assets.find((a) => a.brandSlug === brand.speedtestAssetSlug)
+      : null;
+    const recommendedClients = clientsData.filter((c) => (brand.clientSupport.recommendedClients as string[]).includes(c.slug));
+    const peerBrands = brandsData
+      .filter((b) => b.slug !== brand.slug)
+      .sort((a, b) => {
+        const pA = a.pricingSummary.lowestMonthlyPrice ?? a.pricingSummary.lowestAnnualMonthlyEq ?? 50;
+        const pB = b.pricingSummary.lowestMonthlyPrice ?? b.pricingSummary.lowestAnnualMonthlyEq ?? 50;
+        const pSelf = brand.pricingSummary.lowestMonthlyPrice ?? brand.pricingSummary.lowestAnnualMonthlyEq ?? 20;
+        return Math.abs(pA - pSelf) - Math.abs(pB - pSelf);
+      })
+      .slice(0, 4);
+
+    const breadcrumbs = [
+      { name: '首页', href: '/' },
+      { name: '网络服务品牌库与风险', href: '/network-services/' },
+      { name: '跨境网络服务档案', href: '/network-services/cross-border/' },
+      { name: `${brand.name}档案与深度分析`, href: `/network-services/${brand.slug}/` },
+    ];
+
+    const isDataSparse = brand.plans.length <= 1 || brand.dataStatus === 'Historical Data' || !speedtestAsset;
+    return (
+      <BaseLayout
+        title={`${brand.name}（${brand.englishName}）套餐价格、线路资料、实测状态与深度分析`}
+        headline={`${brand.name}（${brand.englishName}）— 独立品牌档案与评测分析`}
+        description={`${brand.name} 独立品牌档案：${brand.summary} 查看完整套餐价目、实测状态、资料冲突、客户端兼容性与游戏适配边界。`}
+        pageType="article"
+        publishedTime="2026-11-29"
+        modifiedTime={brand.lastUpdatedDate}
+        breadcrumbs={breadcrumbs}
+        faq={brand.faq}
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+          <Breadcrumb items={breadcrumbs} />
+
+          {/* Brand Header */}
+          <header class="obs-panel p-6 sm:p-8 space-y-5" style={`border-top: 3px solid ${brand.accentColor};`}>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">
+                {brand.category}
+              </span>
+              <StatusBadge status={brand.dataStatus} />
+              <StatusBadge status="Not Tested" />
+            </div>
+
+            <div class="space-y-2">
+              <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-50 tracking-tight">
+                {brand.name}（{brand.englishName}）— 独立品牌档案与评测分析
+              </h1>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-4xl">{brand.summary}</p>
+            </div>
+
+            {/* Answer-First Unique Angle */}
+            <div data-brand-answer class="rounded-lg bg-sky-500/8 border border-sky-500/30 p-4 space-y-1.5">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400">Answer-First · 核心定位与差异化结论</div>
+              <p class="text-sm text-slate-100 leading-relaxed">{brand.uniqueAngle}</p>
+            </div>
+
+            {/* Key Facts Grid */}
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3">
+                <div class="text-slate-500 font-mono text-[10px]">FOUNDED / RECORD</div>
+                <div class="text-slate-100 font-mono font-bold mt-1">{brand.foundedYear}</div>
+              </div>
+              <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3">
+                <div class="text-slate-500 font-mono text-[10px]">MONTHLY / ANNUAL EQ</div>
+                <div class="text-sky-300 font-mono font-bold mt-1">
+                  {brand.pricingSummary.lowestMonthlyPrice !== null ? `¥${brand.pricingSummary.lowestMonthlyPrice}/月` : '无常规月付记录'}
+                  {brand.pricingSummary.lowestAnnualMonthlyEq !== null ? ` · ≈¥${brand.pricingSummary.lowestAnnualMonthlyEq}/月(年折)` : ''}
+                </div>
+              </div>
+              <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3">
+                <div class="text-slate-500 font-mono text-[10px]">COUPON CODE</div>
+                <div class="text-amber-300 font-mono font-bold mt-1">{brand.coupons.map((c) => c.code).join(' / ')}</div>
+              </div>
+              <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3">
+                <div class="text-slate-500 font-mono text-[10px]">CLIENT MODE</div>
+                <div class="text-slate-200 font-medium mt-1 line-clamp-2">{brand.clientSupport.label}</div>
+              </div>
+            </div>
+
+            <AffiliateCTA slug={brand.slug} accentColor={brand.accentColor} />
+
+            <div class="flex flex-wrap items-center gap-3 pt-1 text-xs">
+              <a href={`/reviews/${brand.slug}/`} data-track-event="review_click" class="px-3.5 py-2 rounded-lg bg-slate-900 border border-sky-500/40 text-sky-300 font-semibold hover:bg-sky-500/10 transition-colors">
+                阅读 {brand.name} 独立深度评测（优缺点与人群建议） →
+              </a>
+              <a href="/compare/" data-track-event="comparison_click" class="px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-400/50 transition-colors">
+                前往品牌横向对比中心 →
+              </a>
+            </div>
+          </header>
+
+          {/* Conflicts Block (if any) */}
+          {brand.conflicts.length > 0 && (
+            <section class="rounded-xl border border-rose-500/40 bg-rose-500/8 p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-rose-200">资料冲突审计告警（Conflict）</h2>
+                <StatusBadge status="Conflict" />
+              </div>
+              {brand.conflicts.map((c) => (
+                <div class="rounded-lg bg-slate-950/80 border border-rose-500/25 p-3.5 text-xs space-y-1">
+                  <div class="font-bold text-rose-300">{c.field}</div>
+                  <div class="text-slate-300">• 记录 A：{c.recordA}</div>
+                  <div class="text-slate-300">• 记录 B：{c.recordB}</div>
+                  <div class="text-amber-300">→ 审计处理：{c.resolution}</div>
+                </div>
+              ))}
+            </section>
+          )}
+
+          {/* Pricing Table */}
+          <section class="obs-panel p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+              <div>
+                <h2 class="text-lg font-bold text-slate-100">{brand.name} 套餐与价格记录（{brand.plans.length} 档）</h2>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  优惠码记录：{brand.coupons.map((c) => `${c.code}（${c.rule}）`).join('；')} · 支付方式：{brand.paymentMethods.join(' / ')}
+                </p>
+              </div>
+              <StatusBadge status={brand.dataStatus} />
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950 border-b border-slate-800 text-slate-400 font-mono">
+                    <th class="py-2.5 px-3">套餐名称</th>
+                    <th class="py-2.5 px-3">计费周期</th>
+                    <th class="py-2.5 px-3">实际支付</th>
+                    <th class="py-2.5 px-3">折算月均</th>
+                    <th class="py-2.5 px-3">流量与重置</th>
+                    <th class="py-2.5 px-3">备注</th>
+                    <th class="py-2.5 px-3">状态</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/70">
+                  {brand.plans.map((p) => (
+                    <tr class="hover:bg-slate-900/50">
+                      <td class="py-2.5 px-3 font-semibold text-slate-100">{p.name}</td>
+                      <td class="py-2.5 px-3 font-mono text-slate-300">{billingLabels[p.billingCycle] || p.billingCycle}</td>
+                      <td class="py-2.5 px-3 font-mono font-bold text-slate-100">¥{p.price}</td>
+                      <td class="py-2.5 px-3 font-mono text-sky-300">
+                        {p.billingCycle === 'annual' ? `≈¥${(p.price / 12).toFixed(2)}/月（年付折算）` : p.billingCycle === 'monthly' ? `¥${p.price}/月` : '—'}
+                      </td>
+                      <td class="py-2.5 px-3">
+                        <span class="font-mono text-slate-200">{p.quota > 0 ? `${p.quota}${p.unit}` : '待核实'}</span>
+                        <span class="block text-[11px] text-slate-400">{p.resetCycle}</span>
+                      </td>
+                      <td class="py-2.5 px-3 text-slate-400">{p.note || '—'}</td>
+                      <td class="py-2.5 px-3"><StatusBadge status={p.status} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Route Topology */}
+          <NetworkTopology
+            title={`${brand.name} 线路架构与节点分布观察`}
+            accentColor={brand.accentColor}
+            dataStatus="Vendor Data"
+            routeLabel={brand.routeTypes[0] || '跨境中转/专线'}
+            protocolLabel={brand.protocols[0] || '待核实协议'}
+            destinationLabel={brand.nodeRegions.slice(0, 3).join('/')}
+            mode="cross-border"
+            caption={`声明线路：${brand.routeTypes.join('；')}。记录节点地区：${brand.nodeRegions.join('、')}。设备限制：${brand.deviceLimit}。所有线路架构仅属 Vendor Data 标注，不作为游戏性能证明。`}
+          />
+
+          {/* Speedtest Snapshot Evidence */}
+          <div id="speedtest-evidence" class="space-y-5">
+            <PerformanceReport
+              brandName={brand.name}
+              accentColor={brand.accentColor}
+              reportType="cross-border-snapshot"
+              dataStatus={speedtestAsset ? speedtestAsset.dataStatus : 'Not Tested'}
+              testedAt={speedtestAsset?.testedAt}
+              toolFamily={speedtestAsset?.toolFamily}
+              protocolDisplayed={speedtestAsset?.protocolDisplayed}
+              image={speedtestAsset?.image}
+              vendorRows={brand.vendorSpeedSnapshot?.rows || []}
+              vendorCondition={brand.vendorSpeedSnapshot?.condition}
+              limitations={speedtestAsset ? testsData.crossBorderSpeedtestBatch.limitations : []}
+            />
+
+            {brand.historicalMeasuredSummary && (
+              <div class="obs-panel p-5 border-indigo-500/30 space-y-2">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-bold text-indigo-300">历史实测文字摘要（2026-07 批次）</h3>
+                  <StatusBadge status="Historical Data" />
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">{brand.historicalMeasuredSummary}</p>
+              </div>
+            )}
+
+            {/* Extra images for wuyou */}
+            {brand.extraImages && brand.extraImages.length > 0 && (
+              <div class="obs-panel p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-bold text-slate-100">资料包附带参考截图（待元数据复核）</h3>
+                  <StatusBadge status="Pending Verification" />
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {brand.extraImages.map((img, i) => (
+                    <img src={img} alt={`${brand.name} 资料包附带参考图 ${i + 1}`} width={i === 0 ? 870 : 789} height="1280" loading="lazy" decoding="async" class="rounded-lg border border-slate-800 w-full h-auto" />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Game Accelerator Separation Report */}
+          <PerformanceReport
+            brandName={brand.name}
+            accentColor={brand.accentColor}
+            reportType="game-accelerator"
+            dataStatus="Not Tested"
+            gameTestNote={brand.gameAdaptationNote}
+          />
+
+          {/* AI & Streaming Matrix */}
+          <UnlockMatrix
+            brandName={brand.name}
+            dataStatus={brand.streamingMatrix.dataStatus}
+            note={brand.streamingMatrix.note}
+            ai={brand.streamingMatrix.ai}
+            media={brand.streamingMatrix.media}
+          />
+
+          {/* Client Compatibility */}
+          <section class="obs-panel p-5 space-y-3">
+            <h2 class="text-base font-bold text-slate-100">客户端支持与接入方式说明</h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">{brand.clientSupport.label}</p>
+            {recommendedClients.length > 0 ? (
+              <div class="flex flex-wrap gap-2 pt-1">
+                {recommendedClients.map((cl) => (
+                  <a href={`/clients/${cl.slug}/`} class="px-3 py-1.5 rounded-md text-xs bg-slate-950 border border-slate-800 hover:border-sky-500/40 text-sky-300">
+                    {cl.name} 教程 →
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <p class="text-xs text-amber-300">
+                注意：该品牌当前资料显示以专属客户端为主或尚未核实第三方订阅支持，若您需要 Clash / Shadowrocket / OpenWrt 通用订阅，请优先核实或评估支持双客户端的替代方案（如 <a href="/network-services/guangsuyun/" class="underline text-sky-300">光速云</a>、<a href="/network-services/yifan/" class="underline text-sky-300">一翻云</a>）。
+              </p>
+            )}
+          </section>
+
+          {/* Missing Data & Editorial Evaluation */}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <section class="obs-panel p-5 space-y-2.5 border-emerald-500/20">
+              <h2 class="text-base font-bold text-emerald-300">主要亮点（基于现有资料）</h2>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc pl-4">
+                {brand.pros.map((p) => <li>{p}</li>)}
+              </ul>
+            </section>
+            <section class="obs-panel p-5 space-y-2.5 border-rose-500/20">
+              <h2 class="text-base font-bold text-rose-300">限制、风险与资料缺口</h2>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc pl-4">
+                {brand.cons.map((c) => <li>{c}</li>)}
+                {brand.missingFields.map((m) => <li class="text-amber-300">待核实缺口：{m}</li>)}
+              </ul>
+            </section>
+            <section class="obs-panel p-5 space-y-2.5">
+              <h2 class="text-base font-bold text-slate-100">适合哪些用户</h2>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc pl-4">
+                {brand.suitableFor.map((s) => <li>{s}</li>)}
+              </ul>
+            </section>
+            <section class="obs-panel p-5 space-y-2.5">
+              <h2 class="text-base font-bold text-slate-100">不适合哪些用户</h2>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc pl-4">
+                {brand.notSuitableFor.map((s) => <li>{s}</li>)}
+              </ul>
+            </section>
+          </div>
+
+          {isDataSparse && (
+            <div class="rounded-xl bg-amber-500/8 border border-amber-500/30 p-4 text-xs text-slate-300 leading-relaxed">
+              <strong class="text-amber-300">档案成熟度说明：</strong>
+              依据本站反注水内容标准，当前对 {brand.name} 掌握的独立实测或完整套餐资料存在上述缺口，因此本页保持高密度“结构化资料档案 + 缺失审计”形态，不通过堆砌重复模板段落凑字数；待补齐完整实测与核验数据后将升级为完整长篇实测报告。
+            </div>
+          )}
+
+          {/* Similar Tier Alternatives */}
+          <section class="obs-panel p-5 space-y-3">
+            <h2 class="text-base font-bold text-slate-100">同价位与相关替代档案对比</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {peerBrands.map((pb) => (
+                <a href={`/network-services/${pb.slug}/`} class="rounded-lg bg-slate-950/75 border border-slate-800 hover:border-sky-500/40 p-3 space-y-1 transition-colors">
+                  <div class="text-sm font-bold text-slate-100">{pb.name}</div>
+                  <div class="text-[11px] font-mono text-sky-300">
+                    {pb.pricingSummary.lowestMonthlyPrice ? `¥${pb.pricingSummary.lowestMonthlyPrice}/月` : pb.pricingSummary.lowestAnnualMonthlyEq ? `≈¥${pb.pricingSummary.lowestAnnualMonthlyEq}/月` : '待核实'}
+                  </div>
+                  <div class="text-[10px] font-mono text-slate-500">{pb.dataStatus}</div>
+                </a>
+              ))}
+            </div>
+          </section>
+
+          <FAQAccordion items={brand.faq} title={`${brand.name} 常见问题`} />
+
+          <section class="obs-panel p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
+              <span>数据来源：{brand.dataSources.join(' · ')}</span>
+              <span>最后核实：{brand.lastVerifiedDate} · 更新：{brand.lastUpdatedDate}</span>
+            </div>
+            <AffiliateCTA slug={brand.slug} accentColor={brand.accentColor} />
+          </section>
+        </div>
+      </BaseLayout>
+    );
+  })()
+)}

@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/seo/Breadcrumb.astro';
+
+const breadcrumbs = [{ name: '首页', href: '/' }, { name: '联系方式与勘误反馈', href: '/contact/' }];
+---
+
+<BaseLayout
+  title="联系方式与数据勘误反馈"
+  description="联系 youxijiasuqi.biz 编辑部提交品牌价格变更、失效链接核实、冲突资料纠偏或游戏网络测试建议。"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <Breadcrumb items={breadcrumbs} />
+    <article class="obs-panel p-6 sm:p-8 obs-prose">
+      <h1>联系方式与勘误反馈</h1>
+      <p>如果您发现本站收录的套餐价格已调整、原始冲突记录（如 Firefly / 云界线推广链接、光速云轻量版流量口径）已由品牌方更新，或希望补充新的游戏网络排查主题，欢迎联系编辑部核实更正。</p>
+      <h2>联系渠道</h2>
+      <ul>
+        <li>编辑与数据勘误邮箱：<code>editorial@youxijiasuqi.biz</code></li>
+        <li>商务与合规核查邮箱：<code>compliance@youxijiasuqi.biz</code></li>
+      </ul>
+      <h2>反馈核查流程</h2>
+      <p>提交品牌价格或实测勘误时，请一并附上官方结算页截图、采集日期与测试环境说明（城市、运营商、时间段与工具版本）。经复核确认后，本站将在对应品牌档案更新记录并保留历史价格日志。</p>
+      <blockquote>注意：本站并非任何第三方游戏加速器或跨境网络服务的官方客服，无法处理订单退款、账号找回或节点工单，相关问题请联系您所购买服务商的官方客服。</blockquote>
+      <h2>不同类型反馈的处理 SLA 与提交规范</h2>
+      <ul>
+        <li><strong>套餐涨跌/下架纠偏（24–48 小时响应）</strong>：请提供品牌名称、对应套餐名称、官网实时结账截图或文字报价、优惠码适用范围。本站核验后同步更新套餐数据库并写入 <code>priceHistory</code> 历史记录。</li>
+        <li><strong>开源客户端与安全警示（优先处理）</strong>：如发现仓库迁移、项目停更（Archive）或出现高危仿冒下载站，请附带官方 GitHub Release 或发布公告链接，确认后立即更新全站客户端安全提示框。</li>
+        <li><strong><code>Conflict</code> 冲突解除核验</strong>：若您属于被标注资料冲突（如流量配额、推广链接后缀、测速归属冲突）的合作服务方，欢迎使用官方域名邮箱联系确认唯一现行口径。</li>
+        <li><strong>商业合作声明边界</strong>：本站拒绝任何付费改写实测结果、删除负面客观风险提示或隐藏 <code>Conflict</code> / <code>Not Tested</code> 标签的合作请求；所有联盟链接统一加注 <code>rel="nofollow sponsored noopener"</code>。</li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

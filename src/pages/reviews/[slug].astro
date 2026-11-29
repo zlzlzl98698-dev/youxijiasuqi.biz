@@ -1,0 +1,280 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import StatusBadge from '../../components/ui/StatusBadge.astro';
+import FAQAccordion from '../../components/ui/FAQAccordion.astro';
+import AffiliateCTA from '../../components/brands/AffiliateCTA.astro';
+import { ALL_BRAND_REVIEWS } from '../../data/brand-reviews';
+import { formatInline } from '../../utils/formatInline';
+import { SITE_CONFIG } from '../../data/navigation';
+
+export async function getStaticPaths() {
+  return ALL_BRAND_REVIEWS.map((review) => ({
+    params: { slug: review.slug },
+    props: { review },
+  }));
+}
+
+const { review } = Astro.props;
+const { brand } = review;
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '品牌独立深度评测库', href: '/reviews/' },
+  { name: `${brand.name}深度评测`, href: review.reviewUrl },
+];
+
+const billingLabels: Record<string, string> = {
+  monthly: '月付',
+  quarterly: '季付',
+  annual: '年付',
+  'one-time': '一次性不限时',
+};
+---
+
+<BaseLayout
+  title={review.seoTitle}
+  headline={review.h1}
+  description={review.seoDescription}
+  pageType="article"
+  publishedTime="2026-11-29"
+  modifiedTime={brand.lastUpdatedDate}
+  breadcrumbs={breadcrumbs}
+  faq={review.faq}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <Breadcrumb items={breadcrumbs} />
+
+    <!-- Review Header (Strictly differentiated from Commercial Detail Page) -->
+    <header class="obs-panel obs-grid p-6 sm:p-8 space-y-5" style={`border-top: 3px solid ${brand.accentColor};`}>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="/reviews/" class="font-mono text-xs px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-sky-300">
+          独立深度评测 · REVIEW
+        </a>
+        {brand.isFeaturedPartner && (
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/35 text-sky-300">
+            重点合作品牌（已披露）
+          </span>
+        )}
+        <StatusBadge status={brand.dataStatus} />
+        <StatusBadge status="Not Tested" />
+      </div>
+
+      <div class="space-y-2">
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-50 tracking-tight">{review.h1}</h1>
+        <p class="text-xs sm:text-sm font-mono text-teal-300">评测结构主轴：{review.reviewAngle}</p>
+      </div>
+
+      <!-- Answer-First Direct Review Conclusion -->
+      <div data-review-verdict class="rounded-lg bg-sky-500/8 border border-sky-500/30 p-4 space-y-1.5">
+        <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400">Answer-First · 独立评测直接结论</div>
+        <p class="text-sm text-slate-100 leading-relaxed" set:html={formatInline(review.executiveVerdict)} />
+      </div>
+
+      <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-3.5 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+        <span><strong class="text-amber-300">资料可信度边界：</strong>{review.credibilitySummary}</span>
+        <span class="font-mono text-slate-500">最后核实：{brand.lastVerifiedDate}</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 text-xs pt-1">
+        <a
+          href={review.commercialUrl}
+          data-track-event="pricing_view"
+          class="inline-flex items-center px-4 py-2 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold transition-colors"
+        >
+          查看 {brand.name} 完整套餐价格与注册入口 →
+        </a>
+        <a
+          href="/compare/"
+          data-track-event="comparison_click"
+          class="inline-flex items-center px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-400/50 text-slate-200 transition-colors"
+        >
+          对比同价位其他品牌 →
+        </a>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Review Body + Sticky Observatory Sidebar -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <!-- Mobile TOC -->
+      <details class="lg:hidden obs-panel p-4">
+        <summary class="text-sm font-bold text-sky-300 cursor-pointer flex items-center justify-between list-none">
+          <span>展开本评测目录（{review.sections.length + 3} 节）</span>
+          <span class="font-mono text-xs text-slate-400">TOC ▼</span>
+        </summary>
+        <nav aria-label="移动端评测目录" class="mt-3 pt-3 border-t border-slate-800">
+          <ul class="space-y-1.5 text-xs">
+            {review.sections.map((s) => (
+              <li><a href={`#${s.id}`} class="block py-0.5 text-slate-300 hover:text-sky-300">{s.heading}</a></li>
+            ))}
+            <li><a href="#persona-verdicts" class="block py-0.5 text-slate-300 hover:text-sky-300">分人群选购建议</a></li>
+            <li><a href="#peer-comparisons" class="block py-0.5 text-slate-300 hover:text-sky-300">同价位品牌对照</a></li>
+            <li><a href="#final-verdict" class="block py-0.5 text-slate-300 hover:text-sky-300">最终综合评价</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <!-- Main Prose -->
+      <div class="lg:col-span-8 xl:col-span-9 space-y-6 min-w-0">
+        <article data-review-body class="obs-panel p-5 sm:p-8 obs-prose">
+          {review.sections.map((sec) => (
+            <section id={sec.id} class="scroll-mt-24">
+              <h2>{sec.heading}</h2>
+              {sec.paragraphs.map((p) => <p set:html={formatInline(p)} />)}
+              {sec.bullets && sec.bullets.length > 0 && (
+                <ul>
+                  {sec.bullets.map((b) => <li set:html={formatInline(b)} />)}
+                </ul>
+              )}
+              {sec.table && (
+                <div class="overflow-x-auto my-4 rounded-lg border border-slate-800">
+                  <table class="!my-0 !block sm:!table w-full text-xs">
+                    <thead>
+                      <tr>{sec.table.headers.map((h) => <th>{h}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {sec.table.rows.map((row) => (
+                        <tr>{row.map((cell) => <td set:html={formatInline(cell)} />)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          ))}
+        </article>
+
+        <!-- Real Plan Snapshot Reference (Compact Summary linking to Commercial Page) -->
+        <section class="obs-panel p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-slate-100">{brand.name} 真实套餐摘要（共 {brand.plans.length} 档记录）</h2>
+            <a href={review.commercialUrl} data-track-event="pricing_view" class="text-xs font-semibold text-sky-400 hover:underline">
+              前往商业详情页看完整价目与优惠条件 →
+            </a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            {brand.plans.slice(0, 6).map((p) => (
+              <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-3 space-y-1">
+                <div class="font-bold text-slate-100">{p.name}</div>
+                <div class="font-mono text-sky-300 font-bold">¥{p.price} · {billingLabels[p.billingCycle] || p.billingCycle}</div>
+                <div class="text-slate-400">{p.quota > 0 ? `${p.quota}${p.unit}` : '流量待核实'} · {p.resetCycle}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- Conflict Transparency Block (if any) -->
+        {brand.conflicts.length > 0 && (
+          <section class="rounded-xl border border-rose-500/35 bg-rose-500/8 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold text-rose-200">资料冲突透明披露（{brand.conflicts.length} 项）</h2>
+              <StatusBadge status="Conflict" />
+            </div>
+            {brand.conflicts.map((c) => (
+              <div class="rounded-lg bg-slate-950/80 border border-rose-500/25 p-3 text-xs space-y-1">
+                <div class="font-bold text-rose-300">{c.field}</div>
+                <div class="text-slate-300">记录 A：{c.recordA}</div>
+                <div class="text-slate-300">记录 B：{c.recordB}</div>
+                <div class="text-amber-300">处理：{c.resolution}</div>
+              </div>
+            ))}
+          </section>
+        )}
+
+        <!-- Persona Conditional Advice -->
+        <section id="persona-verdicts" class="obs-panel p-5 sm:p-6 space-y-4 scroll-mt-24">
+          <h2 class="text-lg font-bold text-slate-100">不同使用人群的条件化选择建议</h2>
+          <div class="space-y-3">
+            {review.personaAdvice.map((pa) => (
+              <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                <div class="space-y-1">
+                  <div class="text-sm font-bold text-slate-100">{pa.persona}</div>
+                  <p class="text-xs text-slate-400 leading-relaxed">{pa.note}</p>
+                </div>
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded bg-sky-500/10 border border-sky-500/30 text-sky-300 shrink-0 self-start">
+                  {pa.verdict}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- Peer Comparisons -->
+        <section id="peer-comparisons" class="obs-panel p-5 sm:p-6 space-y-4 scroll-mt-24">
+          <h2 class="text-lg font-bold text-slate-100">同价位与相关品牌对照</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {review.peerComparisons.map((pc) => (
+              <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-4 flex flex-col justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="text-sm font-bold text-slate-100">{brand.name} vs {pc.name}</div>
+                  <p class="text-xs text-slate-400 leading-relaxed">{pc.focus}</p>
+                </div>
+                <div class="flex flex-wrap gap-3 text-xs pt-2 border-t border-slate-800/80">
+                  <a href={`/reviews/${pc.slug}/`} data-track-event="review_click" class="text-sky-400 hover:underline">
+                    看 {pc.name} 评测 →
+                  </a>
+                  {pc.compareHref && (
+                    <a href={pc.compareHref} data-track-event="comparison_click" class="text-teal-300 font-semibold hover:underline">
+                      读专项对比全文 →
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- Final Verdict + Transparent Commercial Handoff -->
+        <section id="final-verdict" class="obs-panel p-5 sm:p-6 space-y-4 border-sky-500/30 scroll-mt-24">
+          <h2 class="text-lg font-bold text-slate-100">最终综合评价与下一步行动</h2>
+          <p class="text-sm text-slate-200 leading-relaxed" set:html={formatInline(review.finalVerdict)} />
+          <div class="flex flex-wrap gap-3 text-xs pt-1">
+            <a href={review.commercialUrl} data-track-event="pricing_view" class="px-4 py-2 rounded-lg bg-slate-900 border border-sky-500/40 text-sky-300 font-semibold hover:bg-sky-500/10">
+              进入 {brand.name} 商业详情页（完整价目/优惠码/原图） →
+            </a>
+            <a href="/pricing/database/" data-track-event="pricing_view" class="px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-400/50">
+              在价格数据库中同口径比价 →
+            </a>
+          </div>
+          <AffiliateCTA slug={brand.slug} accentColor={brand.accentColor} />
+        </section>
+
+        <FAQAccordion items={review.faq} title={`${brand.name} 深度评测常见问题（${review.faq.length} 问）`} />
+      </div>
+
+      <!-- Sticky Desktop Sidebar -->
+      <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 space-y-4 lg:sticky lg:top-28">
+        <div class="obs-panel p-4">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-2.5 pb-2 border-b border-slate-800">评测目录</div>
+          <nav aria-label="桌面端评测目录">
+            <ul class="space-y-1.5 text-xs">
+              {review.sections.map((s) => (
+                <li><a href={`#${s.id}`} class="block py-0.5 text-slate-300 hover:text-sky-300 leading-snug">{s.heading}</a></li>
+              ))}
+              <li><a href="#persona-verdicts" class="block py-0.5 text-slate-300 hover:text-sky-300">分人群选购建议</a></li>
+              <li><a href="#peer-comparisons" class="block py-0.5 text-slate-300 hover:text-sky-300">同价位品牌对照</a></li>
+              <li><a href="#final-verdict" class="block py-0.5 text-slate-300 hover:text-sky-300">最终综合评价</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="obs-panel p-4 space-y-2 text-xs">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-teal-400">核心实体参数速览</div>
+          <div class="text-slate-300">成立/记录：{brand.foundedYear}</div>
+          <div class="text-slate-300">客户端：{brand.clientSupport.label}</div>
+          <div class="text-slate-300">实测原图：{review.speedtestAsset ? `有 (${review.speedtestAsset.testedAt})` : '暂无'}</div>
+          <div class="text-slate-300">游戏实测：<span class="font-mono text-amber-300">Not Tested</span></div>
+          <a href={review.commercialUrl} data-track-event="pricing_view" class="block text-center mt-2 py-2 rounded-md bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold">
+            查看商业详情与套餐 →
+          </a>
+        </div>
+
+        <div class="obs-panel p-4 space-y-1.5 text-[11px] text-slate-400">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-amber-300">核实来源与责任声明</div>
+          <p class="leading-relaxed">数据来源：{brand.dataSources.join(' · ')}。不编造未实测数值或虚构用户评分。</p>
+          <div class="font-mono text-[10px] text-slate-500 pt-1">{SITE_CONFIG.editorTeam} · {brand.lastUpdatedDate}</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

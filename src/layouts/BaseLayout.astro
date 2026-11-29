@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import SEOHead, { type Props as SEOProps } from '../components/seo/SEOHead.astro';
+import Header from '../components/navigation/Header.astro';
+import Footer from '../components/navigation/Footer.astro';
+
+export interface Props extends SEOProps {
+  pagefindIgnore?: boolean;
+}
+
+const { pagefindIgnore = false, ...seoProps } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <SEOHead {...seoProps} />
+  </head>
+  <body class="min-h-[100dvh] flex flex-col bg-[#060b14] text-slate-100 antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-sky-500 focus:text-slate-950 focus:rounded-md focus:font-semibold"
+    >
+      跳至正文内容
+    </a>
+    <Header />
+    <main id="main-content" class="flex-1" data-pagefind-body={!pagefindIgnore ? '' : undefined}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

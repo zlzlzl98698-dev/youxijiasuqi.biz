@@ -1,0 +1,164 @@
+[
+  {
+    "id": "uu-accelerator",
+    "name": "网易 UU 加速器",
+    "englishName": "NetEase UU Booster",
+    "slug": "uu-accelerator",
+    "productType": "game-accelerator",
+    "accentColor": "#22C55E",
+    "operator": "网易集团（厂商公开资料）",
+    "platforms": ["Windows", "macOS", "Android", "iOS", "PS5/PS4", "Xbox", "Nintendo Switch", "路由器插件/加速盒"],
+    "billingModel": "包月 / 季卡 / 年卡订阅制（部分主机与移动端分端计费，具体价格以官方客户端实时展示为准）",
+    "summary": "国内主流专用游戏加速器之一，覆盖 PC、手游、主机与加速盒多终端，主打游戏进程级分流与区服专项路由。",
+    "officialUrl": "https://uu.163.com/",
+    "gameTestStatus": "Not Tested",
+    "dataStatus": "Vendor Data",
+    "lastVerifiedDate": "2026-11-29",
+    "pros": [
+      "覆盖 PC、手游、主机及路由器插件等多终端场景（厂商资料）",
+      "面向游戏进程级流量调度，不干扰日常浏览器与国内应用访问"
+    ],
+    "cons": [
+      "连续包月/季卡模式对低频游玩玩家可能产生闲置成本",
+      "本站尚未完成跨运营商晚高峰 P95/丢包受控实测，实际降 Ping 幅度需结合本地测试验证"
+    ],
+    "suitableFor": ["高频跨服联机玩家", "同时拥有 PC 与主机需要统一网络入口的用户"],
+    "notSuitableFor": ["每月仅游玩数小时、偏好按小时暂停计费的轻度玩家"],
+    "notes": "本档案仅记录公开产品形态与计费结构，不虚构未核实的实时售价或游戏延迟数值。"
+  },
+  {
+    "id": "leishen-accelerator",
+    "name": "雷神加速器",
+    "englishName": "NN / Leishen Accelerator",
+    "slug": "leishen-accelerator",
+    "productType": "game-accelerator",
+    "accentColor": "#F59E0B",
+    "operator": "雷神科技（厂商公开资料）",
+    "platforms": ["Windows", "Android", "iOS", "macOS", "主机/路由器插件"],
+    "billingModel": "按小时时长包计费（支持手动暂停时长，具体时长套餐定价以官网为准）",
+    "summary": "以“按小时计费、可随时暂停”为核心计费特色的专用游戏加速器，适合游玩频率不固定、每周仅开机数次的玩家。",
+    "officialUrl": "https://www.leigod.com/",
+    "gameTestStatus": "Not Tested",
+    "dataStatus": "Vendor Data",
+    "lastVerifiedDate": "2026-11-29",
+    "pros": [
+      "按小时计费并支持手动暂停，适合非每日游玩的碎片时间玩家（厂商资料）",
+      "支持主流 PC 与主机平台加速模式"
+    ],
+    "cons": [
+      "退出游戏后若忘记暂停时长可能造成小时数持续消耗",
+      "本站尚未完成受控对照游戏测试，晚高峰各区服稳定性标记为 Not Tested"
+    ],
+    "suitableFor": ["周末党、低频联机玩家", "希望控制月均固定支出的用户"],
+    "notSuitableFor": ["每天长时间在线挂机且不愿手动管理暂停状态的重度玩家"],
+    "notes": "所有时长包价格随官方促销浮动，下单前请核对客户端实时页及暂停规则。"
+  },
+  {
+    "id": "xunyou-accelerator",
+    "name": "迅游加速器",
+    "englishName": "Xunyou Accelerator",
+    "slug": "xunyou-accelerator",
+    "productType": "game-accelerator",
+    "accentColor": "#38BDF8",
+    "operator": "迅游科技（厂商公开资料）",
+    "platforms": ["Windows", "Android", "iOS", "主机加速盒/路由器插件"],
+    "billingModel": "订阅制（月卡/季卡/年卡）及部分端独立会员（实时价格以官方为准）",
+    "summary": "运营历史较长的专业网游加速服务商，支持国服跨网与海外国际服游戏加速，并面向路由器与主机提供配套插件。",
+    "officialUrl": "https://www.xunyou.com/",
+    "gameTestStatus": "Not Tested",
+    "dataStatus": "Vendor Data",
+    "lastVerifiedDate": "2026-11-29",
+    "pros": [
+      "较早布局网游专线加速，覆盖传统网游与主流平台联机游戏（厂商资料）",
+      "提供主机加速盒与部分品牌路由器内置插件支持"
+    ],
+    "cons": [
+      "不同会员档位（SVIP/普通会员/手游端）权益区分较细，购买前需核对支持范围",
+      "尚未纳入本站独立受控延迟与丢包实测批次"
+    ],
+    "suitableFor": ["需要跨运营商国服优化或传统 PC 网游加速的用户"],
+    "notSuitableFor": ["只寻找跨境通用网页/AI 访问工具的用户（应区分游戏加速器与代理服务）"],
+    "notes": "请以官方客户端当前支持的游戏列表与退款规则为准。"
+  },
+  {
+    "id": "qiyou-accelerator",
+    "name": "奇游加速器 / 联机宝",
+    "englishName": "Qiyou Accelerator",
+    "slug": "qiyou-accelerator",
+    "productType": "game-accelerator",
+    "accentColor": "#F97316",
+    "operator": "奇游电竞加速器（厂商公开资料）",
+    "platforms": ["Windows", "Android", "iOS", "PS5/PS4", "Xbox", "Nintendo Switch", "联机宝硬件"],
+    "billingModel": "订阅制会员（覆盖 PC/主机多端权益方案，以官网实时公告为准）",
+    "summary": "在主机联机（PS5/Xbox/Switch）与电竞 PC 联机领域知名度较高的专用游戏加速器，提供独立硬件“联机宝”方案。",
+    "officialUrl": "https://www.qiyou.cn/",
+    "gameTestStatus": "Not Tested",
+    "dataStatus": "Vendor Data",
+    "lastVerifiedDate": "2026-11-29",
+    "pros": [
+      "面向主机玩家提供软硬结合方案（PC 共享加速 + 联机宝硬件）（厂商资料）",
+      "覆盖主流跨服射击、动作与主机 P2P 联机场景"
+    ],
+    "cons": [
+      "硬件加速盒需额外购置设备成本",
+      "本站尚未完成不同运营商环境下的受控对照实测"
+    ],
+    "suitableFor": ["PS5 / Xbox / Switch 主机玩家，特别是需要改善 NAT 联机体验的用户"],
+    "notSuitableFor": ["仅需临时免费加速或低预算轻度用户"],
+    "notes": "主机 NAT 改善效果仍受本地光猫模式（桥接/路由）与运营商公网 IP 条件影响。"
+  },
+  {
+    "id": "biubiu-accelerator",
+    "name": "Biubiu 加速器",
+    "englishName": "Biubiu Booster",
+    "slug": "biubiu-accelerator",
+    "productType": "game-accelerator",
+    "accentColor": "#818CF8",
+    "operator": "厂商公开资料",
+    "platforms": ["Android", "iOS", "Windows", "Nintendo Switch"],
+    "billingModel": "手游端含广告/任务免费时长与会员制，PC 端采用付费订阅（以官方实时规则为准）",
+    "summary": "从手游国际服切入并扩展至 PC 与 Switch 平台的专用游戏加速器，在移动端玩家中常见于海外手游下载与联机。",
+    "officialUrl": "https://www.biubiu001.com/",
+    "gameTestStatus": "Not Tested",
+    "dataStatus": "Vendor Data",
+    "lastVerifiedDate": "2026-11-29",
+    "pros": [
+      "移动端海外游戏适配与更新指引较丰富（厂商资料）",
+      "提供入门体验时长便于先测试再决定付费"
+    ],
+    "cons": [
+      "免费时长模式可能受时段排队、广告观看或限免范围约束",
+      "本站尚未产出 PC/手游端受控对比实测数据"
+    ],
+    "suitableFor": ["以手机国际服游戏为主、希望先体验再评估付费的玩家"],
+    "notSuitableFor": ["需要路由器透明代理或企业级跨境通用访问的用户"],
+    "notes": "免费策略及可加速游戏库以官方客户端实时展示为准。"
+  },
+  {
+    "id": "ak-accelerator",
+    "name": "AK 加速器",
+    "englishName": "AK Booster",
+    "slug": "ak-accelerator",
+    "productType": "game-accelerator",
+    "accentColor": "#06B6D4",
+    "operator": "厂商公开资料",
+    "platforms": ["Windows", "Android", "iOS", "主机共享加速"],
+    "billingModel": "每日固定时段免费 + 付费按分钟/小时可暂停计费（以官方实时公告为准）",
+    "summary": "以“每日特定非高峰时段免费 + 付费时长可暂停”为差异化定位的游戏加速器，适合预算敏感型玩家。",
+    "officialUrl": "https://www.akspeedy.com/",
+    "gameTestStatus": "Not Tested",
+    "dataStatus": "Vendor Data",
+    "lastVerifiedDate": "2026-11-29",
+    "pros": [
+      "非晚高峰固定免费时段降低轻度玩家的试错门槛（厂商资料）",
+      "付费时长支持暂停机制，避免月卡空转"
+    ],
+    "cons": [
+      "晚高峰 18:00–24:00 黄金游戏时段通常需要消耗付费时长",
+      "本站尚未执行晚高峰 P95 与丢包率受控实测"
+    ],
+    "suitableFor": ["白天或凌晨游玩比例较高、追求低固定成本的 PC/手游玩家"],
+    "notSuitableFor": ["追求全天候统一无感加速且高频在晚高峰联机的重度用户"],
+    "notes": "免费时段规则可能随运营策略调整，请以客户端实时提示为准。"
+  }
+]

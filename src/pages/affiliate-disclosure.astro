@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/seo/Breadcrumb.astro';
+import { AFFILIATE_DISCLOSURE } from '../data/affiliate-links';
+
+const breadcrumbs = [{ name: '首页', href: '/' }, { name: '推广合作与利益披露声明', href: '/affiliate-disclosure/' }];
+---
+
+<BaseLayout
+  title="商业推广与联盟链接透明披露声明"
+  description="透明披露 youxijiasuqi.biz 的联盟推广机制、光速云重点商业合作关系、推广链接技术规范及编辑评测独立性保障。"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <Breadcrumb items={breadcrumbs} />
+    <article class="obs-panel p-6 sm:p-8 obs-prose">
+      <h1>商业推广与利益披露声明</h1>
+      <blockquote>{AFFILIATE_DISCLOSURE}</blockquote>
+      <h2>1. 统一推广链接规范</h2>
+      <p>本站全部外部推广注册入口统一由 <code>src/data/affiliate-links.ts</code> 集中管理，不在正文中隐蔽硬编码，并严格执行以下规范：</p>
+      <ul>
+        <li>统一添加 HTML 属性 <code>target="_blank" rel="nofollow sponsored noopener"</code>；</li>
+        <li>完整保留原始 URL、Hash 路径及大小写敏感推广代码，不擅自删改参数；</li>
+        <li>严格区分“品牌官方网站”与“推广注册入口”，绝不将推广链接冒充官网主页；</li>
+        <li>遇同一品牌存在多条冲突推广链接（如 Firefly、云界线）时，保留全部记录并显式标注 <code>Conflict</code>，不自动覆盖。</li>
+      </ul>
+      <h2>2. 光速云重点合作说明</h2>
+      <p><strong>光速云</strong>为本项目指定的跨境网络服务重点商业合作品牌，在首页合作品牌模块与 <a href="/network-services/guangsuyun/">光速云专属档案页</a> 获得重点展示。即便作为重点合作品牌，本站依然如实公开其原始资料中的 59GB/69GB 流量冲突、实测截图中的局部节点异常，并将其游戏加速适配状态严格标为 <code>Not Tested</code>。</p>
+      <h2>3. 商业合作与编辑独立性分离</h2>
+      <p>推广佣金不会改变用户支付价格，也不会换取虚假实测结果或隐藏已知风险。游戏加速器评测结论始终以真实受控测试作为唯一准绳。</p>
+    </article>
+  </div>
+</BaseLayout>

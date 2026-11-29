@@ -1,0 +1,144 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import FAQAccordion from '../ui/FAQAccordion.astro';
+import { SITE_CONFIG } from '../../data/navigation';
+
+export interface Props {
+  pillar: CollectionEntry<'pillars'>;
+}
+
+const { pillar } = Astro.props;
+const { Content, headings } = await render(pillar);
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const h2Count = headings.filter((h) => h.depth === 2).length;
+---
+
+<div class="space-y-8">
+  <!-- Quick Jump Action Strip + Entity Chain -->
+  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3" aria-label="本专题快速直达入口">
+    {pillar.data.quickJumpPaths.map((jp) => (
+      <a
+        href={jp.href}
+        class="obs-panel obs-panel-hover p-3.5 flex flex-col justify-between gap-1.5 group border-sky-500/20"
+      >
+        <div class="text-xs sm:text-sm font-bold text-slate-100 group-hover:text-sky-300 transition-colors flex items-center justify-between gap-2">
+          <span>{jp.label}</span>
+          <span class="font-mono text-sky-400">→</span>
+        </div>
+        <div class="text-[11px] text-slate-400 leading-relaxed">{jp.hint}</div>
+      </a>
+    ))}
+  </section>
+
+  <!-- Main Pillar Content + Sticky In-Page TOC -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+    <!-- Mobile Collapsible TOC -->
+    {tocItems.length > 0 && (
+      <details class="lg:hidden obs-panel p-4">
+        <summary class="text-sm font-bold text-sky-300 cursor-pointer flex items-center justify-between list-none">
+          <span>展开本专题完整目录（{h2Count} 大核心章节）</span>
+          <span class="font-mono text-xs text-slate-400">TOC ▼</span>
+        </summary>
+        <nav aria-label="移动端专题目录" class="mt-3 pt-3 border-t border-slate-800 max-h-72 overflow-y-auto">
+          <ul class="space-y-1.5 text-xs">
+            {tocItems.map((h) => (
+              <li class={h.depth === 3 ? 'pl-3' : 'font-medium'}>
+                <a href={`#${h.slug}`} class="block py-0.5 text-slate-300 hover:text-sky-300">
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </details>
+    )}
+
+    <!-- Deep Pillar Prose Column -->
+    <article
+      data-pillar-body
+      class="lg:col-span-8 xl:col-span-9 obs-panel p-5 sm:p-8 obs-prose min-w-0"
+    >
+      <Content />
+    </article>
+
+    <!-- Desktop Sticky Observatory TOC & Entity Sidebar -->
+    <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 space-y-4 lg:sticky lg:top-28">
+      {tocItems.length > 0 && (
+        <div class="obs-panel p-4">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-sky-400">专题目录</span>
+            <span class="text-[10px] font-mono text-slate-500">{h2Count} 章</span>
+          </div>
+          <nav aria-label="桌面端专题目录" class="max-h-[52dvh] overflow-y-auto pr-1">
+            <ul class="space-y-1.5 text-xs">
+              {tocItems.map((h) => (
+                <li class={h.depth === 3 ? 'pl-3' : 'font-medium'}>
+                  <a
+                    href={`#${h.slug}`}
+                    class:list={[
+                      'block py-0.5 transition-colors leading-snug',
+                      h.depth === 2 ? 'text-slate-200 hover:text-sky-300' : 'text-slate-400 hover:text-sky-300',
+                    ]}
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      )}
+
+      <!-- GEO Semantic Entity Chain -->
+      <div class="obs-panel p-4 space-y-2.5">
+        <div class="text-[10px] font-mono uppercase tracking-wider text-teal-400">GEO 实体语义链路</div>
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+          {pillar.data.entityChain.map((ent, idx) => (
+            <>
+              <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-200">{ent}</span>
+              {idx < pillar.data.entityChain.length - 1 && <span class="text-slate-600">→</span>}
+            </>
+          ))}
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed pt-1 border-t border-slate-800/80">
+          <strong class="text-slate-300">关键词边界：</strong>{pillar.data.keywordBoundary}
+        </p>
+      </div>
+
+      <!-- Data Audit Metadata -->
+      <div class="obs-panel p-4 text-[11px] text-slate-400 space-y-1.5">
+        <div class="font-mono text-[10px] uppercase tracking-wider text-amber-300">核实与数据边界</div>
+        <p class="leading-relaxed">{pillar.data.dataAuditNote}</p>
+        <div class="font-mono text-[10px] text-slate-500 pt-1">
+          编辑：{SITE_CONFIG.editorTeam} · 更新：{pillar.data.updatedAt}
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Contextual Next-Step Cross-Pillar Pathways -->
+  <section class="obs-panel p-5 sm:p-6 space-y-4 border-sky-500/25">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
+      <div>
+        <div class="text-[10px] font-mono uppercase tracking-wider text-sky-400">Contextual Next Steps · 延伸决策路径</div>
+        <h2 class="text-base sm:text-lg font-bold text-slate-100 mt-0.5">看完本专题后的下一步行动入口</h2>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      {pillar.data.nextStepLinks.map((lnk) => (
+        <a
+          href={lnk.href}
+          class="rounded-lg bg-slate-950/75 border border-slate-800 hover:border-sky-500/45 p-4 flex flex-col justify-between gap-2 transition-colors group"
+        >
+          <div class="text-sm font-bold text-slate-100 group-hover:text-sky-300">{lnk.title} →</div>
+          <p class="text-xs text-slate-400 leading-relaxed">{lnk.reason}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Structured FAQ (synced 1:1 with JSON-LD FAQPage) -->
+  {pillar.data.faq.length > 0 && (
+    <FAQAccordion items={pillar.data.faq} title={`本专题深度常见问题（${pillar.data.faq.length} 问）`} />
+  )}
+</div>

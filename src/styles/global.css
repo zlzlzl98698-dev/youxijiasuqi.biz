@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #060b14;
+    --bg-surface: #0b1221;
+    --bg-elevated: #111b2e;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --border-accent: rgba(56, 189, 248, 0.28);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-primary: #38bdf8;
+    --accent-teal: #2dd4bf;
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  code, pre, .font-mono, .tabular-nums {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Observatory architectural background grid */
+.obs-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.obs-panel {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(11, 18, 33, 0.96) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+}
+
+.obs-panel-hover {
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.obs-panel-hover:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 8px 28px -12px rgba(14, 165, 233, 0.18);
+}
+
+.obs-glow-subtle {
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.18), 0 12px 36px -18px rgba(56, 189, 248, 0.22);
+}
+
+/* Clean Markdown / Prose styles for long-form technical content */
+.obs-prose {
+  color: #cbd5e1;
+  line-height: 1.85;
+  font-size: 1rem;
+}
+
+.obs-prose h2 {
+  color: #f8fafc;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-top: 2.25rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  scroll-margin-top: 5.5rem;
+}
+
+.obs-prose h3 {
+  color: #e2e8f0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.65rem;
+  margin-bottom: 0.65rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.obs-prose p {
+  margin-bottom: 1.05rem;
+}
+
+.obs-prose ul, .obs-prose ol {
+  margin-bottom: 1.15rem;
+  padding-left: 1.4rem;
+}
+
+.obs-prose ul {
+  list-style-type: disc;
+}
+
+.obs-prose ol {
+  list-style-type: decimal;
+}
+
+.obs-prose li {
+  margin-bottom: 0.4rem;
+}
+
+.obs-prose a {
+  color: #38bdf8;
+  text-decoration: underline;
+  text-decoration-color: rgba(56, 189, 248, 0.4);
+  text-underline-offset: 3px;
+}
+
+.obs-prose a:hover {
+  color: #7dd3fc;
+}
+
+.obs-prose blockquote {
+  border-left: 3px solid #38bdf8;
+  background: rgba(15, 23, 42, 0.7);
+  padding: 0.85rem 1.1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: #cbd5e1;
+  margin: 1.25rem 0;
+}
+
+.obs-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.obs-prose th {
+  background: rgba(15, 23, 42, 0.95);
+  color: #e2e8f0;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  white-space: nowrap;
+}
+
+.obs-prose td {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.obs-prose pre {
+  background: #040811;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1.1rem 0;
+  font-size: 0.875rem;
+}
+
+.obs-prose :not(pre) > code {
+  background: rgba(30, 41, 59, 0.85);
+  color: #7dd3fc;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.88em;
+}

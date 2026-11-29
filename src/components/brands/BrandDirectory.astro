@@ -1,0 +1,156 @@
+---
+import brandsData from '../../data/brands.json';
+import BrandCard from './BrandCard.astro';
+
+export interface Props {
+  title?: string;
+  showFeaturedHighlight?: boolean;
+}
+
+const { title = '跨境网络服务品牌档案库（全部 32 家去重记录）', showFeaturedHighlight = true } = Astro.props;
+const guangsuyun = brandsData.find((b) => b.slug === 'guangsuyun');
+---
+
+<section class="space-y-6" id="brand-directory-section">
+  {showFeaturedHighlight && guangsuyun && (
+    <div class="obs-panel obs-glow-subtle p-5 sm:p-6 border-sky-500/35 bg-gradient-to-br from-sky-950/35 via-slate-950/90 to-slate-950">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">
+            FEATURED PARTNER · 重点商业合作品牌
+          </span>
+          <span class="text-[11px] font-mono text-slate-400">2020年运营 · IEPL/IPLC · 双客户端支持</span>
+        </div>
+        <span class="text-[11px] font-mono text-amber-300">游戏加速状态：Not Tested（独立区分）</span>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-8 space-y-2.5">
+          <h3 class="text-xl font-extrabold text-slate-50">
+            <a href="/network-services/guangsuyun/" class="hover:text-sky-300 transition-colors">
+              光速云（Guangsuyun）— 重点合作品牌完整深度档案
+            </a>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            {guangsuyun.summary} 本站留存 6 份跨运营商实测截图（含长沙电信/广西移动/河北联通 2Gbps 及珠海联通 9Gbps VLESS 流媒体与速度探测），并公开标注轻量版 59GB/69GB 资料冲突。
+          </p>
+          <div class="flex flex-wrap gap-2 text-[11px] font-mono">
+            <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-sky-300">年付轻量版 ¥99/年（折算≈¥8.25/月）</span>
+            <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-teal-300">永久流量包 ¥147/247GB</span>
+            <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">极速版月付 ¥25/168GB</span>
+            <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-amber-300">优惠码：AMM</span>
+          </div>
+        </div>
+        <div class="lg:col-span-4 flex flex-col gap-2.5">
+          <a
+            href="/network-services/guangsuyun/"
+            class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-sm transition-colors"
+          >
+            进入光速云深度评测专区 →
+          </a>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            商业合作与评测严格分离，不以机场测速替代游戏加速结论。
+          </p>
+        </div>
+      </div>
+    </div>
+  )}
+
+  <!-- Search & Filter Toolbar -->
+  <div class="obs-panel p-4 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-base sm:text-lg font-bold text-slate-100">{title}</h2>
+      <span class="text-xs font-mono text-slate-400">
+        当前显示 <strong id="brand-visible-count" class="text-sky-300">{brandsData.length}</strong> / {brandsData.length} 家品牌
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <input
+        id="brand-search"
+        type="search"
+        placeholder="搜索品牌名（如光速云、Firefly、小明...）"
+        class="rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-100 placeholder-slate-500"
+      />
+      <select id="brand-status-filter" class="rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-100">
+        <option value="all">全部数据状态</option>
+        <option value="Measured Data">Measured Data（含实测截图）</option>
+        <option value="Vendor Data">Vendor Data（品牌资料）</option>
+        <option value="Conflict">Conflict（含资料冲突）</option>
+        <option value="Historical Data">Historical Data（历史批次）</option>
+        <option value="Pending Verification">Pending Verification（待核实）</option>
+      </select>
+      <select id="brand-speedtest-filter" class="rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-100">
+        <option value="all">是否包含实测截图：全部</option>
+        <option value="yes">仅看含 2026-08-11 实测截图</option>
+        <option value="no">仅看尚无实测截图品牌</option>
+      </select>
+      <select id="brand-sort" class="rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-100">
+        <option value="default">默认排序（合作品牌与主榜单优先）</option>
+        <option value="monthly-asc">常规月付价：从低到高</option>
+        <option value="annual-asc">年付折算月均：从低到高</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Brand Cards Grid -->
+  <div id="brand-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+    {brandsData.map((brand) => (
+      <BrandCard brand={brand} />
+    ))}
+  </div>
+
+  <div id="brand-empty-state" class="hidden obs-panel p-8 text-center text-sm text-slate-400">
+    未找到符合条件的品牌档案，请重置筛选条件或更换搜索关键词。
+  </div>
+</section>
+
+<script>
+  const searchEl = document.getElementById('brand-search') as HTMLInputElement | null;
+  const statusEl = document.getElementById('brand-status-filter') as HTMLSelectElement | null;
+  const stEl = document.getElementById('brand-speedtest-filter') as HTMLSelectElement | null;
+  const sortEl = document.getElementById('brand-sort') as HTMLSelectElement | null;
+  const grid = document.getElementById('brand-cards-grid');
+  const countEl = document.getElementById('brand-visible-count');
+  const emptyEl = document.getElementById('brand-empty-state');
+
+  if (grid) {
+    const cards = Array.from(grid.querySelectorAll('[data-brand-card]')) as HTMLElement[];
+
+    function updateBrands() {
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      const status = statusEl?.value || 'all';
+      const hasSt = stEl?.value || 'all';
+      const sort = sortEl?.value || 'default';
+
+      const visible: HTMLElement[] = [];
+
+      cards.forEach((card) => {
+        const mQ = !q || (card.dataset.name || '').includes(q) || (card.dataset.route || '').includes(q);
+        const mS = status === 'all' || card.dataset.status === status;
+        const mSt = hasSt === 'all' || card.dataset.hasSpeedtest === hasSt;
+        const ok = mQ && mS && mSt;
+        card.classList.toggle('hidden', !ok);
+        if (ok) visible.push(card);
+      });
+
+      if (sort !== 'default') {
+        visible.sort((a, b) => {
+          if (sort === 'monthly-asc') return Number(a.dataset.monthly) - Number(b.dataset.monthly);
+          if (sort === 'annual-asc') return Number(a.dataset.annualEq) - Number(b.dataset.annualEq);
+          return 0;
+        });
+        visible.forEach((c) => grid!.appendChild(c));
+      } else {
+        cards.forEach((c) => grid!.appendChild(c));
+      }
+
+      if (countEl) countEl.textContent = String(visible.length);
+      if (emptyEl) emptyEl.classList.toggle('hidden', visible.length > 0);
+    }
+
+    searchEl?.addEventListener('input', updateBrands);
+    statusEl?.addEventListener('change', updateBrands);
+    stEl?.addEventListener('change', updateBrands);
+    sortEl?.addEventListener('change', updateBrands);
+  }
+</script>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/seo/Breadcrumb.astro';
+import StatusBadge from '../components/ui/StatusBadge.astro';
+import testsData from '../data/tests.json';
+
+const breadcrumbs = [{ name: '首页', href: '/' }, { name: '测试方法与证据分级说明', href: '/methodology/' }];
+---
+
+<BaseLayout
+  title="测试方法与六级数据证据标准说明"
+  description="公开 youxijiasuqi.biz 的六级数据可信度状态、游戏加速器 20 项受控实测字段标准与跨境测速快照使用红线。"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <Breadcrumb items={breadcrumbs} />
+    <article class="obs-panel p-6 sm:p-8 obs-prose">
+      <h1>测试方法与数据证据分级标准</h1>
+      <p>为杜绝行业常见的虚构延迟、拿下载带宽充当游戏加速效果以及静默掩盖数据矛盾，本站对全站所有数据强制执行六级状态标识：</p>
+      <div class="not-prose flex flex-wrap gap-2 my-4">
+        <StatusBadge status="Measured Data" size="sm" />
+        <StatusBadge status="Vendor Data" size="sm" />
+        <StatusBadge status="Historical Data" size="sm" />
+        <StatusBadge status="Not Tested" size="sm" />
+        <StatusBadge status="Pending Verification" size="sm" />
+        <StatusBadge status="Conflict" size="sm" />
+      </div>
+
+      <h2>一、游戏加速器受控实测 20 项标准字段</h2>
+      <p>任何游戏加速性能结论必须基于同设备、同有线连接、同运营商、同目标服务器、同晚高峰时间窗内的加速前后对照采样，完整记录：</p>
+      <ul>
+        {testsData.gameAcceleratorTests.requiredFields.map((f) => <li>{f}</li>)}
+      </ul>
+
+      <h2>二、跨境代理节点实测快照使用红线</h2>
+      <p>本站存档的 2026-08-11 测速资料包（SHA-256：<code>{testsData.crossBorderSpeedtestBatch.sourceArchive.sha256}</code>）及 2026-08-19 光速云跨运营商 MiaoKo 截图按 <code>Measured Data</code>（审核状态 <code>review-required</code>）管理，严格遵守：</p>
+      <ul>
+        {testsData.crossBorderSpeedtestBatch.limitations.map((l) => <li>{l}</li>)}
+      </ul>
+
+      <h2>三、规则诊断工具说明</h2>
+      <p>站内 <a href="/diagnostics/">交互式游戏网络自查工具</a> 为规则引擎辅助排错，不伪造浏览器无法完成的原生 ICMP Ping 或 UDP 丢包数值。</p>
+    </article>
+  </div>
+</BaseLayout>

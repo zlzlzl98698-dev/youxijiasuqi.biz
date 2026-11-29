@@ -1,0 +1,114 @@
+---
+import StatusBadge from '../ui/StatusBadge.astro';
+
+export interface Props {
+  brand: {
+    slug: string;
+    name: string;
+    englishName: string;
+    accentColor: string;
+    isFeaturedPartner: boolean;
+    foundedYear: string;
+    summary: string;
+    routeTypes: string[];
+    protocols: string[];
+    dataStatus: string;
+    gameAdaptationStatus: string;
+    speedtestAssetSlug: string | null;
+    conflicts: unknown[];
+    pricingSummary: {
+      lowestMonthlyPrice: number | null;
+      lowestAnnualPrice: number | null;
+      lowestAnnualMonthlyEq: number | null;
+      hasOneTimePack: boolean;
+      planCount: number;
+    };
+  };
+}
+
+const { brand } = Astro.props;
+---
+
+<article
+  class="obs-panel obs-panel-hover p-4 sm:p-5 flex flex-col justify-between gap-4 relative overflow-hidden"
+  style={`border-top: 2px solid ${brand.accentColor};`}
+  data-brand-card
+  data-name={`${brand.name} ${brand.englishName}`.toLowerCase()}
+  data-status={brand.dataStatus}
+  data-route={brand.routeTypes.join(' ').toLowerCase()}
+  data-has-speedtest={brand.speedtestAssetSlug ? 'yes' : 'no'}
+  data-monthly={brand.pricingSummary.lowestMonthlyPrice ?? 9999}
+  data-annual-eq={brand.pricingSummary.lowestAnnualMonthlyEq ?? 9999}
+>
+  <div class="space-y-3">
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h3 class="text-base font-bold text-slate-100">
+            <a href={`/network-services/${brand.slug}/`} class="hover:text-sky-300 transition-colors">
+              {brand.name}
+            </a>
+          </h3>
+          {brand.isFeaturedPartner && (
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">
+              重点合作品牌
+            </span>
+          )}
+        </div>
+        <div class="text-[11px] font-mono text-slate-500 mt-0.5">
+          {brand.englishName} · 建档/运营：{brand.foundedYear}
+        </div>
+      </div>
+      <StatusBadge status={brand.dataStatus} />
+    </div>
+
+    <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">{brand.summary}</p>
+
+    <!-- Key metrics strip -->
+    <div class="grid grid-cols-2 gap-2 text-xs">
+      <div class="rounded-md bg-slate-950/75 border border-slate-800/90 p-2">
+        <div class="text-[10px] text-slate-500">常规月付起步</div>
+        <div class="font-mono font-semibold text-slate-100 mt-0.5">
+          {brand.pricingSummary.lowestMonthlyPrice !== null ? `¥${brand.pricingSummary.lowestMonthlyPrice}/月` : '无/待核实'}
+        </div>
+      </div>
+      <div class="rounded-md bg-slate-950/75 border border-slate-800/90 p-2">
+        <div class="text-[10px] text-slate-500">年付折算月均</div>
+        <div class="font-mono font-semibold text-sky-300 mt-0.5">
+          {brand.pricingSummary.lowestAnnualMonthlyEq !== null
+            ? `≈¥${brand.pricingSummary.lowestAnnualMonthlyEq}/月`
+            : '—'}
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-1.5">
+      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
+        {brand.routeTypes[0]}
+      </span>
+      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400">
+        游戏实测：{brand.gameAdaptationStatus}
+      </span>
+      {brand.speedtestAssetSlug && (
+        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">
+          含测速快照
+        </span>
+      )}
+      {brand.conflicts.length > 0 && (
+        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/10 border border-rose-500/30 text-rose-300">
+          {brand.conflicts.length} 项冲突记录
+        </span>
+      )}
+    </div>
+  </div>
+
+  <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 text-xs">
+    <span class="text-[11px] text-slate-500 font-mono">{brand.pricingSummary.planCount} 个套餐记录</span>
+    <a
+      href={`/network-services/${brand.slug}/`}
+      class="inline-flex items-center gap-1 font-semibold text-sky-400 hover:text-sky-300"
+    >
+      查看完整档案与评测 →
+    </a>
+  </div>
+</article>

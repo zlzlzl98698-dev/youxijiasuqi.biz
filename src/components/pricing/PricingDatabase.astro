@@ -1,0 +1,228 @@
+---
+import plansData from '../../data/plans.json';
+import StatusBadge from '../ui/StatusBadge.astro';
+
+export interface Props {
+  initialProductType?: 'all' | 'game-accelerator' | 'cross-border-service';
+  initialCycle?: string;
+}
+
+const { initialProductType = 'all', initialCycle = 'all' } = Astro.props;
+
+const cycleLabel: Record<string, string> = {
+  monthly: '月付',
+  quarterly: '季付',
+  annual: '年付',
+  'one-time': '一次性不限时',
+  'hourly-pack': '按小时可暂停',
+};
+---
+
+<section class="obs-panel p-4 sm:p-6 space-y-5" id="pricing-database-app">
+  <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-800">
+    <div>
+      <div class="text-[10px] font-mono uppercase tracking-wider text-sky-400">Unified Plan & Price History Registry</div>
+      <h2 class="text-lg sm:text-xl font-bold text-slate-100 mt-0.5">统一套餐价格数据库（含计费分离与价格历史）</h2>
+      <p class="text-xs text-slate-400 mt-1">
+        严格区分「游戏加速器」与「跨境网络服务」两类不同产品；明确标注年付折算月均与实际支付总价，严禁将年付折算价冒充普通月付价。
+      </p>
+    </div>
+    <div class="text-xs font-mono text-slate-400">
+      共收录 <span id="plan-count-num" class="text-sky-300 font-bold">{plansData.length}</span> 条套餐记录
+    </div>
+  </div>
+
+  <!-- Filter Controls -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <div>
+      <label for="filter-product-type" class="block text-[11px] font-mono text-slate-400 mb-1">产品性质（严格分库）</label>
+      <select id="filter-product-type" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-100">
+        <option value="all" selected={initialProductType === 'all'}>全部记录（分标签展示）</option>
+        <option value="game-accelerator" selected={initialProductType === 'game-accelerator'}>仅看：专业游戏加速器</option>
+        <option value="cross-border-service" selected={initialProductType === 'cross-border-service'}>仅看：跨境网络服务档案</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="filter-cycle" class="block text-[11px] font-mono text-slate-400 mb-1">计费周期</label>
+      <select id="filter-cycle" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-100">
+        <option value="all" selected={initialCycle === 'all'}>全部周期</option>
+        <option value="monthly" selected={initialCycle === 'monthly'}>月付（实际月价）</option>
+        <option value="quarterly" selected={initialCycle === 'quarterly'}>季付</option>
+        <option value="annual" selected={initialCycle === 'annual'}>年付（展示总价+折算月均）</option>
+        <option value="one-time" selected={initialCycle === 'one-time'}>一次性不限时流量包</option>
+        <option value="hourly-pack" selected={initialCycle === 'hourly-pack'}>按小时可暂停（游戏加速器）</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="filter-sort" class="block text-[11px] font-mono text-slate-400 mb-1">排序方式</label>
+      <select id="filter-sort" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-100">
+        <option value="default">默认排序（优先展示加速器与主推）</option>
+        <option value="price-asc">实付总价：从低到高</option>
+        <option value="price-desc">实付总价：从高到低</option>
+        <option value="monthly-eq-asc">折算月均：从低到高</option>
+        <option value="quota-desc">流量额度：从高到低</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="filter-search" class="block text-[11px] font-mono text-slate-400 mb-1">搜索品牌或套餐名</label>
+      <input
+        id="filter-search"
+        type="search"
+        placeholder="输入光速云、雷神、不限时..."
+        class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-100 placeholder-slate-500"
+      />
+    </div>
+  </div>
+
+  <!-- Table Container -->
+  <div class="overflow-x-auto rounded-lg border border-slate-800">
+    <table class="w-full text-left border-collapse text-xs">
+      <thead>
+        <tr class="bg-slate-950/90 border-b border-slate-800 text-slate-400 font-mono">
+          <th class="py-2.5 px-3 whitespace-nowrap">品牌 / 分类</th>
+          <th class="py-2.5 px-3 whitespace-nowrap">套餐名称</th>
+          <th class="py-2.5 px-3 whitespace-nowrap">周期</th>
+          <th class="py-2.5 px-3 whitespace-nowrap">实际支付</th>
+          <th class="py-2.5 px-3 whitespace-nowrap">折算月均</th>
+          <th class="py-2.5 px-3 whitespace-nowrap">流量 / 规则</th>
+          <th class="py-2.5 px-3 whitespace-nowrap">数据状态 / 来源日期</th>
+        </tr>
+      </thead>
+      <tbody id="pricing-tbody" class="divide-y divide-slate-800/70">
+        {plansData.map((p) => (
+          <tr
+            class="hover:bg-slate-900/60 transition-colors"
+            data-plan-row
+            data-product-type={p.productType}
+            data-cycle={p.billingCycle}
+            data-price={p.price ?? 999999}
+            data-monthly-eq={p.monthlyEquivalent ?? 999999}
+            data-quota={p.trafficQuota ?? -1}
+            data-search={`${p.brandName} ${p.planName} ${p.routeType} ${p.note}`.toLowerCase()}
+          >
+            <td class="py-3 px-3 align-top">
+              <a href={p.brandHref} class="font-semibold text-sky-300 hover:underline block whitespace-nowrap">
+                {p.brandName}
+              </a>
+              <span
+                class:list={[
+                  'inline-block mt-1 text-[10px] font-mono px-1.5 py-0.5 rounded border',
+                  p.productType === 'game-accelerator'
+                    ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+                    : 'bg-slate-800 text-slate-400 border-slate-700',
+                ]}
+              >
+                {p.productType === 'game-accelerator' ? '游戏加速器' : '跨境网络服务'}
+              </span>
+            </td>
+            <td class="py-3 px-3 align-top">
+              <div class="font-medium text-slate-100">{p.planName}</div>
+              {p.note && <div class="text-[11px] text-slate-400 mt-0.5 max-w-xs">{p.note}</div>}
+              <details class="mt-1">
+                <summary class="text-[10px] font-mono text-slate-500 hover:text-sky-400 cursor-pointer">
+                  价格历史 ({p.priceHistory.length})
+                </summary>
+                <div class="mt-1 p-2 rounded bg-slate-950 border border-slate-800 text-[10px] font-mono text-slate-400 space-y-1">
+                  {p.priceHistory.map((h) => (
+                    <div>
+                      [{h.recordedDate}] {h.price !== null ? `¥${h.price}` : '实时以官网为准'} · {h.note}
+                    </div>
+                  ))}
+                </div>
+              </details>
+            </td>
+            <td class="py-3 px-3 align-top whitespace-nowrap font-mono text-slate-300">
+              {cycleLabel[p.billingCycle] || p.billingCycle}
+            </td>
+            <td class="py-3 px-3 align-top whitespace-nowrap font-mono font-bold text-slate-100">
+              {p.price !== null ? `¥${p.price}` : '以官网为准'}
+            </td>
+            <td class="py-3 px-3 align-top whitespace-nowrap font-mono">
+              {p.monthlyEquivalent !== null ? (
+                <div>
+                  <span class="text-sky-300">¥{p.monthlyEquivalent}/月</span>
+                  {p.isMonthlyEquivalentOnly && (
+                    <span class="block text-[10px] text-amber-300">年付折算 · 非月付价</span>
+                  )}
+                </div>
+              ) : (
+                <span class="text-slate-500">—</span>
+              )}
+            </td>
+            <td class="py-3 px-3 align-top">
+              <div class="font-mono text-slate-200">
+                {p.trafficQuota && p.trafficQuota > 0 ? `${p.trafficQuota}${p.trafficUnit}` : p.trafficUnit}
+              </div>
+              <div class="text-[11px] text-slate-400">{p.trafficResetCycle}</div>
+            </td>
+            <td class="py-3 px-3 align-top space-y-1">
+              <StatusBadge status={p.verificationStatus} />
+              <div class="text-[10px] font-mono text-slate-500">记录：{p.sourceDate}</div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div id="pricing-empty" class="hidden text-center py-8 text-sm text-slate-400">
+    当前筛选条件下没有匹配的套餐记录，请尝试切换产品分类或清除搜索词。
+  </div>
+</section>
+
+<script>
+  const typeSel = document.getElementById('filter-product-type') as HTMLSelectElement | null;
+  const cycleSel = document.getElementById('filter-cycle') as HTMLSelectElement | null;
+  const sortSel = document.getElementById('filter-sort') as HTMLSelectElement | null;
+  const searchInput = document.getElementById('filter-search') as HTMLInputElement | null;
+  const tbody = document.getElementById('pricing-tbody');
+  const countEl = document.getElementById('plan-count-num');
+  const emptyEl = document.getElementById('pricing-empty');
+
+  if (tbody) {
+    const originalRows = Array.from(tbody.querySelectorAll('tr[data-plan-row]')) as HTMLTableRowElement[];
+
+    function applyFilterAndSort() {
+      const pType = typeSel?.value || 'all';
+      const cycle = cycleSel?.value || 'all';
+      const sort = sortSel?.value || 'default';
+      const q = (searchInput?.value || '').trim().toLowerCase();
+
+      const visible: HTMLTableRowElement[] = [];
+
+      originalRows.forEach((row) => {
+        const matchType = pType === 'all' || row.dataset.productType === pType;
+        const matchCycle = cycle === 'all' || row.dataset.cycle === cycle;
+        const matchQuery = !q || (row.dataset.search || '').includes(q);
+        const show = matchType && matchCycle && matchQuery;
+        row.classList.toggle('hidden', !show);
+        if (show) visible.push(row);
+      });
+
+      if (sort !== 'default') {
+        visible.sort((a, b) => {
+          if (sort === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
+          if (sort === 'price-desc') return Number(b.dataset.price) - Number(a.dataset.price);
+          if (sort === 'monthly-eq-asc') return Number(a.dataset.monthlyEq) - Number(b.dataset.monthlyEq);
+          if (sort === 'quota-desc') return Number(b.dataset.quota) - Number(a.dataset.quota);
+          return 0;
+        });
+        visible.forEach((r) => tbody!.appendChild(r));
+      } else {
+        originalRows.forEach((r) => tbody!.appendChild(r));
+      }
+
+      if (countEl) countEl.textContent = String(visible.length);
+      if (emptyEl) emptyEl.classList.toggle('hidden', visible.length > 0);
+    }
+
+    typeSel?.addEventListener('change', applyFilterAndSort);
+    cycleSel?.addEventListener('change', applyFilterAndSort);
+    sortSel?.addEventListener('change', applyFilterAndSort);
+    searchInput?.addEventListener('input', applyFilterAndSort);
+    applyFilterAndSort();
+  }
+</script>

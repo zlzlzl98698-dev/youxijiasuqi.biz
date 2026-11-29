@@ -1,0 +1,372 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import StatusBadge from '../../components/ui/StatusBadge.astro';
+import FAQAccordion from '../../components/ui/FAQAccordion.astro';
+import SecondaryTopicBody from '../../components/sections/SecondaryTopicBody.astro';
+import { getNavSection } from '../../data/navigation';
+import { getSecondaryTopic } from '../../data/secondary-topics';
+import { getClientDeepGuide } from '../../data/client-guides';
+import { formatInline } from '../../utils/formatInline';
+import clientsData from '../../data/clients.json';
+
+export async function getStaticPaths() {
+  const section = getNavSection('clients')!;
+  return [
+    ...section.subcategories.map((plat) => ({
+      params: { slug: plat.slug },
+      props: { kind: 'platform' as const, plat },
+    })),
+    ...clientsData.map((client) => ({
+      params: { slug: client.slug },
+      props: { kind: 'client' as const, client },
+    })),
+  ];
+}
+
+const section = getNavSection('clients')!;
+const props = Astro.props;
+
+const platformNotices: Record<string, string> = {
+  windows: 'Windows 栏目中 Clash Verge Rev、v2rayN、FlClash、Hiddify、Karing 与 Clash Mi 均有可核实的跨平台开源项目资料；Mihomo Party 须单独核实维护状态，不宜未经核实列为首选。',
+  android: 'Android 栏目优先推荐 v2rayNG、FlClash、Hiddify 与 Karing。特别安全警示：NekoBox 官方项目提示维护资源有限，并严正警告不要使用其名称下已被第三方控制的 Google Play 版本。',
+  ios: 'iPhone / iPad 平台中 Shadowrocket、Stash 与 Quantumult X 在美国等地区 App Store 显示为付费应用，Surge 5 含应用内购买；实际售价与上架情况以您所属 App Store 地区实时展示为准。',
+  macos: 'macOS 下载安装时请务必区分 Intel (x64) 与 Apple Silicon (M1/M2/M3/M4 arm64) 架构安装包，避免下载不适配版本。',
+  linux: 'Linux 发行版较多，下载时请核对安装包格式（DEB / RPM / AppImage）及 CPU 架构；无传统桌面的 Linux 主机/服务器可优先考虑基于 WebUI 管理的 v2rayA。',
+  openwrt: 'OpenWrt / 软路由安装前必须确认固件版本、CPU 架构、包管理器及防火墙后端（fw3 iptables vs fw4 nftables）。例如 Nikki 项目明确要求 OpenWrt 24.10 及以上版本，且切勿同时开启多个透明代理插件。',
+};
+---
+
+{props.kind === 'platform' ? (
+  (() => {
+    const plat = props.plat;
+    const topic = getSecondaryTopic('clients', plat.slug);
+    const platClients = clientsData.filter((c) => c.platforms.includes(plat.slug));
+    const breadcrumbs = [
+      { name: '首页', href: '/' },
+      { name: section.title, href: section.href },
+      { name: plat.title, href: `/clients/${plat.slug}/` },
+    ];
+    return (
+      <BaseLayout
+        title={topic ? topic.seoTitle : `${plat.title}推荐与下载安全指南（共 ${platClients.length} 款）`}
+        description={topic ? topic.seoDescription : plat.description}
+        pageType="collection"
+        modifiedTime={topic?.updatedAt}
+        breadcrumbs={breadcrumbs}
+        faq={topic?.faq}
+        itemList={platClients.map((c) => ({ name: c.name, url: `/clients/${c.slug}/` }))}
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+          <Breadcrumb items={breadcrumbs} />
+          <section class="obs-panel obs-grid p-6 sm:p-8 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="/clients/" class="font-mono text-xs px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-sky-300">
+                07 · 客户端与工具
+              </a>
+              <StatusBadge status="tutorial" />
+              {topic && (
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-teal-500/10 border border-teal-500/30 text-teal-300">
+                  {topic.topicType}
+                </span>
+              )}
+              <span class="font-mono text-xs text-slate-400">目标主词：{topic ? topic.primaryKeyword : plat.primaryKeyword}</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-50">{topic ? topic.h1 : `${plat.title}资料库（${platClients.length} 款）`}</h1>
+            <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">{plat.description}</p>
+            {topic && (
+              <div data-secondary-answer class="rounded-lg bg-sky-500/8 border border-sky-500/30 p-4 space-y-1.5">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400">Answer-First 核心结论</div>
+                <p class="text-sm text-slate-100 leading-relaxed" set:html={formatInline(topic.directAnswer)} />
+              </div>
+            )}
+            <div class="rounded-lg bg-amber-500/8 border border-amber-500/30 p-3.5 text-xs text-slate-300 leading-relaxed">
+              <strong class="text-amber-300">平台核实与风险说明：</strong>{platformNotices[plat.slug]}
+            </div>
+          </section>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {platClients.map((c) => (
+              <div class="obs-panel obs-panel-hover p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h2 class="text-lg font-bold text-slate-100">
+                        <a href={`/clients/${c.slug}/`} class="hover:text-sky-300">{c.name}</a>
+                      </h2>
+                      <div class="text-[11px] font-mono text-slate-400 mt-0.5">内核：{c.core} · {c.pricingModel}</div>
+                    </div>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-sky-300 shrink-0">
+                      {c.maintenanceStatus.split('（')[0]}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-300 leading-relaxed">{c.summary}</p>
+                  <div class="flex flex-wrap gap-1">
+                    {c.protocols.map((pr) => (
+                      <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-400">{pr}</span>
+                    ))}
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 text-xs">
+                  <a href={c.repoUrl} target="_blank" rel="noopener noreferrer nofollow" class="text-slate-400 hover:text-sky-300">
+                    {c.downloadLabel} ↗
+                  </a>
+                  <a href={`/clients/${c.slug}/`} class="font-semibold text-sky-400 hover:text-sky-300">
+                    安装与配置教程 →
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <section class="obs-panel p-5 space-y-3">
+            <h2 class="text-sm sm:text-base font-bold text-slate-100">{plat.title}快速规格对照表</h2>
+            <div class="overflow-x-auto rounded-lg border border-slate-800">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-950 border-b border-slate-800 text-slate-300">
+                    <th class="py-2.5 px-3 font-mono">客户端名称</th>
+                    <th class="py-2.5 px-3">核心引擎</th>
+                    <th class="py-2.5 px-3">主要支持协议</th>
+                    <th class="py-2.5 px-3">许可与费用</th>
+                    <th class="py-2.5 px-3">当前维护与风险提示</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/70">
+                  {platClients.map((c) => (
+                    <tr class="hover:bg-slate-900/50">
+                      <td class="py-2.5 px-3 font-semibold text-sky-300 whitespace-nowrap">
+                        <a href={`/clients/${c.slug}/`} class="hover:underline">{c.name}</a>
+                      </td>
+                      <td class="py-2.5 px-3 font-mono text-slate-300 whitespace-nowrap">{c.core}</td>
+                      <td class="py-2.5 px-3 text-slate-300">{c.protocols.slice(0, 4).join(' / ')}</td>
+                      <td class="py-2.5 px-3 text-slate-300 whitespace-nowrap">{c.pricingModel}</td>
+                      <td class="py-2.5 px-3 text-slate-400">{c.maintenanceStatus}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="obs-panel p-5 space-y-3">
+            <h2 class="text-sm font-bold text-slate-200">{section.title} · 同级操作系统栏目</h2>
+            <div class="flex flex-wrap gap-2">
+              {section.subcategories.map((sc) => (
+                <a
+                  href={`/clients/${sc.slug}/`}
+                  class:list={[
+                    'px-3 py-1.5 rounded-md text-xs border transition-colors',
+                    sc.slug === plat.slug
+                      ? 'bg-sky-500/15 border-sky-500/40 text-sky-300 font-semibold'
+                      : 'bg-slate-950/75 border-slate-800 text-slate-300 hover:border-sky-500/40 hover:text-sky-300',
+                  ]}
+                >
+                  {sc.title}
+                </a>
+              ))}
+            </div>
+          </section>
+
+          {topic && <SecondaryTopicBody topic={topic} />}
+        </div>
+      </BaseLayout>
+    );
+  })()
+) : (
+  (() => {
+    const client = props.client;
+    const guide = getClientDeepGuide(client.slug);
+    const mergedFaq = guide ? [...client.faq, ...guide.extraFaq] : client.faq;
+    const breadcrumbs = [
+      { name: '首页', href: '/' },
+      { name: section.title, href: section.href },
+      { name: client.name, href: `/clients/${client.slug}/` },
+    ];
+    return (
+      <BaseLayout
+        title={`${client.name} 介绍、官方下载、安装与配置教程`}
+        headline={`${client.name} — 完整技术档案与使用教程`}
+        description={client.summary}
+        pageType="article"
+        modifiedTime={client.lastUpdated}
+        breadcrumbs={breadcrumbs}
+        faq={mergedFaq}
+        howToSteps={client.installSteps.map((text, i) => ({ name: `步骤 ${i + 1}`, text }))}
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          <Breadcrumb items={breadcrumbs} />
+
+          <header class="obs-panel p-6 sm:p-8 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <StatusBadge status="tutorial" />
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-sky-300">
+                内核：{client.core}
+              </span>
+              <span class="text-xs font-mono text-slate-400">更新：{client.lastUpdated}</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-50">{client.name} — 完整技术档案与使用教程</h1>
+            <p class="text-sm text-slate-300 leading-relaxed">{client.summary}</p>
+
+            {guide && (
+              <div data-client-answer class="rounded-lg bg-sky-500/8 border border-sky-500/30 p-4 space-y-1.5">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400">Answer-First · 核心定位与安全结论</div>
+                <p class="text-sm text-slate-100 leading-relaxed" set:html={formatInline(guide.directAnswer)} />
+              </div>
+            )}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 text-xs">
+              <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-3">
+                <div class="text-slate-500 font-mono text-[10px]">SUPPORTED OS</div>
+                <div class="text-slate-100 font-medium mt-1">{client.platformLabels.join(' / ')}</div>
+              </div>
+              <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-3">
+                <div class="text-slate-500 font-mono text-[10px]">MAINTENANCE</div>
+                <div class="text-slate-100 font-medium mt-1">{client.maintenanceStatus}</div>
+              </div>
+              <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-3">
+                <div class="text-slate-500 font-mono text-[10px]">PRICING</div>
+                <div class="text-slate-100 font-medium mt-1">{client.pricingModel}</div>
+              </div>
+              <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-3">
+                <div class="text-slate-500 font-mono text-[10px]">OFFICIAL SOURCE</div>
+                <a href={client.repoUrl} target="_blank" rel="noopener noreferrer nofollow" class="text-sky-400 hover:underline font-medium mt-1 block truncate">
+                  {client.downloadLabel} ↗
+                </a>
+              </div>
+            </div>
+          </header>
+
+          {/* Risk & Security Warning */}
+          <div class="rounded-xl bg-rose-500/8 border border-rose-500/35 p-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <strong class="text-rose-300">安全与定位提醒：</strong><span set:html={formatInline(client.riskWarning)} />
+          </div>
+
+          {/* Features & Protocols */}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <section class="obs-panel p-5 space-y-3">
+              <h2 class="text-base font-bold text-slate-100">核心功能特点</h2>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc pl-4">
+                {client.features.map((f) => <li>{f}</li>)}
+              </ul>
+            </section>
+            <section class="obs-panel p-5 space-y-3">
+              <h2 class="text-base font-bold text-slate-100">支持协议与适用人群</h2>
+              <div class="flex flex-wrap gap-1.5">
+                {client.protocols.map((pr) => (
+                  <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-950 border border-slate-700 text-sky-300">{pr}</span>
+                ))}
+              </div>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc pl-4 pt-2">
+                {client.suitableUsers.map((u) => <li>{u}</li>)}
+              </ul>
+            </section>
+          </div>
+
+          {/* Deep Operational Handbook Body + Sticky TOC */}
+          {guide && (
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+              <details class="lg:hidden obs-panel p-4">
+                <summary class="text-sm font-bold text-sky-300 cursor-pointer flex items-center justify-between list-none">
+                  <span>展开 {client.name} 深度实操目录（{guide.sections.length + 1} 节）</span>
+                  <span class="font-mono text-xs text-slate-400">TOC ▼</span>
+                </summary>
+                <nav aria-label="移动端客户端目录" class="mt-3 pt-3 border-t border-slate-800">
+                  <ul class="space-y-1.5 text-xs">
+                    {guide.sections.map((sec) => (
+                      <li><a href={`#${sec.id}`} class="block py-0.5 text-slate-300 hover:text-sky-300">{sec.heading}</a></li>
+                    ))}
+                    <li><a href="#install-steps" class="block py-0.5 text-slate-300 hover:text-sky-300">安装与基础配置步骤</a></li>
+                  </ul>
+                </nav>
+              </details>
+
+              <article data-client-body class="lg:col-span-8 xl:col-span-9 obs-panel p-5 sm:p-8 obs-prose min-w-0">
+                {guide.sections.map((sec) => (
+                  <section id={sec.id} class="scroll-mt-24">
+                    <h2>{sec.heading}</h2>
+                    {sec.paragraphs.map((p) => <p set:html={formatInline(p)} />)}
+                    {sec.bullets && sec.bullets.length > 0 && (
+                      <ul>
+                        {sec.bullets.map((b) => <li set:html={formatInline(b)} />)}
+                      </ul>
+                    )}
+                    {sec.table && (
+                      <div class="overflow-x-auto my-4 rounded-lg border border-slate-800">
+                        <table class="!my-0 !block sm:!table w-full text-xs">
+                          <thead>
+                            <tr>{sec.table.headers.map((h) => <th>{h}</th>)}</tr>
+                          </thead>
+                          <tbody>
+                            {sec.table.rows.map((row) => (
+                              <tr>{row.map((cell) => <td set:html={formatInline(cell)} />)}</tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                    {sec.codeBlock && (
+                      <div class="my-4">
+                        <div class="text-[11px] font-mono text-sky-400 mb-1">{sec.codeBlock.label}</div>
+                        <pre><code>{sec.codeBlock.code}</code></pre>
+                      </div>
+                    )}
+                  </section>
+                ))}
+              </article>
+
+              <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 space-y-4 lg:sticky lg:top-28">
+                <div class="obs-panel p-4">
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-2.5 pb-2 border-b border-slate-800">配置手册目录</div>
+                  <nav aria-label="桌面端客户端目录">
+                    <ul class="space-y-1.5 text-xs">
+                      {guide.sections.map((sec) => (
+                        <li><a href={`#${sec.id}`} class="block py-0.5 text-slate-300 hover:text-sky-300 leading-snug">{sec.heading}</a></li>
+                      ))}
+                      <li><a href="#install-steps" class="block py-0.5 text-slate-300 hover:text-sky-300">安装与基础配置步骤</a></li>
+                    </ul>
+                  </nav>
+                </div>
+
+                <div class="obs-panel p-4 space-y-2 text-xs">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-teal-400">同平台客户端库入口</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    {client.platforms.map((ps) => (
+                      <a href={`/clients/${ps}/`} class="px-2 py-1 rounded bg-slate-950 border border-slate-800 hover:border-sky-500/40 text-sky-300 text-[11px]">
+                        {ps.toUpperCase()} 专栏 →
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </aside>
+            </div>
+          )}
+
+          {/* Install & Setup Guide */}
+          <section id="install-steps" class="obs-panel p-5 sm:p-6 space-y-4 scroll-mt-24">
+            <h2 class="text-lg font-bold text-slate-100">安装与基础配置步骤</h2>
+            <ol class="space-y-3 text-sm text-slate-300 list-decimal pl-5 leading-relaxed">
+              {client.installSteps.map((step) => <li>{step}</li>)}
+            </ol>
+            <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <a
+                href={client.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                class="inline-flex items-center px-4 py-2 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs sm:text-sm transition-colors"
+              >
+                前往官方项目/下载渠道 ↗
+              </a>
+              <div class="flex gap-3 text-xs">
+                <a href="/accelerators/game-accelerator-vs-vpn/" class="text-sky-400 hover:underline">游戏加速器 vs 代理区别 →</a>
+                <a href="/network-services/cross-border/" class="text-slate-400 hover:text-sky-300">查看兼容订阅服务档案 →</a>
+              </div>
+            </div>
+          </section>
+
+          <FAQAccordion items={mergedFaq} title={`${client.name} 常见问题（${mergedFaq.length} 问）`} />
+        </div>
+      </BaseLayout>
+    );
+  })()
+)}

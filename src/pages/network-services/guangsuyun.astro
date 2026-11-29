@@ -1,0 +1,399 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import StatusBadge from '../../components/ui/StatusBadge.astro';
+import NetworkTopology from '../../components/charts/NetworkTopology.astro';
+import PerformanceReport from '../../components/charts/PerformanceReport.astro';
+import UnlockMatrix from '../../components/charts/UnlockMatrix.astro';
+import AffiliateCTA from '../../components/brands/AffiliateCTA.astro';
+import FAQAccordion from '../../components/ui/FAQAccordion.astro';
+import brandsData from '../../data/brands.json';
+import testsData from '../../data/tests.json';
+import clientsData from '../../data/clients.json';
+
+const brand = brandsData.find((b) => b.slug === 'guangsuyun')!;
+const speedtestAsset = testsData.crossBorderSpeedtestBatch.assets.find((a) => a.brandSlug === 'guangsuyun');
+const extendedEvidence = testsData.guangsuyunExtendedEvidence;
+const recommendedClients = clientsData.filter((c) => (brand.clientSupport.recommendedClients as string[]).includes(c.slug));
+
+const peerBrands = brandsData.filter((b) => ['xingdaomeng', 'quanqiu', 'feimao', 'yifan', 'sogo'].includes(b.slug));
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '网络服务品牌库与风险', href: '/network-services/' },
+  { name: '跨境网络服务档案', href: '/network-services/cross-border/' },
+  { name: '光速云深度评测与资料档案', href: '/network-services/guangsuyun/' },
+];
+
+const billingLabels: Record<string, string> = {
+  monthly: '月付',
+  annual: '年付',
+  'one-time': '一次性永久',
+};
+---
+
+<BaseLayout
+  title="光速云（Guangsuyun）深度评测、套餐价格、6 份实测证据与风险审计"
+  headline="光速云（Guangsuyun）完整品牌档案与深度评测"
+  description="光速云重点合作品牌完整档案：2020年运营背景、IEPL/IPLC 专线资料、7 档套餐价格表、优惠码 AMM、59GB/69GB 冲突审计、6 份跨运营商 MiaoKo/MAI-TEST 实测截图与游戏适配边界说明。"
+  pageType="article"
+  publishedTime="2026-11-29"
+  modifiedTime={brand.lastUpdatedDate}
+  breadcrumbs={breadcrumbs}
+  faq={brand.faq}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <Breadcrumb items={breadcrumbs} />
+
+    <!-- Hero Header -->
+    <header class="obs-panel obs-glow-subtle p-6 sm:p-8 space-y-5" style={`border-top: 3px solid ${brand.accentColor};`}>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">
+          FEATURED PARTNER · 重点商业合作品牌
+        </span>
+        <StatusBadge status="Measured Data" />
+        <StatusBadge status="Conflict" />
+        <StatusBadge status="Not Tested" />
+      </div>
+
+      <div class="space-y-2">
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-50 tracking-tight">
+          光速云（Guangsuyun）完整品牌档案与深度评测
+        </h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-4xl">
+          {brand.summary}
+        </p>
+      </div>
+
+      <!-- Answer-First Executive Conclusion -->
+      <div class="rounded-lg bg-sky-500/8 border border-sky-500/30 p-4 space-y-2">
+        <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400">Answer-First · 核心评估结论</div>
+        <p class="text-sm text-slate-100 leading-relaxed">
+          光速云属于建档记录较早（2020 年起）的综合型跨境网络服务，最大优势在于<strong>“自研客户端 + 第三方订阅双开放”</strong>、覆盖从 ¥99/年轻量档与 ¥147 永久流量包到 ¥680 独享定制的全档位结构，以及本站留存的 <strong>6 份跨运营商实测截图</strong>。但下单前必须正视三项事实：1）轻量版流量存在 <strong>59GB vs 69GB</strong> 原始记录冲突；2）香港节点在实测中对 OpenAI/Gemini 解锁受限，AI 使用需切换日本或新加坡节点；3）<strong>游戏加速实测状态仍为 Not Tested</strong>，切勿把节点吞吐测速直接当作游戏降 Ping 承诺。
+        </p>
+      </div>
+
+      <!-- Quick KPI Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3">
+          <div class="text-slate-500 font-mono text-[10px]">OPERATING SINCE</div>
+          <div class="text-slate-100 font-mono font-bold text-base mt-0.5">2020 年</div>
+          <div class="text-[10px] text-slate-500">Vendor Data</div>
+        </div>
+        <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3">
+          <div class="text-slate-500 font-mono text-[10px]">ANNUAL ENTRY (EQ)</div>
+          <div class="text-sky-300 font-mono font-bold text-base mt-0.5">¥99/年 (≈¥8.25/月)</div>
+          <div class="text-[10px] text-amber-300">年付折算 · 非月付价</div>
+        </div>
+        <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3">
+          <div class="text-slate-500 font-mono text-[10px]">MONTHLY / ONE-TIME</div>
+          <div class="text-teal-300 font-mono font-bold text-base mt-0.5">¥25/月 · ¥147 永久</div>
+          <div class="text-[10px] text-slate-500">优惠码：AMM</div>
+        </div>
+        <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3">
+          <div class="text-slate-500 font-mono text-[10px]">GAME ACCELERATION</div>
+          <div class="text-slate-300 font-mono font-bold text-base mt-0.5">Not Tested</div>
+          <div class="text-[10px] text-slate-500">独立受控游戏实测待开展</div>
+        </div>
+      </div>
+
+      <AffiliateCTA slug="guangsuyun" label="光速云重点合作推广注册入口（优惠码 AMM）" accentColor={brand.accentColor} />
+
+      <div class="flex flex-wrap items-center gap-3 pt-1 text-xs">
+        <a href="/reviews/guangsuyun/" data-track-event="review_click" class="px-3.5 py-2 rounded-lg bg-slate-900 border border-sky-500/40 text-sky-300 font-semibold hover:bg-sky-500/10 transition-colors">
+          阅读光速云独立深度评测（优缺点与人群建议） →
+        </a>
+        <a href="/compare/guangsuyun-vs-feimao/" data-track-event="comparison_click" class="px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-400/50 transition-colors">
+          光速云 vs 飞猫云横评 →
+        </a>
+        <a href="/compare/guangsuyun-vs-ermao/" data-track-event="comparison_click" class="px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-400/50 transition-colors">
+          光速云 vs 二猫云横评 →
+        </a>
+        <a href="/compare/" data-track-event="comparison_click" class="px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-400/50 transition-colors">
+          全部 6 篇品牌对比 →
+        </a>
+      </div>
+    </header>
+
+    <!-- Conflict Audit Banner (Mandatory transparency!) -->
+    <section class="rounded-xl border border-rose-500/40 bg-rose-500/8 p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-bold text-rose-200">一、原始资料冲突与核实审计记录（Conflict Audit）</h2>
+        <StatusBadge status="Conflict" />
+      </div>
+      <div class="space-y-3">
+        {brand.conflicts.map((c) => (
+          <div class="rounded-lg bg-slate-950/80 border border-rose-500/25 p-3.5 text-xs space-y-1.5">
+            <div class="font-bold text-rose-300">冲突项：{c.field}</div>
+            <div class="text-slate-300">• 记录 A：{c.recordA}</div>
+            <div class="text-slate-300">• 记录 B：{c.recordB}</div>
+            <div class="text-amber-300">→ 审计处理：{c.resolution}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section 2: Pricing & Billing Deep Dive -->
+    <section class="obs-panel p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+        <div>
+          <h2 class="text-lg font-bold text-slate-100">二、套餐价格总览与月付 / 年付 / 永久包成本拆解</h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            支付方式（品牌资料）：{brand.paymentMethods.join(' / ')} · 优惠码：<code class="text-sky-300 font-mono">AMM</code>（新人优惠券；轻量版与致敬斯诺克 147 永久版不打折）
+          </p>
+        </div>
+        <StatusBadge status="Vendor Data" />
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-950 border-b border-slate-800 text-slate-400 font-mono">
+              <th class="py-2.5 px-3">套餐名称</th>
+              <th class="py-2.5 px-3">计费方式</th>
+              <th class="py-2.5 px-3">实际支付</th>
+              <th class="py-2.5 px-3">折算月均</th>
+              <th class="py-2.5 px-3">流量与重置周期</th>
+              <th class="py-2.5 px-3">折扣与说明</th>
+              <th class="py-2.5 px-3">状态</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70">
+            {brand.plans.map((p) => (
+              <tr class="hover:bg-slate-900/50">
+                <td class="py-3 px-3 font-semibold text-slate-100">{p.name}</td>
+                <td class="py-3 px-3 font-mono text-slate-300">{billingLabels[p.billingCycle] || p.billingCycle}</td>
+                <td class="py-3 px-3 font-mono font-bold text-slate-100">¥{p.price}</td>
+                <td class="py-3 px-3 font-mono text-sky-300">
+                  {p.billingCycle === 'annual' ? `≈¥${(p.price / 12).toFixed(2)}/月（年付折算）` : p.billingCycle === 'monthly' ? `¥${p.price}/月` : '一次性总价'}
+                </td>
+                <td class="py-3 px-3">
+                  <div class="font-mono text-slate-200">{p.quota}{p.unit}</div>
+                  <div class="text-[11px] text-slate-400">{p.resetCycle}</div>
+                </td>
+                <td class="py-3 px-3 text-slate-400 max-w-xs">{p.note}</td>
+                <td class="py-3 px-3"><StatusBadge status={p.status} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-2">
+        <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-3.5 space-y-1">
+          <div class="font-semibold text-sky-300">1. 轻量版（¥99/年）适用边界</div>
+          <p class="text-slate-400 leading-relaxed">适合轻度查资料、收发邮件与备用场景。必须注意 ¥8.25/月 为年付折算价，且 59GB/69GB 存在资料差异、不支持折扣与特价退款。</p>
+        </div>
+        <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-3.5 space-y-1">
+          <div class="font-semibold text-teal-300">2. 致敬斯诺克 147 永久版（¥147/247GB）</div>
+          <p class="text-slate-400 leading-relaxed">折合每 GB 约 ¥0.595 且不过期，非常适合月流量波动大、仅间歇性出国查询或作备用线路的用户，避免月付空转浪费。</p>
+        </div>
+        <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-3.5 space-y-1">
+          <div class="font-semibold text-amber-300">3. 极速版至无界版（¥25–¥138/月）</div>
+          <p class="text-slate-400 leading-relaxed">建议新用户优先从 ¥25/月（168GB）起步，结合自己本地宽带与晚高峰实测满意后，再考虑半年 9 折 / 年付 8 折长周期折扣。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Topology & Route Architecture -->
+    <div class="space-y-4">
+      <NetworkTopology
+        title="光速云 IEPL / 企业级内网专线架构参考图（Vendor Data）"
+        accentColor={brand.accentColor}
+        dataStatus="Vendor Data"
+        routeLabel="IEPL / IPLC 内网专线"
+        protocolLabel="VLESS / SS / AnyTLS"
+        destinationLabel="海外多地区节点（12+地区）"
+        mode="cross-border"
+        caption="线路架构源自品牌方资料（IEPL 专线 + 企业级内网专线，极速/定制版标注全球 IPLC），节点覆盖香港×20、台湾×5、日本×10、新加坡×10、美国×10、马来西亚×2 及英/法/德/土/泰/巴等地区。"
+      />
+    </div>
+
+    <!-- Section 4: Real Measured Speedtest Evidence (6 Screenshots!) -->
+    <section id="speedtest-evidence" class="space-y-6">
+      <div class="obs-panel p-5 space-y-2">
+        <h2 class="text-lg font-bold text-slate-100">三、实测快照证据集（2026-08-11 批次 + 2026-08-19 跨运营商 5 份 MiaoKo 截图）</h2>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          以下 6 份图片均为原始留存实测截图，未经裁剪或改写数值，完整保留了高速节点、低速异常节点（如德国 01 与美国 02）、YouTube 送中以及 OpenAI/Gemini 地区差异，供用户客观自行判断。
+        </p>
+      </div>
+
+      {speedtestAsset && (
+        <PerformanceReport
+          brandName={brand.name}
+          accentColor={brand.accentColor}
+          reportType="cross-border-snapshot"
+          dataStatus={speedtestAsset.dataStatus}
+          testedAt={speedtestAsset.testedAt}
+          toolFamily={speedtestAsset.toolFamily}
+          protocolDisplayed={speedtestAsset.protocolDisplayed}
+          image={speedtestAsset.image}
+          vendorRows={brand.vendorSpeedSnapshot?.rows || []}
+          vendorCondition={brand.vendorSpeedSnapshot?.condition}
+          limitations={testsData.crossBorderSpeedtestBatch.limitations}
+        />
+      )}
+
+      <!-- 5 Extended MiaoKo Evidence Cards -->
+      <div class="obs-panel p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+          <div>
+            <h3 class="text-base font-bold text-slate-100">光速云跨运营商实测拓展图集（电信 / 移动 / 联通 · 2026-08-19 文件批次）</h3>
+            <p class="text-xs text-slate-400 mt-0.5">覆盖长沙电信 2Gbps、广西移动 2Gbps、河北联通 2Gbps（Shadowsocks）及珠海联通 9Gbps 单线程（Vless / AnyTLS）</p>
+          </div>
+          <StatusBadge status="Measured Data" />
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {extendedEvidence.map((ev) => (
+            <figure class="rounded-lg bg-slate-950/80 border border-slate-800 p-4 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-slate-100">{ev.title}</div>
+                  <div class="text-[11px] font-mono text-slate-400 mt-0.5">{ev.protocol} · 文件时间戳 {ev.fileTimestamp}</div>
+                </div>
+                <StatusBadge status={ev.dataStatus} />
+              </div>
+              <div class="rounded overflow-hidden border border-slate-800 bg-black">
+                <img
+                  src={ev.image}
+                  alt={`光速云 ${ev.title} 原始测试截图`}
+                  loading="lazy"
+                  width="1122"
+                  height="1122"
+                  class="w-full h-auto max-h-[420px] object-contain"
+                />
+              </div>
+              <figcaption class="text-xs text-slate-400 leading-relaxed space-y-1">
+                <div class="font-mono text-[10px] text-slate-500">工具：{ev.tool}</div>
+                <p>{ev.highlights}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Game Adaptation Boundary Report -->
+    <PerformanceReport
+      brandName={brand.name}
+      accentColor={brand.accentColor}
+      reportType="game-accelerator"
+      dataStatus="Not Tested"
+      gameTestNote={brand.gameAdaptationNote}
+    />
+
+    <!-- Section 6: AI & Streaming Matrix -->
+    <UnlockMatrix
+      brandName={brand.name}
+      dataStatus={brand.streamingMatrix.dataStatus}
+      note={brand.streamingMatrix.note}
+      ai={brand.streamingMatrix.ai}
+      media={brand.streamingMatrix.media}
+    />
+
+    <!-- Section 7: Cross-Platform Client Compatibility -->
+    <section class="obs-panel p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+        <div>
+          <h2 class="text-lg font-bold text-slate-100">四、全平台客户端兼容性（自研客户端 + 第三方订阅双支持）</h2>
+          <p class="text-xs text-slate-400 mt-0.5">{brand.clientSupport.label} · 设备数量：{brand.deviceLimit}</p>
+        </div>
+        <a href="/clients/" class="text-xs font-semibold text-sky-400 hover:underline">查看全部 6 大平台客户端库 →</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {recommendedClients.map((cl) => (
+          <a href={`/clients/${cl.slug}/`} class="rounded-lg bg-slate-950/75 border border-slate-800 hover:border-sky-500/40 p-3.5 space-y-1.5 transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-slate-100">{cl.name}</span>
+              <span class="text-[10px] font-mono text-sky-300">{cl.core}</span>
+            </div>
+            <div class="text-[11px] text-slate-400">{cl.platformLabels.join(' / ')}</div>
+            <div class="text-[11px] font-semibold text-sky-400">查看安全下载与订阅导入教程 →</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section 8: Pros / Cons / Suitable / Peer Comparison -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <section class="obs-panel p-5 space-y-3 border-emerald-500/20">
+        <h2 class="text-base font-bold text-emerald-300">核心优势（基于已核实资料与截图）</h2>
+        <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
+          {brand.pros.map((p) => <li>{p}</li>)}
+        </ul>
+      </section>
+      <section class="obs-panel p-5 space-y-3 border-rose-500/20">
+        <h2 class="text-base font-bold text-rose-300">已知不足、限制与数据缺口</h2>
+        <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
+          {brand.cons.map((c) => <li>{c}</li>)}
+        </ul>
+      </section>
+      <section class="obs-panel p-5 space-y-3">
+        <h2 class="text-base font-bold text-slate-100">适合哪些用户</h2>
+        <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
+          {brand.suitableFor.map((s) => <li>{s}</li>)}
+        </ul>
+      </section>
+      <section class="obs-panel p-5 space-y-3">
+        <h2 class="text-base font-bold text-slate-100">不适合哪些用户</h2>
+        <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
+          {brand.notSuitableFor.map((s) => <li>{s}</li>)}
+        </ul>
+      </section>
+    </div>
+
+    <!-- Peer Comparison -->
+    <section class="obs-panel p-5 sm:p-6 space-y-4">
+      <h2 class="text-lg font-bold text-slate-100">五、与同类品牌横向差异对比</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-950 border-b border-slate-800 text-slate-400 font-mono">
+              <th class="py-2.5 px-3">品牌</th>
+              <th class="py-2.5 px-3">建档年份</th>
+              <th class="py-2.5 px-3">客户端开放度</th>
+              <th class="py-2.5 px-3">月付起步 / 年付折算</th>
+              <th class="py-2.5 px-3">本站实测快照</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70">
+            <tr class="bg-sky-500/5">
+              <td class="py-2.5 px-3 font-bold text-sky-300">光速云（当前）</td>
+              <td class="py-2.5 px-3 font-mono">2020</td>
+              <td class="py-2.5 px-3">自研 + 第三方双支持</td>
+              <td class="py-2.5 px-3 font-mono">¥25/月 · ≈¥8.25/月</td>
+              <td class="py-2.5 px-3 font-mono text-emerald-300">6 份（跨三网+9Gbps）</td>
+            </tr>
+            {peerBrands.map((pb) => (
+              <tr>
+                <td class="py-2.5 px-3 font-semibold">
+                  <a href={`/network-services/${pb.slug}/`} class="text-slate-100 hover:text-sky-300">{pb.name} →</a>
+                </td>
+                <td class="py-2.5 px-3 font-mono text-slate-400">{pb.foundedYear}</td>
+                <td class="py-2.5 px-3 text-slate-300">{pb.clientSupport.label.slice(0, 26)}...</td>
+                <td class="py-2.5 px-3 font-mono text-slate-300">
+                  {pb.pricingSummary.lowestMonthlyPrice ? `¥${pb.pricingSummary.lowestMonthlyPrice}/月` : '—'} ·{' '}
+                  {pb.pricingSummary.lowestAnnualMonthlyEq ? `≈¥${pb.pricingSummary.lowestAnnualMonthlyEq}/月` : '—'}
+                </td>
+                <td class="py-2.5 px-3 font-mono text-slate-400">{pb.speedtestAssetSlug ? '1 份 (08-11)' : '无独立截图'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <FAQAccordion items={brand.faq} title="光速云常见问题（FAQ）" />
+
+    <!-- Sources, Update Time & Final Transparent CTA -->
+    <section class="obs-panel p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
+        <span>信息来源：{brand.dataSources.join(' · ')}</span>
+        <span>最近核实与更新：{brand.lastUpdatedDate}</span>
+      </div>
+      <AffiliateCTA slug="guangsuyun" label="核实最新套餐与结算页：前往光速云注册入口（优惠码 AMM）" accentColor={brand.accentColor} />
+    </section>
+  </div>
+</BaseLayout>

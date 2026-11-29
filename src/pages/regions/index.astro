@@ -1,0 +1,21 @@
+---
+import SectionHubLayout from '../../layouts/SectionHubLayout.astro';
+import NetworkTopology from '../../components/charts/NetworkTopology.astro';
+import { getNavSection } from '../../data/navigation';
+import { getSectionArticles, getPillarEntry } from '../../utils/content';
+
+const section = getNavSection('regions')!;
+const articles = await getSectionArticles('regions');
+const pillar = await getPillarEntry('regions');
+---
+
+<SectionHubLayout section={section} articles={articles} pillar={pillar}>
+  <NetworkTopology
+    title="中国大陆连接海外游戏区服（港/台/日/韩/新/美/欧）路由观测模型"
+    dataStatus="Vendor Data"
+    routeLabel="海缆 / 跨境转接段"
+    protocolLabel="去回程 BGP 选路"
+    destinationLabel="目标海外区服机房"
+    caption="不同地区与三大运营商（电信/联通/移动）出海方向差异显著，实际 Ping 需结合物理距离、去回程路径与晚高峰负载综合判定。"
+  />
+</SectionHubLayout>

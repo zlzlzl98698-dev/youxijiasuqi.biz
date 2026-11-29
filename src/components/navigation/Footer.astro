@@ -1,0 +1,81 @@
+---
+import { NAV_SECTIONS, SITE_CONFIG } from '../../data/navigation';
+---
+
+<footer class="mt-16 border-t border-slate-800/90 bg-[#040811] text-slate-400">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800/80">
+      <!-- Brand Identity -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <img
+            src="/images/avatar.jpg"
+            alt="游戏加速器头像"
+            width="32"
+            height="32"
+            loading="lazy"
+            class="w-8 h-8 rounded-full object-cover object-top ring-1 ring-sky-400/40"
+          />
+          <span class="text-base font-bold text-slate-100">{SITE_CONFIG.name}</span>
+          <span class="font-mono text-xs text-slate-500">youxijiasuqi.biz</span>
+        </div>
+        <p class="text-xs leading-relaxed text-slate-400">
+          面向 PC、手游与主机玩家的专业游戏网络诊断实验室、游戏加速器评测、线路技术百科与跨境网络服务资料库。严格区分实测证据、厂商参数与商业合作。
+        </p>
+        <div class="p-3 rounded-lg bg-slate-900/70 border border-slate-800 text-[11px] leading-relaxed text-slate-400">
+          <strong class="text-amber-300">透明披露：</strong>{SITE_CONFIG.affiliateDisclosure} 本站不冒充任何第三方品牌官网，亦不以机场测速替代游戏加速实测。
+        </div>
+      </div>
+
+      <!-- Sections 01-05 -->
+      <div>
+        <h3 class="text-xs font-mono uppercase tracking-wider text-slate-300 mb-3">核心诊断与专题 (01–05)</h3>
+        <ul class="space-y-2 text-xs">
+          {NAV_SECTIONS.slice(0, 5).map((s) => (
+            <li>
+              <a href={s.href} class="hover:text-sky-400 transition-colors flex items-center gap-2">
+                <span class="font-mono text-[10px] text-slate-600">{s.number}</span>
+                <span>{s.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Sections 06-10 -->
+      <div>
+        <h3 class="text-xs font-mono uppercase tracking-wider text-slate-300 mb-3">技术百科与品牌库 (06–10)</h3>
+        <ul class="space-y-2 text-xs">
+          {NAV_SECTIONS.slice(5, 10).map((s) => (
+            <li>
+              <a href={s.href} class="hover:text-sky-400 transition-colors flex items-center gap-2">
+                <span class="font-mono text-[10px] text-slate-600">{s.number}</span>
+                <span>{s.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Governance & Trust -->
+      <div>
+        <h3 class="text-xs font-mono uppercase tracking-wider text-slate-300 mb-3">方法论与网站治理</h3>
+        <ul class="space-y-2 text-xs">
+          <li><a href="/methodology/" class="hover:text-sky-400 transition-colors">测试方法与证据分级说明</a></li>
+          <li><a href="/affiliate-disclosure/" class="hover:text-sky-400 transition-colors">推广合作与利益披露声明</a></li>
+          <li><a href="/network-services/risks/" class="hover:text-sky-400 transition-colors">品牌风险与资料冲突审计中心</a></li>
+          <li><a href="/sitemap/" class="hover:text-sky-400 transition-colors">HTML 网站地图</a></li>
+          <li><a href="/search/" class="hover:text-sky-400 transition-colors">Pagefind 全站搜索</a></li>
+          <li><a href="/about/" class="hover:text-sky-400 transition-colors">关于我们</a></li>
+          <li><a href="/contact/" class="hover:text-sky-400 transition-colors">联系方式与勘误反馈</a></li>
+          <li><a href="/privacy/" class="hover:text-sky-400 transition-colors">隐私政策</a> · <a href="/terms/" class="hover:text-sky-400 transition-colors">服务条款</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] text-slate-500">
+      <div>© 2026 {SITE_CONFIG.name} ({SITE_CONFIG.domain}) · {SITE_CONFIG.editorTeam}</div>
+      <div class="font-mono">Data Updated: {SITE_CONFIG.lastUpdated} · Static Build · zh-CN</div>
+    </div>
+  </div>
+</footer>

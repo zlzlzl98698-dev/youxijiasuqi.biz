@@ -1,0 +1,14 @@
+---
+import SectionHubLayout from '../../layouts/SectionHubLayout.astro';
+import DiagnosticTool from '../../components/diagnostics/DiagnosticTool.astro';
+import { getNavSection } from '../../data/navigation';
+import { getSectionArticles, getPillarEntry } from '../../utils/content';
+
+const section = getNavSection('diagnostics')!;
+const articles = await getSectionArticles('diagnostics');
+const pillar = await getPillarEntry('diagnostics');
+---
+
+<SectionHubLayout section={section} articles={articles} pillar={pillar}>
+  <DiagnosticTool />
+</SectionHubLayout>

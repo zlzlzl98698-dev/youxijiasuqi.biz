@@ -1,0 +1,102 @@
+---
+export interface Props {
+  status: string;
+  size?: 'xs' | 'sm';
+}
+
+const { status, size = 'xs' } = Astro.props;
+
+const map: Record<string, { dot: string; bg: string; text: string; label: string }> = {
+  'Measured Data': {
+    dot: 'bg-emerald-400',
+    bg: 'bg-emerald-500/10 border-emerald-500/30',
+    text: 'text-emerald-300',
+    label: 'Measured Data · 实测记录',
+  },
+  Supported: {
+    dot: 'bg-emerald-400',
+    bg: 'bg-emerald-500/10 border-emerald-500/30',
+    text: 'text-emerald-300',
+    label: 'Supported · 已核实支持',
+  },
+  'Vendor Data': {
+    dot: 'bg-sky-400',
+    bg: 'bg-sky-500/10 border-sky-500/30',
+    text: 'text-sky-300',
+    label: 'Vendor Data · 品牌资料',
+  },
+  Partial: {
+    dot: 'bg-amber-400',
+    bg: 'bg-amber-500/10 border-amber-500/30',
+    text: 'text-amber-300',
+    label: 'Partial · 部分支持',
+  },
+  'Historical Data': {
+    dot: 'bg-indigo-400',
+    bg: 'bg-indigo-500/10 border-indigo-500/30',
+    text: 'text-indigo-300',
+    label: 'Historical Data · 历史资料',
+  },
+  'Pending Verification': {
+    dot: 'bg-amber-400',
+    bg: 'bg-amber-500/10 border-amber-500/30',
+    text: 'text-amber-300',
+    label: 'Pending Verification · 待核实',
+  },
+  'Not Tested': {
+    dot: 'bg-slate-400',
+    bg: 'bg-slate-500/10 border-slate-500/30',
+    text: 'text-slate-300',
+    label: 'Not Tested · 尚未测试',
+  },
+  Unavailable: {
+    dot: 'bg-rose-400',
+    bg: 'bg-rose-500/10 border-rose-500/30',
+    text: 'text-rose-300',
+    label: 'Unavailable · 不可用',
+  },
+  Conflict: {
+    dot: 'bg-rose-400',
+    bg: 'bg-rose-500/15 border-rose-500/40',
+    text: 'text-rose-300',
+    label: 'Conflict · 资料冲突',
+  },
+  tutorial: {
+    dot: 'bg-teal-400',
+    bg: 'bg-teal-500/10 border-teal-500/30',
+    text: 'text-teal-300',
+    label: '教程知识体系',
+  },
+  review: {
+    dot: 'bg-sky-400',
+    bg: 'bg-sky-500/10 border-sky-500/30',
+    text: 'text-sky-300',
+    label: '测试与评测体系',
+  },
+  commercial: {
+    dot: 'bg-amber-400',
+    bg: 'bg-amber-500/10 border-amber-500/30',
+    text: 'text-amber-300',
+    label: '商业转化与品牌库',
+  },
+};
+
+const style = map[status] ?? {
+  dot: 'bg-slate-400',
+  bg: 'bg-slate-800 border-slate-700',
+  text: 'text-slate-300',
+  label: status,
+};
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full border font-mono font-medium whitespace-nowrap',
+    style.bg,
+    style.text,
+    size === 'xs' ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs',
+  ]}
+>
+  <span class={`w-1.5 h-1.5 rounded-full ${style.dot}`} aria-hidden="true"></span>
+  {style.label}
+</span>

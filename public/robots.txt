@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /search/
+
+# Compatible with Googlebot, bingbot, Baiduspider and yisouspider (Shenma)
+Sitemap: https://youxijiasuqi.biz/sitemap-index.xml
+Sitemap: https://youxijiasuqi.biz/sitemap.xml

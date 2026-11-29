@@ -1,0 +1,220 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/seo/Breadcrumb.astro';
+import StatusBadge from '../components/ui/StatusBadge.astro';
+import FAQAccordion from '../components/ui/FAQAccordion.astro';
+import { SITE_CONFIG, getNavSection } from '../data/navigation';
+import { formatInline } from '../utils/formatInline';
+import type { FAQItem, HowToStep } from '../components/seo/SEOHead.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  sectionSlug: string;
+  subcategorySlug?: string;
+  primaryKeyword: string;
+  contentSystem: 'tutorial' | 'review' | 'commercial';
+  dataStatus: string;
+  directAnswer: string;
+  publishedAt: string;
+  updatedAt: string;
+  relatedLinks?: { title: string; href: string }[];
+  faq?: FAQItem[];
+  howToSteps?: HowToStep[];
+  headings?: { depth: number; slug: string; text: string }[];
+}
+
+const {
+  title,
+  description,
+  sectionSlug,
+  subcategorySlug,
+  primaryKeyword,
+  contentSystem,
+  dataStatus,
+  directAnswer,
+  publishedAt,
+  updatedAt,
+  relatedLinks = [],
+  faq = [],
+  howToSteps = [],
+  headings = [],
+} = Astro.props;
+
+const section = getNavSection(sectionSlug);
+const sub = section?.subcategories.find((s) => s.slug === subcategorySlug);
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  ...(section ? [{ name: section.title, href: section.href }] : []),
+  ...(sub && section ? [{ name: sub.title, href: `${section.href}${sub.slug}/` }] : []),
+  { name: title, href: Astro.url.pathname },
+];
+
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pageType="article"
+  publishedTime={publishedAt}
+  modifiedTime={updatedAt}
+  category={section?.title}
+  tags={[primaryKeyword]}
+  breadcrumbs={breadcrumbs}
+  faq={faq}
+  howToSteps={howToSteps}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <Breadcrumb items={breadcrumbs} />
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Main Article Column -->
+      <article class="lg:col-span-8 space-y-6">
+        <header class="obs-panel p-5 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <StatusBadge status={contentSystem} />
+            <StatusBadge status={dataStatus} />
+            <span class="text-[11px] font-mono text-slate-400">核心词：{primaryKeyword}</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-50 tracking-tight leading-snug">
+            {title}
+          </h1>
+
+          <p class="text-sm text-slate-400 leading-relaxed">{description}</p>
+
+          <!-- GEO / AEO Answer-First Core Conclusion Box -->
+          <div data-article-answer class="rounded-lg bg-sky-500/8 border border-sky-500/30 p-4">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-1.5">
+              Answer-First · 直接结论
+            </div>
+            <p class="text-sm text-slate-100 leading-relaxed font-medium" set:html={formatInline(directAnswer)} />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-2 border-t border-slate-800/80 text-xs text-slate-500 font-mono">
+            <span class="inline-flex items-center gap-2">
+              <img
+                src="/images/avatar.jpg"
+                alt={SITE_CONFIG.editorTeam}
+                width="20"
+                height="20"
+                class="w-5 h-5 rounded-full object-cover object-top ring-1 ring-sky-400/40"
+              />
+              <span>作者：{SITE_CONFIG.editorTeam}</span>
+            </span>
+            <span>发布：{publishedAt}</span>
+            <span>更新：{updatedAt}</span>
+          </div>
+        </header>
+
+        <!-- Mobile Collapsible TOC -->
+        {tocItems.length > 0 && (
+          <details class="lg:hidden obs-panel p-4">
+            <summary class="text-sm font-bold text-sky-300 cursor-pointer flex items-center justify-between list-none">
+              <span>展开本文目录（{tocItems.length} 项）</span>
+              <span class="font-mono text-xs text-slate-400">TOC ▼</span>
+            </summary>
+            <nav aria-label="移动端文章目录" class="mt-3 pt-3 border-t border-slate-800">
+              <ul class="space-y-1.5 text-xs">
+                {tocItems.map((h) => (
+                  <li class={h.depth === 3 ? 'pl-3' : ''}>
+                    <a href={`#${h.slug}`} class="block py-0.5 text-slate-300 hover:text-sky-300">
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
+        )}
+
+        <!-- Markdown Body -->
+        <div data-article-body class="obs-panel p-5 sm:p-8 obs-prose">
+          <slot />
+        </div>
+
+        <!-- FAQ Section (matches JSON-LD FAQPage) -->
+        {faq.length > 0 && <FAQAccordion items={faq} />}
+      </article>
+
+      <!-- Sticky Observatory Sidebar -->
+      <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
+        {tocItems.length > 0 && (
+          <div class="obs-panel p-4">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-3">文章目录</div>
+            <nav aria-label="文章目录">
+              <ul class="space-y-1.5 text-xs">
+                {tocItems.map((h) => (
+                  <li class={h.depth === 3 ? 'pl-3' : ''}>
+                    <a
+                      href={`#${h.slug}`}
+                      class="block py-0.5 text-slate-400 hover:text-sky-300 transition-colors"
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        )}
+
+        <!-- Quick Diagnostic CTA -->
+        <div class="obs-panel p-4 border-sky-500/25">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-1.5">Network Lab Tool</div>
+          <h2 class="text-sm font-bold text-slate-100 mb-2">遇到高延迟、丢包或掉线？</h2>
+          <p class="text-xs text-slate-400 leading-relaxed mb-3">
+            使用规则引擎网络自查工具，按平台、运营商与症状生成针对性排查步骤与本机命令行验证命令。
+          </p>
+          <a
+            href="/diagnostics/"
+            class="inline-flex w-full items-center justify-center px-3.5 py-2 rounded-lg text-xs font-bold bg-sky-400 hover:bg-sky-300 text-slate-950 transition-colors"
+          >
+            启动网络诊断工具 →
+          </a>
+        </div>
+
+        <!-- Related Links -->
+        {relatedLinks.length > 0 && (
+          <div class="obs-panel p-4">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-3">延伸阅读与相关专题</div>
+            <ul class="space-y-2 text-xs">
+              {relatedLinks.map((lnk) => (
+                <li>
+                  <a
+                    href={lnk.href}
+                    class="flex items-center justify-between gap-2 p-2 rounded-md bg-slate-950/60 border border-slate-800/80 hover:border-sky-500/40 text-slate-300 hover:text-sky-300 transition-colors"
+                  >
+                    <span>{lnk.title}</span>
+                    <span class="font-mono text-slate-500">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <!-- Section Sibling Subcategories -->
+        {section && (
+          <div class="obs-panel p-4">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-3">
+              {section.title} · 二级专题
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              {section.subcategories.map((sc) => (
+                <a
+                  href={`${section.href}${sc.slug}/`}
+                  class="px-2.5 py-1 rounded-md text-[11px] bg-slate-950/80 border border-slate-800 text-slate-300 hover:border-sky-500/40 hover:text-sky-300 transition-colors"
+                >
+                  {sc.shortTitle}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

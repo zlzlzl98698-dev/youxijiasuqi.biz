@@ -1,0 +1,11 @@
+---
+import SectionHubLayout from '../../layouts/SectionHubLayout.astro';
+import { getNavSection } from '../../data/navigation';
+import { getSectionArticles, getPillarEntry } from '../../utils/content';
+
+const section = getNavSection('guides')!;
+const articles = await getSectionArticles('guides');
+const pillar = await getPillarEntry('guides');
+---
+
+<SectionHubLayout section={section} articles={articles} pillar={pillar} />

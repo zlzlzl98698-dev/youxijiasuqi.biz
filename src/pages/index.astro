@@ -1,0 +1,477 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NetworkTopology from '../components/charts/NetworkTopology.astro';
+import StatusBadge from '../components/ui/StatusBadge.astro';
+import FAQAccordion from '../components/ui/FAQAccordion.astro';
+import AffiliateCTA from '../components/brands/AffiliateCTA.astro';
+import brandsData from '../data/brands.json';
+import acceleratorsData from '../data/accelerators.json';
+import clientsData from '../data/clients.json';
+import testsData from '../data/tests.json';
+
+const allArticles = await getCollection('articles');
+const guangsuyun = brandsData.find((b) => b.slug === 'guangsuyun')!;
+const conflictCount = brandsData.filter((b) => b.conflicts.length > 0).length;
+const measuredCount = testsData.crossBorderSpeedtestBatch.assets.length;
+
+const homeFaq = [
+  {
+    q: 'youxijiasuqi.biz 与普通游戏资讯站或机场推荐博客有什么区别？',
+    a: '本站以游戏网络优化与游戏加速器评测为第一核心主题，建立“教程知识、测试评测、商业转化”三大独立体系；严格将专业游戏加速器与跨境网络服务（机场）分库管理，严禁将机场测速带宽或流媒体解锁直接冒充游戏加速效果。',
+  },
+  {
+    q: '网站上的交互式网络诊断工具会真实向游戏服务器发送 Ping 吗？',
+    a: '不会。普通浏览器受安全沙箱限制无法发送原生 ICMP Ping 或测量真实游戏 UDP 丢包。本站诊断工具明确标注为“规则引擎辅助诊断系统”，用于快速定位高概率成因并提供本机命令行（ping / tracert / pathping）实测指引。',
+  },
+  {
+    q: '为什么所有跨境网络服务品牌的游戏适配状态都标注为 Not Tested？',
+    a: '依据本站测试方法论，只有完成同设备、同运营商、同游戏区服、同晚高峰时间窗的加速前后 P50/P95/Jitter/丢包对照采样，才会标注游戏实测结果。在完成独立游戏对照测试前，哪怕留存了节点测速截图，也统一如实标为 Not Tested。',
+  },
+  {
+    q: '光速云为什么在跨境网络服务板块有独立重点展示？',
+    a: '光速云是本站指定的跨境网络服务重点商业合作品牌，我们在跨境服务档案中提供其完整资料、6 份实测截图与冲突审计（含 59GB/69GB 差异），并透明披露推广佣金关系；同时在游戏加速器评测体系中坚持独立标准，不混同推广与实测。',
+  },
+];
+
+const diagnosticCards = [
+  {
+    tag: 'LATENCY / PING',
+    title: '延迟与 Ping 诊断',
+    desc: '区分物理光速下限、跨洲路由绕道与本机缓冲膨胀，判断是否值得启用加速。',
+    href: '/diagnostics/what-is-good-ping-for-gaming/',
+    metric: '阈值与原理',
+  },
+  {
+    tag: 'PACKET LOSS',
+    title: '网络丢包排查',
+    desc: '解决千兆测速满速但游戏红字瞬移，分清上行 UDP 丢包与路由伪丢包。',
+    href: '/troubleshooting/packet-loss-with-normal-speed/',
+    metric: 'UDP / 物理层',
+  },
+  {
+    tag: 'JITTER / STUTTER',
+    title: '游戏卡顿与抖动',
+    desc: '定位 Wi-Fi 空口竞争、路由器队列堵塞与忽高忽低的锯齿跳 Ping 波动。',
+    href: '/troubleshooting/unstable-ping-troubleshooting/',
+    metric: 'Jitter < 10ms',
+  },
+  {
+    tag: 'CROSS-REGION',
+    title: '跨区连接与路由',
+    desc: '对比电信/联通/移动连接港、台、日、韩、新加坡及欧美服的路由差异。',
+    href: '/regions/isp-overseas-routing-differences/',
+    metric: '三网出海拓扑',
+  },
+];
+
+const accCategories = [
+  { title: 'PC 电脑游戏', desc: 'Steam / 战网 / 独立端进程级分流与反作弊兼容评估', href: '/accelerators/pc/' },
+  { title: '手机手游国际服', desc: 'Android / iOS 弱网防掉线、5G/Wi-Fi 防切网与登录优化', href: '/accelerators/mobile/' },
+  { title: '主机游戏优化', desc: 'PS5 / Xbox / Switch NAT Type 2 / A-B 改善与加速盒方案', href: '/accelerators/console/' },
+  { title: '海外与国际服', desc: '跨区匹配延迟控制、登录认证排错与区服中点策略', href: '/accelerators/overseas/' },
+  { title: '低延迟与稳态需求', desc: '聚焦晚高峰 P95 尾延迟、Jitter 抖动与 0% 丢包验收', href: '/accelerators/low-latency/' },
+  { title: '性价比与计费模型', desc: '包月、季付、年付折算与可暂停小时包 TCO 成本对比', href: '/pricing/database/' },
+];
+
+const clientPlatforms = [
+  { slug: 'windows', name: 'Windows', count: clientsData.filter((c) => c.platforms.includes('windows')).length, note: 'Clash Verge Rev / v2rayN / FlClash 等' },
+  { slug: 'android', name: 'Android', count: clientsData.filter((c) => c.platforms.includes('android')).length, note: 'v2rayNG / FlClash / Hiddify / Karing 等' },
+  { slug: 'ios', name: 'iPhone / iPad', count: clientsData.filter((c) => c.platforms.includes('ios')).length, note: 'Shadowrocket / Stash / Surge 5 等' },
+  { slug: 'macos', name: 'macOS', count: clientsData.filter((c) => c.platforms.includes('macos')).length, note: '区分 Intel 与 Apple Silicon 架构' },
+  { slug: 'linux', name: 'Linux', count: clientsData.filter((c) => c.platforms.includes('linux')).length, note: 'DEB / RPM / AppImage 与 v2rayA WebUI' },
+  { slug: 'openwrt', name: 'OpenWrt 软路由', count: clientsData.filter((c) => c.platforms.includes('openwrt')).length, note: 'OpenClash / PassWall2 / Nikki (24.10+)' },
+];
+
+const techCards = [
+  { code: 'BGP', title: 'BGP 多线智能路由', desc: '理解自治系统选路与三网入口接入逻辑', href: '/network-tech/what-is-bgp-route/' },
+  { code: 'CN2', title: 'CN2 GT / GIA 与 163 区别', desc: '识别 59.43 与 202.97 跳点及晚高峰差异', href: '/network-tech/cn2-vs-standard-international/' },
+  { code: 'IEPL/IPLC', title: 'IEPL 与 IPLC 专线解析', desc: '二层以太网专线机制与游戏适用边界', href: '/network-tech/iepl-vs-iplc-differences/' },
+  { code: 'NAT/QoS', title: '主机 NAT 类型与 SQM 队列', desc: '打通 FullCone / Type 2 与消除缓冲膨胀', href: '/network-tech/nat-type-console-gaming/' },
+];
+
+const latestTutorials = allArticles
+  .filter((a) => ['guides', 'troubleshooting', 'diagnostics', 'platforms'].includes(a.data.section))
+  .slice(0, 8);
+---
+
+<BaseLayout
+  title="游戏加速器与网络诊断中心 — 评测、网络诊断、线路技术与品牌资料库"
+  description="youxijiasuqi.biz 专业游戏网络诊断实验室：提供游戏加速器选型评测、规则辅助网络故障自查、Ping/抖动/丢包排查教程、六大平台代理客户端大全、统一套餐价格数据库与 32 家跨境网络服务实测档案。"
+  pageType="website"
+  faq={homeFaq}
+>
+  <!-- SCREEN 1: HERO -->
+  <section class="obs-grid border-b border-slate-800/80 bg-gradient-to-b from-[#071020] via-[#060b14] to-[#060b14]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-xs font-mono text-sky-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            DARK NETWORK OBSERVATORY · YOUXIJIASUQI.BIZ
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-50 tracking-tight leading-tight">
+            游戏加速器与网络诊断中心
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            从网络延迟、丢包、线路质量到游戏加速器选择，帮助玩家理解问题、定位原因并找到合适的网络优化方案。
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="/diagnostics/"
+              class="px-5 py-3 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-sm transition-colors"
+            >
+              开始网络诊断
+            </a>
+            <a
+              href="/accelerators/"
+              class="px-5 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-100 font-semibold text-sm border border-slate-700 hover:border-sky-500/50 transition-colors"
+            >
+              查看加速器评测
+            </a>
+          </div>
+          <!-- Transparent verified inventory stats (real counts, zero fake live telemetry) -->
+          <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800/80">
+            <div>
+              <div class="font-mono text-lg sm:text-xl font-bold text-slate-100">10 / 90+</div>
+              <div class="text-[11px] text-slate-400">一级 / 二级专题矩阵</div>
+            </div>
+            <div>
+              <div class="font-mono text-lg sm:text-xl font-bold text-sky-300">{acceleratorsData.length} + {brandsData.length}</div>
+              <div class="text-[11px] text-slate-400">加速器 + 跨境品牌分库</div>
+            </div>
+            <div>
+              <div class="font-mono text-lg sm:text-xl font-bold text-teal-300">{measuredCount} + 5</div>
+              <div class="text-[11px] text-slate-400">留存实测节点快照</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <NetworkTopology
+            title="游戏联机端到端网络路径示意"
+            accentColor="#38BDF8"
+            dataStatus="Vendor Data"
+            routeLabel="优化路由 / 专线传输段"
+            protocolLabel="UDP / TCP 封装"
+            destinationLabel="国际服游戏机房"
+            mode="game-accelerator"
+            caption="示意图展示玩家设备经家庭网关、运营商入口与跨境路由抵达游戏服务器的 5 个关键观测段。不含虚假实时监控跳动数字，具体延迟请以本机命令行及受控实测为准。"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-16">
+    <!-- SCREEN 2: NETWORK DIAGNOSTICS ENTRY -->
+    <section class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">02 · Network Diagnostics</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-50 mt-1">游戏网络诊断入口</h2>
+        </div>
+        <a href="/diagnostics/" class="text-xs font-semibold text-sky-400 hover:text-sky-300">
+          打开交互式规则自查工具 →
+        </a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {diagnosticCards.map((card) => (
+          <a href={card.href} class="obs-panel obs-panel-hover p-5 flex flex-col justify-between gap-4 group">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] text-sky-400">{card.tag}</span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400">{card.metric}</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100 group-hover:text-sky-300 transition-colors">{card.title}</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">{card.desc}</p>
+            </div>
+            <span class="text-xs font-semibold text-sky-400">进入排查指南 →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- SCREEN 3: GAME ACCELERATOR RECOMMENDATIONS -->
+    <section class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">03 · Game Accelerators</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-50 mt-1">游戏加速器推荐与场景分类</h2>
+        </div>
+        <a href="/accelerators/" class="text-xs font-semibold text-sky-400 hover:text-sky-300">
+          进入游戏加速器专题中心 →
+        </a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {accCategories.map((item) => (
+          <a href={item.href} class="obs-panel obs-panel-hover p-5 space-y-2 group">
+            <h3 class="text-base font-bold text-slate-100 group-hover:text-sky-300 transition-colors">{item.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+            <div class="pt-1 text-xs font-mono text-sky-400">查看选型框架 →</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- SCREEN 4: GAME NETWORK LAB -->
+    <section class="obs-panel p-6 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">04 · Game Network Observatory Lab</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-50 mt-1">游戏网络实验室与证据审计</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <StatusBadge status="Measured Data" />
+          <StatusBadge status="Not Tested" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="/diagnostics/quality-reports/" class="rounded-lg bg-slate-950/75 border border-slate-800 hover:border-sky-500/40 p-4 space-y-2 transition-colors">
+          <div class="font-mono text-xs text-emerald-300">实测证据库</div>
+          <h3 class="text-sm font-bold text-slate-100">节点实测快照与游戏测试模板</h3>
+          <p class="text-xs text-slate-400">收录 2026-08-11 批次实测 PNG 与光速云 5 份 MiaoKo 截图，明确标注非受控游戏加速测试。</p>
+        </a>
+        <a href="/diagnostics/before-after-accelerator-testing/" class="rounded-lg bg-slate-950/75 border border-slate-800 hover:border-sky-500/40 p-4 space-y-2 transition-colors">
+          <div class="font-mono text-xs text-sky-300">20 字段对照标准</div>
+          <h3 class="text-sm font-bold text-slate-100">加速前后受控对照方法</h3>
+          <p class="text-xs text-slate-400">同运营商、同设备、同区服晚高峰采样 P50/P95/Jitter/丢包率，拒绝虚假降幅数字。</p>
+        </a>
+        <a href="/regions/overseas-server-route-analysis/" class="rounded-lg bg-slate-950/75 border border-slate-800 hover:border-sky-500/40 p-4 space-y-2 transition-colors">
+          <div class="font-mono text-xs text-teal-300">跨区路由观测</div>
+          <h3 class="text-sm font-bold text-slate-100">不同地区与三网路由分析</h3>
+          <p class="text-xs text-slate-400">拆解港/台/日/韩/新/美服去回程不对称、海缆路径与晚高峰关口拥堵机制。</p>
+        </a>
+        <a href="/network-services/risks/" class="rounded-lg bg-slate-950/75 border border-slate-800 hover:border-rose-500/40 p-4 space-y-2 transition-colors">
+          <div class="font-mono text-xs text-rose-300">资料冲突审计</div>
+          <h3 class="text-sm font-bold text-slate-100">已发现 {conflictCount} 家品牌资料冲突</h3>
+          <p class="text-xs text-slate-400">公开公示光速云流量口径、Firefly/云界线链接冲突及优惠码差异，不静默覆盖。</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: CLIENTS DATABASE -->
+    <section class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-teal-400">05 · Proxy Clients Registry</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-50 mt-1">六大平台第三方代理客户端大全（{clientsData.length} 款独立档案）</h2>
+        </div>
+        <a href="/clients/" class="text-xs font-semibold text-sky-400 hover:text-sky-300">
+          查看完整客户端矩阵 →
+        </a>
+      </div>
+      <p class="text-xs text-slate-400">
+        提示：第三方代理客户端用于接入合规代理订阅，不等同于专业游戏加速器；本站优先提供官方 GitHub / App Store 入口并附安全与维护状态警告。
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {clientPlatforms.map((p) => (
+          <a href={`/clients/${p.slug}/`} class="obs-panel obs-panel-hover p-4 flex items-center justify-between gap-3 group">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-base font-bold text-slate-100 group-hover:text-sky-300 transition-colors">{p.name}</h3>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-sky-300">
+                  {p.count} 款
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">{p.note}</p>
+            </div>
+            <span class="font-mono text-slate-500 group-hover:text-sky-400">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- SCREEN 6: NETWORK TECH ENCYCLOPEDIA -->
+    <section class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">06 · Routing & Protocol Encyclopedia</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-50 mt-1">线路与网络技术百科</h2>
+        </div>
+        <a href="/network-tech/" class="text-xs font-semibold text-sky-400 hover:text-sky-300">
+          浏览全部线路技术词条 →
+        </a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {techCards.map((t) => (
+          <a href={t.href} class="obs-panel obs-panel-hover p-5 space-y-2 group">
+            <span class="inline-block font-mono text-[11px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/25">
+              {t.code}
+            </span>
+            <h3 class="text-sm font-bold text-slate-100 group-hover:text-sky-300 transition-colors">{t.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">{t.desc}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- SCREEN 7: BRAND DATABASE + GUANGSUYUN FEATURED PARTNER MODULE -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-amber-400">07 · Dual Brand Databases</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-50 mt-1">游戏加速器与跨境网络服务品牌双库</h2>
+        </div>
+        <a href="/network-services/" class="text-xs font-semibold text-sky-400 hover:text-sky-300">
+          进入全量品牌数据库 →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Game Accelerators Separation Box -->
+        <div class="lg:col-span-5 obs-panel p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-100">专业游戏加速器品牌（独立分类）</h3>
+            <StatusBadge status="Vendor Data" />
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            专攻游戏进程级加速与主机联机优化，与跨境机场严格分库展示，不混用流量计费体系。
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            {acceleratorsData.map((acc) => (
+              <a
+                href={`/network-services/game-accelerators/#${acc.slug}`}
+                class="p-2.5 rounded-lg bg-slate-950/75 border border-slate-800 hover:border-emerald-500/40 transition-colors"
+              >
+                <div class="text-xs font-semibold text-slate-100">{acc.name}</div>
+                <div class="text-[10px] font-mono text-slate-500 mt-0.5">游戏实测：{acc.gameTestStatus}</div>
+              </a>
+            ))}
+          </div>
+          <a href="/network-services/game-accelerators/" class="inline-block text-xs font-semibold text-emerald-400 hover:text-emerald-300">
+            查看游戏加速器产品对比库 →
+          </a>
+        </div>
+
+        <!-- Guangsuyun Featured Partner Module -->
+        <div class="lg:col-span-7 obs-panel obs-glow-subtle p-5 sm:p-6 border-sky-500/35 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">
+              重点商业合作品牌 · 跨境网络服务档案
+            </span>
+            <StatusBadge status={guangsuyun.dataStatus} />
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-50">
+              <a href="/network-services/guangsuyun/" class="hover:text-sky-300 transition-colors">
+                光速云（Guangsuyun）— 2020 年运营 · IEPL 专线与全量实测证据专区
+              </a>
+            </h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              提供自研客户端 + Clash/Shadowrocket 第三方订阅，覆盖 12+ 地区节点、¥99/年轻量版（折算约 ¥8.25/月，原始资料存在 59GB/69GB 冲突已公开标注）、¥147 永久流量包与 ¥25/月极速版。本站留存 6 份跨运营商实测截图，同时明确标注游戏加速尚未受控实测（Not Tested）。
+            </p>
+          </div>
+          <AffiliateCTA slug="guangsuyun" label="光速云合作注册入口（优惠码 AMM）" compact={true} accentColor="#38BDF8" />
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+            <a href="/network-services/guangsuyun/" class="font-semibold text-sky-400 hover:text-sky-300">
+              阅读光速云完整深度评测与 6 份实测图 →
+            </a>
+            <a href="/network-services/cross-border/" class="text-slate-400 hover:text-sky-300">
+              查看全部 {brandsData.length} 家跨境服务档案 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 8: DEEP TUTORIALS & TROUBLESHOOTING -->
+    <section class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-teal-400">08 · Guides & Troubleshooting</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-50 mt-1">深度教程与故障排查精选</h2>
+        </div>
+        <div class="flex gap-4 text-xs font-semibold">
+          <a href="/guides/" class="text-sky-400 hover:text-sky-300">使用教程 →</a>
+          <a href="/troubleshooting/" class="text-sky-400 hover:text-sky-300">故障排查 →</a>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {latestTutorials.map((art) => {
+          const slug = art.id.split('/').pop()?.replace(/\.md$/, '') || art.id;
+          return (
+            <a
+              href={`/${art.data.section}/${slug}/`}
+              class="obs-panel obs-panel-hover p-4 flex flex-col justify-between gap-3 group"
+            >
+              <div class="space-y-2">
+                <StatusBadge status={art.data.contentSystem} />
+                <h3 class="text-sm font-bold text-slate-100 group-hover:text-sky-300 transition-colors leading-snug">
+                  {art.data.title}
+                </h3>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">{art.data.description}</p>
+              </div>
+              <span class="text-[11px] font-mono text-sky-400">查看步骤 →</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- SCREEN 9: LATEST UPDATES LOG -->
+    <section class="obs-panel p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">09 · Observatory Changelog</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-100 mt-0.5">最新更新与数据状态动态</h2>
+        </div>
+        <span class="font-mono text-xs text-slate-500">Updated: 2026-11-29</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+        <a href="/accelerators/" class="p-3 rounded-lg bg-slate-950/75 border border-slate-800 hover:border-sky-500/40">
+          <div class="font-mono text-[10px] text-sky-400">最新评测框架</div>
+          <div class="font-semibold text-slate-100 mt-1">8 篇加速器核心决策指南上线</div>
+        </a>
+        <a href="/pricing/database/" class="p-3 rounded-lg bg-slate-950/75 border border-slate-800 hover:border-sky-500/40">
+          <div class="font-mono text-[10px] text-amber-400">最新套餐库</div>
+          <div class="font-semibold text-slate-100 mt-1">163 条分层价格与历史记录入库</div>
+        </a>
+        <a href="/diagnostics/quality-reports/" class="p-3 rounded-lg bg-slate-950/75 border border-slate-800 hover:border-sky-500/40">
+          <div class="font-mono text-[10px] text-emerald-400">最新实测归档</div>
+          <div class="font-semibold text-slate-100 mt-1">2026-08 批次 22 份原始截图存档</div>
+        </a>
+        <a href="/clients/" class="p-3 rounded-lg bg-slate-950/75 border border-slate-800 hover:border-sky-500/40">
+          <div class="font-mono text-[10px] text-teal-400">最新客户端库</div>
+          <div class="font-semibold text-slate-100 mt-1">6 大平台 24 款客户端安全审计</div>
+        </a>
+        <a href="/network-services/risks/" class="p-3 rounded-lg bg-slate-950/75 border border-slate-800 hover:border-rose-500/40">
+          <div class="font-mono text-[10px] text-rose-400">最新风险预警</div>
+          <div class="font-semibold text-slate-100 mt-1">{conflictCount} 家品牌链接/价格冲突公开</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SCREEN 10: FAQ & GOVERNANCE STATEMENT -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-5 obs-panel p-5 sm:p-6 space-y-4">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">10 · Mission & Transparency</span>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-100">网站定位、测试边界与推广说明</h2>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          <strong class="text-slate-100">youxijiasuqi.biz</strong> 聚焦游戏网络延迟、丢包诊断、路由原理与加速器理性选型，并独立维护跨境网络服务资料档案。所有内容严格执行六级数据状态标识（Measured / Vendor / Historical / Not Tested / Pending Verification / Conflict）。
+        </p>
+        <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
+          <li>不编造任何搜索量、排名、虚拟评分、虚假实测延迟或未核实价格；</li>
+          <li>不把年付折算价冒充月付价格，不把推广链接冒充第三方官方主页；</li>
+          <li>不把机场吞吐测速或流媒体解锁直接作为游戏加速性能证明。</li>
+        </ul>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <a href="/methodology/" class="px-3 py-1.5 rounded-md text-xs font-medium bg-slate-900 border border-slate-700 text-sky-300 hover:border-sky-500/50">
+            测试方法说明
+          </a>
+          <a href="/affiliate-disclosure/" class="px-3 py-1.5 rounded-md text-xs font-medium bg-slate-900 border border-slate-700 text-amber-300 hover:border-amber-500/50">
+            商业推广声明
+          </a>
+          <a href="/sitemap/" class="px-3 py-1.5 rounded-md text-xs font-medium bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-500/50">
+            HTML 网站地图
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <FAQAccordion items={homeFaq} title="关于游戏加速器与本站数据的常见问题" />
+      </div>
+    </section>
+  </div>
+</BaseLayout>

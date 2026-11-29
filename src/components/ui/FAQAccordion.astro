@@ -1,0 +1,28 @@
+---
+import type { FAQItem } from '../seo/SEOHead.astro';
+import { formatInline } from '../../utils/formatInline';
+
+export interface Props {
+  items: FAQItem[];
+  title?: string;
+}
+
+const { items, title = '常见问题（FAQ）' } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="obs-panel p-5 sm:p-6">
+    <h2 class="text-lg font-bold text-slate-100 mb-4">{title}</h2>
+    <div class="divide-y divide-slate-800/80">
+      {items.map((item, idx) => (
+        <details class="group py-3.5 first:pt-0 last:pb-0" open={idx === 0}>
+          <summary class="flex items-start justify-between gap-4 cursor-pointer list-none text-sm font-semibold text-slate-200 hover:text-sky-300 transition-colors">
+            <span>{item.q}</span>
+            <span class="font-mono text-slate-500 group-open:rotate-45 transition-transform shrink-0">+</span>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed pr-6" set:html={formatInline(item.a)} />
+        </details>
+      ))}
+    </div>
+  </section>
+)}

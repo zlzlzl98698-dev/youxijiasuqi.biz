@@ -1,0 +1,162 @@
+---
+import brandsData from '../../data/brands.json';
+import { getBrandReview } from '../../data/brand-reviews';
+
+const slimBrands = brandsData.map((b) => {
+  const rev = getBrandReview(b.slug);
+  return {
+    slug: b.slug,
+    name: b.name,
+    englishName: b.englishName,
+    foundedYear: b.foundedYear,
+    dataStatus: b.dataStatus,
+    plansCount: b.plans.length,
+    lowestMonthly: b.pricingSummary.lowestMonthlyPrice,
+    lowestAnnualEq: b.pricingSummary.lowestAnnualMonthlyEq,
+    hasOneTime: b.pricingSummary.hasOneTimePack,
+    coupons: b.coupons.map((c) => `${c.code}（${c.status}）`).join(' / '),
+    clientLabel: b.clientSupport.label,
+    routeTypes: b.routeTypes.join('；'),
+    protocols: b.protocols.join(' / '),
+    deviceLimit: b.deviceLimit,
+    hasImg: b.speedtestAssetSlug ? '有（2026-08-11）' : '无独立原图',
+    aiNote: `${b.streamingMatrix.dataStatus} · ${b.streamingMatrix.ai.map((a) => `${a.service}:${a.status}`).join(', ')}`,
+    conflictsCount: b.conflicts.length,
+    missingCount: b.missingFields.length,
+    verdictSnippet: rev ? rev.reviewAngle : b.uniqueAngle,
+  };
+});
+---
+
+<section class="obs-panel p-5 sm:p-6 space-y-5 border-sky-500/25" id="brand-comparator-widget">
+  <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-800">
+    <div>
+      <div class="text-[10px] font-mono uppercase tracking-wider text-sky-400">Interactive Multi-Brand Spec Comparator</div>
+      <h2 class="text-lg font-bold text-slate-100 mt-0.5">32 家品牌任意 2–3 家同口径规格对照器</h2>
+      <p class="text-xs text-slate-400 mt-1">
+        直接读取本地结构化品牌库，无需生成千篇一律的 N×N 重复对比页面即可即时同台比对价格、客户端限制、实测证据与风险冲突。
+      </p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+    <div>
+      <label for="cmp-select-a" class="block font-mono text-[11px] text-sky-300 mb-1">品牌 A</label>
+      <select id="cmp-select-a" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-slate-100">
+        {slimBrands.map((b) => (
+          <option value={b.slug} selected={b.slug === 'guangsuyun'}>{b.name}（{b.dataStatus} · {b.plansCount}档）</option>
+        ))}
+      </select>
+    </div>
+    <div>
+      <label for="cmp-select-b" class="block font-mono text-[11px] text-teal-300 mb-1">品牌 B</label>
+      <select id="cmp-select-b" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-slate-100">
+        {slimBrands.map((b) => (
+          <option value={b.slug} selected={b.slug === 'xingdaomeng'}>{b.name}（{b.dataStatus} · {b.plansCount}档）</option>
+        ))}
+      </select>
+    </div>
+    <div>
+      <label for="cmp-select-c" class="block font-mono text-[11px] text-amber-300 mb-1">品牌 C（可选）</label>
+      <select id="cmp-select-c" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-slate-100">
+        <option value="">— 不对比第三家 —</option>
+        {slimBrands.map((b) => (
+          <option value={b.slug} selected={b.slug === 'feimao'}>{b.name}（{b.dataStatus} · {b.plansCount}档）</option>
+        ))}
+      </select>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto rounded-lg border border-slate-800">
+    <table class="w-full text-left border-collapse text-xs" id="cmp-result-table">
+      <thead>
+        <tr class="bg-slate-950 border-b border-slate-800 text-slate-300 font-mono" id="cmp-thead-row">
+          <th class="py-2.5 px-3">核查维度</th>
+          <th class="py-2.5 px-3 text-sky-300">品牌 A</th>
+          <th class="py-2.5 px-3 text-teal-300">品牌 B</th>
+          <th class="py-2.5 px-3 text-amber-300">品牌 C</th>
+        </tr>
+      </thead>
+      <tbody id="cmp-tbody" class="divide-y divide-slate-800/70"></tbody>
+    </table>
+  </div>
+</section>
+
+<script define:vars={{ slimBrands }}>
+  const map = new Map(slimBrands.map((b) => [b.slug, b]));
+  const selA = document.getElementById('cmp-select-a');
+  const selB = document.getElementById('cmp-select-b');
+  const selC = document.getElementById('cmp-select-c');
+  const theadRow = document.getElementById('cmp-thead-row');
+  const tbody = document.getElementById('cmp-tbody');
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function renderComparator() {
+    const picks = [selA?.value, selB?.value, selC?.value]
+      .filter(Boolean)
+      .map((s) => map.get(s))
+      .filter(Boolean);
+
+    if (!theadRow || !tbody || picks.length === 0) return;
+
+    theadRow.innerHTML =
+      '<th class="py-2.5 px-3 w-32">核查维度</th>' +
+      picks
+        .map(
+          (b, i) =>
+            `<th class="py-2.5 px-3 ${i === 0 ? 'text-sky-300' : i === 1 ? 'text-teal-300' : 'text-amber-300'}">${esc(b.name)}（${esc(b.englishName)}）</th>`
+        )
+        .join('');
+
+    const rows = [
+      ['数据状态', (b) => esc(b.dataStatus)],
+      ['运营记录年份', (b) => esc(b.foundedYear)],
+      ['收录套餐档数', (b) => `${b.plansCount} 档`],
+      ['常规月付起步', (b) => (b.lowestMonthly !== null ? `¥${b.lowestMonthly}/月` : '无常规月付记录')],
+      ['年付最低折算', (b) => (b.lowestAnnualEq !== null ? `≈¥${b.lowestAnnualEq}/月（年折）` : '—')],
+      ['一次性不过期包', (b) => (b.hasOneTime ? '有收录' : '未收录')],
+      ['优惠码与冲突', (b) => esc(b.coupons)],
+      ['客户端开放度', (b) => esc(b.clientLabel)],
+      ['声明线路 / 协议', (b) => `${esc(b.routeTypes)}｜${esc(b.protocols)}`],
+      ['设备并发限制', (b) => esc(b.deviceLimit)],
+      ['独立测速快照', (b) => esc(b.hasImg)],
+      ['AI 状态摘要', (b) => esc(b.aiNote)],
+      ['冲突 / 待核实缺口', (b) => `${b.conflictsCount} 冲突 / ${b.missingCount} 缺口`],
+      ['游戏加速实测', () => '<span class="text-amber-300 font-mono">Not Tested</span>'],
+      [
+        '直达入口',
+        (b) =>
+          `<div class="flex flex-wrap gap-2"><a data-nav="reviews" data-slug="${esc(b.slug)}" href="/reviews/" class="text-sky-400 underline">读评测</a><a data-nav="network-services" data-slug="${esc(b.slug)}" href="/network-services/" class="text-teal-300 underline">看价目</a></div>`,
+      ],
+    ];
+
+    tbody.innerHTML = rows
+      .map(
+        ([label, fn]) =>
+          `<tr class="hover:bg-slate-900/50"><td class="py-2.5 px-3 font-semibold text-slate-200 whitespace-nowrap">${label}</td>${picks
+            .map((b) => `<td class="py-2.5 px-3 text-slate-300 leading-relaxed">${fn(b)}</td>`)
+            .join('')}</tr>`
+      )
+      .join('');
+
+    tbody.querySelectorAll('a[data-nav][data-slug]').forEach((node) => {
+      const a = node;
+      const base = a.getAttribute('data-nav');
+      const slug = a.getAttribute('data-slug');
+      if (base && slug) {
+        a.setAttribute('href', '/' + base + '/' + slug + '/');
+      }
+    });
+  }
+
+  selA?.addEventListener('change', renderComparator);
+  selB?.addEventListener('change', renderComparator);
+  selC?.addEventListener('change', renderComparator);
+  renderComparator();
+</script>

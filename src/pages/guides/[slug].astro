@@ -1,0 +1,52 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import SubcategoryView from '../../components/sections/SubcategoryView.astro';
+import { getNavSection } from '../../data/navigation';
+import { getSectionArticles } from '../../utils/content';
+
+export async function getStaticPaths() {
+  const section = getNavSection('guides')!;
+  const articles = await getSectionArticles('guides');
+  return [
+    ...section.subcategories.map((sub) => ({
+      params: { slug: sub.slug },
+      props: { kind: 'sub' as const, sub, articles },
+    })),
+    ...articles.map((art) => ({
+      params: { slug: art.slug },
+      props: { kind: 'article' as const, entry: art.entry },
+    })),
+  ];
+}
+
+const section = getNavSection('guides')!;
+const props = Astro.props;
+let rendered: Awaited<ReturnType<typeof render>> | null = null;
+if (props.kind === 'article') {
+  rendered = await render(props.entry);
+}
+---
+
+{props.kind === 'sub' ? (
+  <SubcategoryView section={section} sub={props.sub} sectionArticles={props.articles} />
+) : (
+  <ArticleLayout
+    title={props.entry.data.title}
+    description={props.entry.data.description}
+    sectionSlug="guides"
+    subcategorySlug={props.entry.data.subcategory}
+    primaryKeyword={props.entry.data.primaryKeyword}
+    contentSystem={props.entry.data.contentSystem}
+    dataStatus={props.entry.data.dataStatus}
+    directAnswer={props.entry.data.directAnswer}
+    publishedAt={props.entry.data.publishedAt}
+    updatedAt={props.entry.data.updatedAt}
+    relatedLinks={props.entry.data.relatedLinks}
+    faq={props.entry.data.faq}
+    howToSteps={props.entry.data.howToSteps}
+    headings={rendered?.headings}
+  >
+    {rendered && <rendered.Content />}
+  </ArticleLayout>
+)}

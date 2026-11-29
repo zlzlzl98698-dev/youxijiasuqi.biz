@@ -1,0 +1,45 @@
+---
+import SectionHubLayout from '../../layouts/SectionHubLayout.astro';
+import StatusBadge from '../../components/ui/StatusBadge.astro';
+import { getNavSection } from '../../data/navigation';
+import { getSectionArticles, getPillarEntry } from '../../utils/content';
+import acceleratorsData from '../../data/accelerators.json';
+
+const section = getNavSection('accelerators')!;
+const articles = await getSectionArticles('accelerators');
+const pillar = await getPillarEntry('accelerators');
+---
+
+<SectionHubLayout section={section} articles={articles} pillar={pillar}>
+  <section class="obs-panel p-5 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold text-slate-100">专业游戏加速器候选分库卡片（与跨境机场严格隔离）</h2>
+        <p class="text-xs text-slate-400 mt-0.5">
+          基于厂商公开产品结构建档，跨运营商晚高峰受控实测前统一标注 Not Tested，不编造主观评分或虚构降幅。
+        </p>
+      </div>
+      <StatusBadge status="Not Tested" />
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {acceleratorsData.map((acc) => (
+        <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-4 flex flex-col justify-between gap-3" style={`border-left: 3px solid ${acc.accentColor};`}>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-100">{acc.name}</h3>
+              <StatusBadge status={acc.gameTestStatus} />
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">{acc.summary}</p>
+            <div class="text-[11px] font-mono text-sky-300">{acc.billingModel}</div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs">
+            <span class="text-[10px] font-mono text-slate-500">{acc.platforms.slice(0, 3).join(' / ')}</span>
+            <a href={`/network-services/game-accelerators/#${acc.slug}`} class="text-sky-400 font-semibold hover:text-sky-300">
+              详细档案 →
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</SectionHubLayout>

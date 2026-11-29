@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/seo/Breadcrumb.astro';
+
+const breadcrumbs = [{ name: '首页', href: '/' }, { name: '关于我们', href: '/about/' }];
+---
+
+<BaseLayout
+  title="关于我们 — youxijiasuqi.biz 游戏网络诊断实验室"
+  description="了解 youxijiasuqi.biz 的站点定位、独立编辑与实测原则、三大内容体系架构以及商业合作边界。"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <Breadcrumb items={breadcrumbs} />
+    <article class="obs-panel p-6 sm:p-8 obs-prose">
+      <div class="not-prose flex items-center gap-4 mb-6 pb-5 border-b border-slate-800">
+        <img
+          src="/images/avatar.jpg"
+          alt="youxijiasuqi.biz 站点头像"
+          width="64"
+          height="64"
+          class="w-16 h-16 rounded-full object-cover object-top ring-2 ring-sky-400/50 shadow-lg"
+        />
+        <div>
+          <div class="text-xs font-mono text-sky-400">DARK NETWORK OBSERVATORY</div>
+          <div class="text-lg font-bold text-slate-100">游戏加速器 · youxijiasuqi.biz</div>
+        </div>
+      </div>
+      <h1>关于游戏加速器（youxijiasuqi.biz）</h1>
+      <p>
+        <strong>youxijiasuqi.biz（游戏加速器）</strong>是一个面向中文 PC、手游与主机玩家的专业游戏网络诊断实验室与技术资料平台，致力于用可复现、可核实的工程方法拆解游戏高延迟、丢包、抖动与跨区路由问题。
+      </p>
+      <h2>我们的定位原则</h2>
+      <ul>
+        <li><strong>游戏网络优化为第一核心</strong>：涵盖游戏加速器评测框架、交互式故障自查、区服路由分析与实操排错教程。</li>
+        <li><strong>严格区分不同产品形态</strong>：专用游戏加速器与跨境网络服务（机场）、第三方代理客户端分库管理、分价格表对比，不混淆测试结论。</li>
+        <li><strong>六级数据透明度</strong>：全站统一使用 Measured Data、Vendor Data、Historical Data、Not Tested、Pending Verification 与 Conflict 标识，绝不虚构任何测速数值或搜索排名。</li>
+      </ul>
+      <h2>三大独立内容体系</h2>
+      <p>全站内容在统一 SEO/GEO 架构下清晰划分为：教程知识体系（解决具体网络与配置问题）、测试与评测体系（坚持对照实验与原始截图证据）与商业转化体系（透明披露合作与联盟佣金关系）。</p>
+
+      <h2 id="editorial-team">编辑团队、分工与测试方法资质</h2>
+      <p><strong>游戏加速器网络实验室编辑部</strong>由长期从事跨境骨干路由分析、家庭软路由调优及游戏网络排错的工程编辑组成，内容生产与校对严格遵循三审机制：</p>
+      <ul>
+        <li><strong>网络测试工程组</strong>：负责制定 20 项受控游戏对照实测字段、核对电信/联通/移动晚高峰（20:30–22:30）路由追踪与丢包日志，并执行“测速大图不充当游戏加速结论”的一票否决审查。</li>
+        <li><strong>客户端与系统安全组</strong>：维护 Windows、Android、iOS、macOS、Linux 与 OpenWrt 共 24 款主流工具技术档案，逐一验证开源 GitHub 仓库与第三方应用商店假冒风险（如 Google Play NekoBox 风险警示）。</li>
+        <li><strong>商业审计与冲突校对组</strong>：专职核对品牌套餐价格变动、优惠码口径差异与推广返佣边界，发现双源数据矛盾时强制挂出 <code>Conflict</code> 标识并公开双源原始表述。</li>
+      </ul>
+
+      <h2>实验环境与零虚构承诺</h2>
+      <ul>
+        <li><strong>受控网络基准规范</strong>：所有正式对外发布的游戏加速延迟对比须基于千兆有线网卡直连环境完成，剥离 Wi-Fi 干扰与本机后台上传，严禁凭空编造“平均降 Ping X ms”营销文案。</li>
+        <li><strong>历史快照留痕</strong>：已存档的 2026-08-11 及 2026-08-19 跨境节点实测快照保留原始文件 SHA-256 与采集时间戳，明确限制其仅反映当日测速机环境状态。</li>
+        <li><strong>纠错与下架机制</strong>：任何读者、开发者或品牌方均可通过 <a href="/contact/">联系方式与勘误反馈</a> 提交官方实时结算页凭证，经复核确认后 48 小时内更新并留存历史价格变动时间轴。</li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

@@ -1,0 +1,1310 @@
+[
+  {
+    "sectionNumber": "01",
+    "sectionSlug": "accelerators",
+    "sectionTitle": "游戏加速器推荐",
+    "sectionUrl": "/accelerators/",
+    "secondaryClusters": [
+      {
+        "slug": "ranking",
+        "title": "游戏加速器排行榜",
+        "url": "/accelerators/ranking/",
+        "primaryKeyword": "游戏加速器排行榜",
+        "publishedArticles": [],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "pc",
+        "title": "电脑游戏加速器",
+        "url": "/accelerators/pc/",
+        "primaryKeyword": "电脑游戏加速器",
+        "publishedArticles": [
+          {
+            "title": "游戏加速器适合哪些游戏：按联机架构与延迟敏感度分类评估",
+            "url": "/accelerators/which-games-need-accelerator/",
+            "primaryKeyword": "游戏加速器适合哪些游戏",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "mobile",
+        "title": "手机游戏加速器",
+        "url": "/accelerators/mobile/",
+        "primaryKeyword": "手机游戏加速器",
+        "publishedArticles": [],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "console",
+        "title": "主机游戏网络优化",
+        "url": "/accelerators/console/",
+        "primaryKeyword": "主机游戏网络优化",
+        "publishedArticles": [],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "overseas",
+        "title": "海外游戏加速器",
+        "url": "/accelerators/overseas/",
+        "primaryKeyword": "海外游戏加速器",
+        "publishedArticles": [
+          {
+            "title": "游戏加速器是否适合跨区游戏：区服匹配、延迟补偿与账号合规边界",
+            "url": "/accelerators/accelerator-for-cross-region-gaming/",
+            "primaryKeyword": "跨区游戏加速器",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "global-servers",
+        "title": "国际服游戏加速器",
+        "url": "/accelerators/global-servers/",
+        "primaryKeyword": "国际服游戏加速器",
+        "publishedArticles": [],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "low-latency",
+        "title": "低延迟游戏加速器",
+        "url": "/accelerators/low-latency/",
+        "primaryKeyword": "低延迟游戏加速器",
+        "publishedArticles": [
+          {
+            "title": "游戏加速器是否真的能够降低延迟：物理光速边界与降 Ping 成立条件",
+            "url": "/accelerators/does-accelerator-reduce-ping/",
+            "primaryKeyword": "游戏加速器能降低延迟吗",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "stable",
+        "title": "稳定游戏加速器",
+        "url": "/accelerators/stable/",
+        "primaryKeyword": "稳定游戏加速器",
+        "publishedArticles": [
+          {
+            "title": "游戏加速器如何判断稳定性：P95 延迟、抖动曲线与晚高峰压力测试指标",
+            "url": "/accelerators/how-to-evaluate-stability/",
+            "primaryKeyword": "游戏加速器稳定性判断",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "free",
+        "title": "免费游戏加速器",
+        "url": "/accelerators/free/",
+        "primaryKeyword": "免费游戏加速器",
+        "publishedArticles": [
+          {
+            "title": "游戏加速器免费版与付费版区别：成本来源、限流机制与适用场景",
+            "url": "/accelerators/free-vs-paid-game-accelerator/",
+            "primaryKeyword": "免费游戏加速器",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "buying-guide",
+        "title": "游戏加速器选择指南",
+        "url": "/accelerators/buying-guide/",
+        "primaryKeyword": "游戏加速器哪个好",
+        "publishedArticles": [
+          {
+            "title": "游戏加速器和 VPN 有什么区别：原理、延迟、分流与封号风险全对比",
+            "url": "/accelerators/game-accelerator-vs-vpn/",
+            "primaryKeyword": "游戏加速器和 VPN 有什么区别",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "游戏加速器应该怎么选：从网络诊断到计费模式的完整决策指南",
+            "url": "/accelerators/how-to-choose-game-accelerator/",
+            "primaryKeyword": "游戏加速器哪个好",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "同价位游戏加速器与跨境网络服务怎么横评？七维度同口径对比框架",
+            "url": "/accelerators/how-to-compare-same-price-services/",
+            "primaryKeyword": "同价位网络服务怎么对比",
+            "upgradeStage": "new"
+          },
+          {
+            "title": "游戏加速器是否需要长期订阅：年卡风险、停玩空置与按小时替代分析",
+            "url": "/accelerators/long-term-subscription-worth-it/",
+            "primaryKeyword": "游戏加速器长期订阅",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      }
+    ]
+  },
+  {
+    "sectionNumber": "02",
+    "sectionSlug": "pricing",
+    "sectionTitle": "价格与套餐",
+    "sectionUrl": "/pricing/",
+    "secondaryClusters": [
+      {
+        "slug": "ranking",
+        "title": "游戏加速器价格排行",
+        "url": "/pricing/ranking/",
+        "primaryKeyword": "游戏加速器价格排行",
+        "publishedArticles": [],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "monthly",
+        "title": "月付套餐",
+        "url": "/pricing/monthly/",
+        "primaryKeyword": "游戏加速器月卡",
+        "publishedArticles": [
+          {
+            "title": "游戏加速器多少钱一个月：不同计费模型与市场价位区间拆解",
+            "url": "/pricing/monthly-cost-guide/",
+            "primaryKeyword": "游戏加速器多少钱一个月",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "quarterly",
+        "title": "季付套餐",
+        "url": "/pricing/quarterly/",
+        "primaryKeyword": "游戏加速器季卡",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "yearly",
+        "title": "年付套餐",
+        "url": "/pricing/yearly/",
+        "primaryKeyword": "游戏加速器年卡",
+        "publishedArticles": [
+          {
+            "title": "游戏加速器年付是否划算：折扣换算公式与盈亏平衡点测算",
+            "url": "/pricing/yearly-plan-worth-it/",
+            "primaryKeyword": "游戏加速器年付是否划算",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "free",
+        "title": "免费套餐",
+        "url": "/pricing/free/",
+        "primaryKeyword": "免费游戏加速器套餐",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "budget",
+        "title": "低价套餐",
+        "url": "/pricing/budget/",
+        "primaryKeyword": "便宜游戏加速器",
+        "publishedArticles": [
+          {
+            "title": "20 元以内月付跨境服务与游戏加速器怎么选？真实套餐边界与防坑指南",
+            "url": "/pricing/budget-20-yuan-monthly-guide/",
+            "primaryKeyword": "20 元以内月付机场与加速器",
+            "upgradeStage": "new"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "one-time",
+        "title": "不限时套餐",
+        "url": "/pricing/one-time/",
+        "primaryKeyword": "不限时游戏加速器",
+        "publishedArticles": [
+          {
+            "title": "月付套餐与不限时流量包/时长包哪个更划算？真实使用成本与风险精算",
+            "url": "/pricing/one-time-vs-monthly-plan-cost/",
+            "primaryKeyword": "月付和不限时套餐哪个划算",
+            "upgradeStage": "new"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "value-comparison",
+        "title": "性价比对比",
+        "url": "/pricing/value-comparison/",
+        "primaryKeyword": "游戏加速器性价比",
+        "publishedArticles": [
+          {
+            "title": "如何计算游戏加速与跨境网络的长期使用成本（TCO 模型）",
+            "url": "/pricing/long-term-cost-analysis/",
+            "primaryKeyword": "如何计算长期使用成本",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "月付与年付如何选择：四类玩家画像与阶段升级策略",
+            "url": "/pricing/monthly-vs-yearly-choice/",
+            "primaryKeyword": "月付与年付如何选择",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "游戏加速器与网络服务退款规则指南：下单前必查的五项条款",
+            "url": "/pricing/refund-policy-guide/",
+            "primaryKeyword": "游戏加速器退款规则",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "不同流量套餐如何计算成本：月重置、年总流量与一次性不限时包避坑",
+            "url": "/pricing/traffic-cost-calculation/",
+            "primaryKeyword": "流量套餐成本计算",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "100GB / 300GB 流量够用多久？节点倍率算法与游戏/AI/视频真实用量测算",
+            "url": "/pricing/traffic-multiplier-and-100gb-guide/",
+            "primaryKeyword": "100GB 流量够用多久",
+            "upgradeStage": "new"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "database",
+        "title": "套餐价格数据库",
+        "url": "/pricing/database/",
+        "primaryKeyword": "游戏加速器套餐对比",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      }
+    ]
+  },
+  {
+    "sectionNumber": "03",
+    "sectionSlug": "platforms",
+    "sectionTitle": "游戏与平台",
+    "sectionUrl": "/platforms/",
+    "secondaryClusters": [
+      {
+        "slug": "windows",
+        "title": "Windows 游戏",
+        "url": "/platforms/windows/",
+        "primaryKeyword": "Windows 游戏加速器",
+        "publishedArticles": [
+          {
+            "title": "Windows 游戏网络优化完整指南：网卡参数、QoS 与系统代理清理",
+            "url": "/platforms/windows-network-optimization/",
+            "primaryKeyword": "Windows 游戏网络优化",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "android",
+        "title": "Android 游戏",
+        "url": "/platforms/android/",
+        "primaryKeyword": "Android 游戏网络优化",
+        "publishedArticles": [
+          {
+            "title": "Android 游戏网络设置：5G/Wi-Fi 防切换断线、私人 DNS 与后台保活",
+            "url": "/platforms/android-game-network-settings/",
+            "primaryKeyword": "Android 游戏网络设置",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "ios",
+        "title": "iOS 游戏",
+        "url": "/platforms/ios/",
+        "primaryKeyword": "iPhone 游戏网络优化",
+        "publishedArticles": [
+          {
+            "title": "iPhone 游戏网络设置：关闭无线局域网助理、低数据模式与延迟排查",
+            "url": "/platforms/iphone-game-network-settings/",
+            "primaryKeyword": "iPhone 游戏网络设置",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "macos",
+        "title": "macOS 游戏",
+        "url": "/platforms/macos/",
+        "primaryKeyword": "macOS 网络优化",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "steam",
+        "title": "Steam 游戏",
+        "url": "/platforms/steam/",
+        "primaryKeyword": "Steam 游戏网络",
+        "publishedArticles": [
+          {
+            "title": "Steam 下载速度与游戏延迟区别：为何满速下载依然进游戏高 Ping",
+            "url": "/platforms/steam-download-vs-ping/",
+            "primaryKeyword": "Steam 下载速度与游戏延迟区别",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "playstation",
+        "title": "PlayStation",
+        "url": "/platforms/playstation/",
+        "primaryKeyword": "PS5 网络连接",
+        "publishedArticles": [
+          {
+            "title": "PS5 网络连接优化：NAT Type 1/2/3 解析、桥接改拨号与有线调优",
+            "url": "/platforms/ps5-network-optimization/",
+            "primaryKeyword": "PS5 网络连接优化",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "xbox",
+        "title": "Xbox",
+        "url": "/platforms/xbox/",
+        "primaryKeyword": "Xbox 网络连接",
+        "publishedArticles": [
+          {
+            "title": "Xbox 网络连接问题排查：NAT 严格、Teredo 无法获取与多人联机修复",
+            "url": "/platforms/xbox-connection-issues/",
+            "primaryKeyword": "Xbox 网络连接问题",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "switch",
+        "title": "Nintendo Switch",
+        "url": "/platforms/switch/",
+        "primaryKeyword": "Nintendo Switch 网络设置",
+        "publishedArticles": [
+          {
+            "title": "Nintendo Switch NAT 类型说明（A/B/C/D/F）与 P2P 联机优化方案",
+            "url": "/platforms/switch-nat-type-guide/",
+            "primaryKeyword": "Switch NAT 类型说明",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "pc-global",
+        "title": "PC 国际服",
+        "url": "/platforms/pc-global/",
+        "primaryKeyword": "PC 国际服游戏延迟",
+        "publishedArticles": [
+          {
+            "title": "国际服游戏连接优化全攻略：注册、登录认证、更新与战斗服分段排错",
+            "url": "/platforms/global-server-connection-optimization/",
+            "primaryKeyword": "国际服游戏连接优化",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "mobile-global",
+        "title": "手机国际服",
+        "url": "/platforms/mobile-global/",
+        "primaryKeyword": "手机国际服游戏加速",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      }
+    ]
+  },
+  {
+    "sectionNumber": "04",
+    "sectionSlug": "regions",
+    "sectionTitle": "游戏区服与跨区",
+    "sectionUrl": "/regions/",
+    "secondaryClusters": [
+      {
+        "slug": "hong-kong",
+        "title": "香港服务器",
+        "url": "/regions/hong-kong/",
+        "primaryKeyword": "港服游戏延迟",
+        "publishedArticles": [
+          {
+            "title": "香港服务器与日本服务器如何选择：地域、运营商与玩家生态综合对比",
+            "url": "/regions/hk-vs-jp-game-server/",
+            "primaryKeyword": "香港服务器与日本服务器如何选择",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "taiwan",
+        "title": "台湾服务器",
+        "url": "/regions/taiwan/",
+        "primaryKeyword": "台服游戏延迟",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "japan",
+        "title": "日本服务器",
+        "url": "/regions/japan/",
+        "primaryKeyword": "日服游戏延迟",
+        "publishedArticles": [
+          {
+            "title": "国内连接日本游戏服务器延迟高怎么办：海缆路径、运营商差异与排错",
+            "url": "/regions/china-to-japan-high-ping/",
+            "primaryKeyword": "国内连接日本游戏服务器延迟高怎么办",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "korea",
+        "title": "韩国服务器",
+        "url": "/regions/korea/",
+        "primaryKeyword": "韩服游戏延迟",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "singapore",
+        "title": "新加坡服务器",
+        "url": "/regions/singapore/",
+        "primaryKeyword": "新加坡游戏服务器",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "usa",
+        "title": "美国服务器",
+        "url": "/regions/usa/",
+        "primaryKeyword": "美服游戏延迟",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "europe",
+        "title": "欧洲服务器",
+        "url": "/regions/europe/",
+        "primaryKeyword": "欧服游戏延迟",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "southeast-asia",
+        "title": "东南亚服务器",
+        "url": "/regions/southeast-asia/",
+        "primaryKeyword": "东南亚游戏服务器",
+        "publishedArticles": [
+          {
+            "title": "东南亚游戏服务器连接问题解析：新加坡枢纽路由、三网绕道与排查方案",
+            "url": "/regions/sea-game-server-issues/",
+            "primaryKeyword": "东南亚游戏服务器连接问题",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "cross-region",
+        "title": "跨区游戏",
+        "url": "/regions/cross-region/",
+        "primaryKeyword": "跨区匹配网络延迟",
+        "publishedArticles": [
+          {
+            "title": "跨区匹配网络延迟分析：延迟补偿机制、高低 Ping 差与组队选服策略",
+            "url": "/regions/cross-region-matchmaking-latency/",
+            "primaryKeyword": "跨区匹配网络延迟分析",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "overseas-connection",
+        "title": "海外服务器连接",
+        "url": "/regions/overseas-connection/",
+        "primaryKeyword": "海外游戏掉线",
+        "publishedArticles": [
+          {
+            "title": "不同运营商连接海外服务器的区别：电信、联通、移动宽带路由特征对比",
+            "url": "/regions/isp-overseas-routing-differences/",
+            "primaryKeyword": "不同运营商连接海外服务器的区别",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "海外游戏服务器路由分析：从本地光猫到海外机房的 6 段链路拆解",
+            "url": "/regions/overseas-server-route-analysis/",
+            "primaryKeyword": "海外游戏服务器路由分析",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      }
+    ]
+  },
+  {
+    "sectionNumber": "05",
+    "sectionSlug": "diagnostics",
+    "sectionTitle": "网络测速与诊断",
+    "sectionUrl": "/diagnostics/",
+    "secondaryClusters": [
+      {
+        "slug": "ping-test",
+        "title": "Ping 延迟测试",
+        "url": "/diagnostics/ping-test/",
+        "primaryKeyword": "Ping 延迟测试",
+        "publishedArticles": [
+          {
+            "title": "Ping 值多少适合游戏：按游戏类型划分的延迟阈值与体感标准",
+            "url": "/diagnostics/what-is-good-ping-for-gaming/",
+            "primaryKeyword": "Ping 值多少适合游戏",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "jitter-test",
+        "title": "网络抖动测试",
+        "url": "/diagnostics/jitter-test/",
+        "primaryKeyword": "Jitter 抖动",
+        "publishedArticles": [
+          {
+            "title": "Jitter 抖动对游戏有什么影响：为什么延迟波动比恒定高 Ping 更致命",
+            "url": "/diagnostics/jitter-impact-on-gaming/",
+            "primaryKeyword": "Jitter 抖动对游戏有什么影响",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "packet-loss-test",
+        "title": "丢包率测试",
+        "url": "/diagnostics/packet-loss-test/",
+        "primaryKeyword": "游戏丢包率测试",
+        "publishedArticles": [
+          {
+            "title": "游戏丢包率如何判断：区分真丢包、上行丢包与中间路由 ICMP 限速",
+            "url": "/diagnostics/how-to-measure-packet-loss/",
+            "primaryKeyword": "游戏丢包率如何判断",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "traceroute",
+        "title": "路由追踪",
+        "url": "/diagnostics/traceroute/",
+        "primaryKeyword": "Traceroute 路由追踪",
+        "publishedArticles": [
+          {
+            "title": "如何用 Windows 资源监视器精准提取正在对局的游戏服务器 IP（抓服实战）",
+            "url": "/diagnostics/find-game-server-ip-resource-monitor/",
+            "primaryKeyword": "如何查看游戏服务器 IP",
+            "upgradeStage": "new"
+          },
+          {
+            "title": "如何查看游戏服务器路由：获取目标 IP 与读懂每一跳的物理含义",
+            "url": "/diagnostics/how-to-check-game-server-route/",
+            "primaryKeyword": "如何查看游戏服务器路由",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "stability",
+        "title": "网络稳定性",
+        "url": "/diagnostics/stability/",
+        "primaryKeyword": "游戏网络不稳定",
+        "publishedArticles": [
+          {
+            "title": "如何判断网络问题来自运营商还是本地：三段二分法快速定界",
+            "url": "/diagnostics/isp-vs-local-network-issue/",
+            "primaryKeyword": "判断网络问题来自运营商还是本地",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "bandwidth",
+        "title": "带宽测试",
+        "url": "/diagnostics/bandwidth/",
+        "primaryKeyword": "游戏延迟与带宽",
+        "publishedArticles": [
+          {
+            "title": "游戏延迟与网络下载速度有什么区别：为什么千兆宽带打游戏依然卡",
+            "url": "/diagnostics/ping-vs-download-speed/",
+            "primaryKeyword": "游戏延迟与网络下载速度有什么区别",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "dns-check",
+        "title": "DNS 诊断",
+        "url": "/diagnostics/dns-check/",
+        "primaryKeyword": "DNS 优化",
+        "publishedArticles": [],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "quality-reports",
+        "title": "网络质量报告",
+        "url": "/diagnostics/quality-reports/",
+        "primaryKeyword": "游戏网络质量报告",
+        "publishedArticles": [],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "test-methods",
+        "title": "游戏网络测试方法",
+        "url": "/diagnostics/test-methods/",
+        "primaryKeyword": "游戏网络测试方法",
+        "publishedArticles": [
+          {
+            "title": "如何进行游戏加速前后对比测试：20 项受控实验标准与反虚构规范",
+            "url": "/diagnostics/before-after-accelerator-testing/",
+            "primaryKeyword": "游戏加速前后对比测试",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      }
+    ]
+  },
+  {
+    "sectionNumber": "06",
+    "sectionSlug": "network-tech",
+    "sectionTitle": "线路与网络技术",
+    "sectionUrl": "/network-tech/",
+    "secondaryClusters": [
+      {
+        "slug": "bgp",
+        "title": "BGP 线路",
+        "url": "/network-tech/bgp/",
+        "primaryKeyword": "BGP 网络",
+        "publishedArticles": [
+          {
+            "title": "BGP 线路是什么：多线互联、智能选路与游戏网络稳定性原理解析",
+            "url": "/network-tech/what-is-bgp-route/",
+            "primaryKeyword": "BGP 线路是什么",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "cn2",
+        "title": "CN2 线路",
+        "url": "/network-tech/cn2/",
+        "primaryKeyword": "CN2 线路",
+        "publishedArticles": [
+          {
+            "title": "CN2 与普通国际线路区别：163 骨干网、CN2 GT 与 CN2 GIA 全解析",
+            "url": "/network-tech/cn2-vs-standard-international/",
+            "primaryKeyword": "CN2 与普通国际线路区别",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "iepl",
+        "title": "IEPL 专线",
+        "url": "/network-tech/iepl/",
+        "primaryKeyword": "IEPL 专线",
+        "publishedArticles": [
+          {
+            "title": "专线是否一定能够降低游戏延迟：入口距离、落地质量与超售瓶颈分析",
+            "url": "/network-tech/does-leased-line-lower-ping/",
+            "primaryKeyword": "专线是否一定能够降低游戏延迟",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "IEPL 与 IPLC 有什么区别：二层以太网专线、内网传输与游戏适用边界",
+            "url": "/network-tech/iepl-vs-iplc-differences/",
+            "primaryKeyword": "IEPL 与 IPLC 有什么区别",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "iplc",
+        "title": "IPLC 专线",
+        "url": "/network-tech/iplc/",
+        "primaryKeyword": "IPLC 专线",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "relay",
+        "title": "网络中转",
+        "url": "/network-tech/relay/",
+        "primaryKeyword": "网络中转原理",
+        "publishedArticles": [],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "direct",
+        "title": "直连线路",
+        "url": "/network-tech/direct/",
+        "primaryKeyword": "公网直连线路",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "international-routing",
+        "title": "国际网络路由",
+        "url": "/network-tech/international-routing/",
+        "primaryKeyword": "国际网络路由",
+        "publishedArticles": [
+          {
+            "title": "游戏网络路由如何影响 Ping：跳数、绕路、Peering 与非对称路径",
+            "url": "/network-tech/how-routing-affects-ping/",
+            "primaryKeyword": "游戏网络路由如何影响 Ping",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "dns",
+        "title": "DNS 技术",
+        "url": "/network-tech/dns/",
+        "primaryKeyword": "DNS 优化原理",
+        "publishedArticles": [
+          {
+            "title": "DNS 是否能够降低游戏延迟：解析原理、CDN 调度与常见误区纠偏",
+            "url": "/network-tech/does-dns-reduce-ping/",
+            "primaryKeyword": "DNS 是否能够降低游戏延迟",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "ipv4-ipv6",
+        "title": "IPv4 / IPv6",
+        "url": "/network-tech/ipv4-ipv6/",
+        "primaryKeyword": "IPv4 与 IPv6",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "nat-qos",
+        "title": "NAT 与 QoS",
+        "url": "/network-tech/nat-qos/",
+        "primaryKeyword": "NAT 类型",
+        "publishedArticles": [
+          {
+            "title": "NAT 类型对主机游戏的影响：PS5 / Xbox / Switch 联机架构全解",
+            "url": "/network-tech/nat-type-console-gaming/",
+            "primaryKeyword": "NAT 类型对主机游戏的影响",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "Wi-Fi 与有线网络的区别：半双工空口竞争、信道干扰与竞技联机选择",
+            "url": "/network-tech/wifi-vs-ethernet-gaming/",
+            "primaryKeyword": "Wi-Fi 与有线网络的区别",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 2
+      }
+    ]
+  },
+  {
+    "sectionNumber": "07",
+    "sectionSlug": "clients",
+    "sectionTitle": "客户端与工具",
+    "sectionUrl": "/clients/",
+    "secondaryClusters": [
+      {
+        "slug": "windows",
+        "title": "Windows 客户端",
+        "url": "/clients/windows/",
+        "primaryKeyword": "Windows 代理客户端",
+        "publishedArticles": [],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "android",
+        "title": "Android 客户端",
+        "url": "/clients/android/",
+        "primaryKeyword": "Android 代理客户端",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "ios",
+        "title": "iPhone / iPad 客户端",
+        "url": "/clients/ios/",
+        "primaryKeyword": "iOS 代理客户端",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "macos",
+        "title": "macOS 客户端",
+        "url": "/clients/macos/",
+        "primaryKeyword": "macOS 代理客户端",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "linux",
+        "title": "Linux 客户端",
+        "url": "/clients/linux/",
+        "primaryKeyword": "Linux 代理客户端",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "openwrt",
+        "title": "OpenWrt / 软路由",
+        "url": "/clients/openwrt/",
+        "primaryKeyword": "OpenWrt 游戏网络配置",
+        "publishedArticles": [],
+        "plannedBacklogCount": 2
+      }
+    ]
+  },
+  {
+    "sectionNumber": "08",
+    "sectionSlug": "guides",
+    "sectionTitle": "使用教程",
+    "sectionUrl": "/guides/",
+    "secondaryClusters": [
+      {
+        "slug": "accelerator-install",
+        "title": "游戏加速器安装",
+        "url": "/guides/accelerator-install/",
+        "primaryKeyword": "游戏加速器安装教程",
+        "publishedArticles": [
+          {
+            "title": "游戏加速器安装完整教程：安全下载、模式选择与异常回滚步骤",
+            "url": "/guides/accelerator-install-complete-guide/",
+            "primaryKeyword": "游戏加速器安装完整教程",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "加速器或代理卸载后上不了网怎么办？残留虚拟网卡、系统代理与 LSP 一键修复指南",
+            "url": "/guides/fix-no-internet-after-uninstalling-accelerator/",
+            "primaryKeyword": "卸载加速器上不了网",
+            "upgradeStage": "new"
+          }
+        ],
+        "plannedBacklogCount": 0
+      },
+      {
+        "slug": "windows-setup",
+        "title": "Windows 设置",
+        "url": "/guides/windows-setup/",
+        "primaryKeyword": "Windows 游戏网络设置",
+        "publishedArticles": [
+          {
+            "title": "Clash Verge Rev 安装、导入订阅与 TUN 模式配置完整教程（Windows / macOS / Linux）",
+            "url": "/guides/clash-verge-rev-setup-and-tun-guide/",
+            "primaryKeyword": "Clash Verge Rev 安装与 TUN 配置",
+            "upgradeStage": "new"
+          },
+          {
+            "title": "如何使用路由追踪（Tracert / MTR / NextTrace）：从命令到瓶颈定位实战",
+            "url": "/guides/traceroute-tutorial/",
+            "primaryKeyword": "如何使用路由追踪",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "Windows 游戏网络优化教程：从网卡驱动到防火墙放行的实操清单",
+            "url": "/guides/windows-game-network-guide/",
+            "primaryKeyword": "Windows 游戏网络优化教程",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "android-setup",
+        "title": "Android 设置",
+        "url": "/guides/android-setup/",
+        "primaryKeyword": "Android 游戏设置",
+        "publishedArticles": [
+          {
+            "title": "手机游戏网络设置教程：Android 与 iOS 稳定低抖动实操指南",
+            "url": "/guides/mobile-game-network-guide/",
+            "primaryKeyword": "手机游戏网络设置",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "v2rayN 与 v2rayNG 订阅导入、核心选择与防杀后台完整教程（Windows / Android）",
+            "url": "/guides/v2rayn-and-v2rayng-subscription-guide/",
+            "primaryKeyword": "v2rayN 与 v2rayNG 订阅导入教程",
+            "upgradeStage": "new"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "ios-setup",
+        "title": "iOS 设置",
+        "url": "/guides/ios-setup/",
+        "primaryKeyword": "iOS 游戏设置",
+        "publishedArticles": [
+          {
+            "title": "Shadowrocket（小火箭）iOS 添加订阅、分流配置与连不上排查完整指南",
+            "url": "/guides/shadowrocket-ios-setup-troubleshooting/",
+            "primaryKeyword": "Shadowrocket 添加订阅与排查",
+            "upgradeStage": "new"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "macos-setup",
+        "title": "macOS 设置",
+        "url": "/guides/macos-setup/",
+        "primaryKeyword": "macOS 游戏设置",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "console-setup",
+        "title": "主机网络设置",
+        "url": "/guides/console-setup/",
+        "primaryKeyword": "主机网络设置",
+        "publishedArticles": [
+          {
+            "title": "如何选择游戏服务器地区：延迟、丢包、语言匹配与时段综合决策",
+            "url": "/guides/how-to-choose-game-region/",
+            "primaryKeyword": "如何选择游戏服务器地区",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "用 Windows 电脑做主机中继网关（共享加速器热点/网口给 PS5 / Switch / Xbox）教程",
+            "url": "/guides/pc-sharing-acceleration-to-ps5-switch/",
+            "primaryKeyword": "PC 共享加速给 PS5 Switch",
+            "upgradeStage": "new"
+          }
+        ],
+        "plannedBacklogCount": 0
+      },
+      {
+        "slug": "soft-router-setup",
+        "title": "软路由配置",
+        "url": "/guides/soft-router-setup/",
+        "primaryKeyword": "软路由游戏网络优化",
+        "publishedArticles": [],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "wifi-optimization",
+        "title": "Wi-Fi 优化",
+        "url": "/guides/wifi-optimization/",
+        "primaryKeyword": "Wi-Fi 游戏优化",
+        "publishedArticles": [
+          {
+            "title": "如何判断网络拥堵：晚高峰时间窗对比与 Bufferbloat 缓冲膨胀检测",
+            "url": "/guides/network-congestion-diagnosis/",
+            "primaryKeyword": "如何判断网络拥堵",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "ethernet-optimization",
+        "title": "有线网络优化",
+        "url": "/guides/ethernet-optimization/",
+        "primaryKeyword": "有线网络优化",
+        "publishedArticles": [
+          {
+            "title": "如何检查本地网络问题：5 分钟排查光猫、路由器、网线与占网设备",
+            "url": "/guides/local-network-inspection-guide/",
+            "primaryKeyword": "如何检查本地网络问题",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "dns-configuration",
+        "title": "DNS 配置",
+        "url": "/guides/dns-configuration/",
+        "primaryKeyword": "游戏 DNS 配置",
+        "publishedArticles": [
+          {
+            "title": "游戏更新下载异常处理：速度归零、校验循环与 CDN 节点切换教程",
+            "url": "/guides/game-update-download-fix/",
+            "primaryKeyword": "游戏更新下载异常处理",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      }
+    ]
+  },
+  {
+    "sectionNumber": "09",
+    "sectionSlug": "troubleshooting",
+    "sectionTitle": "故障排查",
+    "sectionUrl": "/troubleshooting/",
+    "secondaryClusters": [
+      {
+        "slug": "high-ping",
+        "title": "游戏延迟高",
+        "url": "/troubleshooting/high-ping/",
+        "primaryKeyword": "游戏延迟高怎么办",
+        "publishedArticles": [
+          {
+            "title": "游戏 Ping 突然变高怎么办：从局内突升排查到快速恢复指南",
+            "url": "/troubleshooting/sudden-ping-spike-fix/",
+            "primaryKeyword": "游戏 Ping 突然变高怎么办",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "packet-loss",
+        "title": "游戏丢包",
+        "url": "/troubleshooting/packet-loss/",
+        "primaryKeyword": "游戏丢包怎么办",
+        "publishedArticles": [
+          {
+            "title": "游戏丢包但网速正常怎么办：UDP 丢包定位与端到端修复手册",
+            "url": "/troubleshooting/packet-loss-with-normal-speed/",
+            "primaryKeyword": "游戏丢包但网速正常怎么办",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "lag-stutter",
+        "title": "游戏卡顿",
+        "url": "/troubleshooting/lag-stutter/",
+        "primaryKeyword": "游戏卡顿怎么办",
+        "publishedArticles": [
+          {
+            "title": "路由器导致游戏卡顿的原因：硬件瓶颈、双层 NAT 与 QoS 失效深度排查",
+            "url": "/troubleshooting/router-causing-game-lag/",
+            "primaryKeyword": "路由器导致游戏卡顿的原因",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "游戏延迟不稳定如何排查：治本消除忽高忽低的跳 Ping 波动",
+            "url": "/troubleshooting/unstable-ping-troubleshooting/",
+            "primaryKeyword": "游戏延迟不稳定如何排查",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "disconnection",
+        "title": "游戏掉线",
+        "url": "/troubleshooting/disconnection/",
+        "primaryKeyword": "游戏频繁掉线",
+        "publishedArticles": [
+          {
+            "title": "游戏频繁断线如何检查：PPPoE 重拨、网卡休眠与 NAT 超时排查",
+            "url": "/troubleshooting/frequent-disconnection-check/",
+            "primaryKeyword": "游戏频繁断线如何检查",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "网络服务突然失联或疑似停运怎么办？核实步骤、留证止损与安全迁移指南",
+            "url": "/troubleshooting/service-shutdown-verification-and-switching/",
+            "primaryKeyword": "机场或加速器突然停运怎么办",
+            "upgradeStage": "new"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "connection-failed",
+        "title": "游戏连接失败",
+        "url": "/troubleshooting/connection-failed/",
+        "primaryKeyword": "游戏连接服务器失败",
+        "publishedArticles": [
+          {
+            "title": "游戏加速器连接不上怎么办：虚拟网卡冲突、防火墙与系统代理修复",
+            "url": "/troubleshooting/accelerator-cannot-connect/",
+            "primaryKeyword": "游戏加速器连接不上怎么办",
+            "upgradeStage": "upgraded"
+          },
+          {
+            "title": "全部节点突然超时或订阅返回为空怎么办？客户端到服务端全链路排错手册",
+            "url": "/troubleshooting/all-nodes-timeout-and-empty-subscription/",
+            "primaryKeyword": "全部节点超时怎么办",
+            "upgradeStage": "new"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "login-failed",
+        "title": "游戏登录失败",
+        "url": "/troubleshooting/login-failed/",
+        "primaryKeyword": "游戏登录超时",
+        "publishedArticles": [
+          {
+            "title": "ChatGPT、Claude 与 Gemini 提示地区不支持或连接失败怎么排查？（AI 访问排错）",
+            "url": "/troubleshooting/chatgpt-claude-gemini-region-error-fix/",
+            "primaryKeyword": "ChatGPT 提示地区不支持怎么办",
+            "upgradeStage": "new"
+          },
+          {
+            "title": "游戏国际服无法登录怎么办：认证超时、DNS 异常与证书排错指南",
+            "url": "/troubleshooting/global-server-login-failed/",
+            "primaryKeyword": "游戏国际服无法登录怎么办",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "update-failed",
+        "title": "游戏更新失败",
+        "url": "/troubleshooting/update-failed/",
+        "primaryKeyword": "游戏更新下载慢",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "dns-error",
+        "title": "DNS 错误",
+        "url": "/troubleshooting/dns-error/",
+        "primaryKeyword": "游戏 DNS 错误",
+        "publishedArticles": [
+          {
+            "title": "更换 DNS 是否有效：从实测判定到 Windows / 路由器正确配置与回滚",
+            "url": "/troubleshooting/changing-dns-effectiveness/",
+            "primaryKeyword": "更换 DNS 是否有效",
+            "upgradeStage": "upgraded"
+          }
+        ],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "nat-error",
+        "title": "NAT 异常",
+        "url": "/troubleshooting/nat-error/",
+        "primaryKeyword": "游戏 NAT 异常",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "firewall",
+        "title": "防火墙问题",
+        "url": "/troubleshooting/firewall/",
+        "primaryKeyword": "游戏防火墙设置",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      }
+    ]
+  },
+  {
+    "sectionNumber": "10",
+    "sectionSlug": "network-services",
+    "sectionTitle": "网络服务品牌库与风险",
+    "sectionUrl": "/network-services/",
+    "secondaryClusters": [
+      {
+        "slug": "game-accelerators",
+        "title": "游戏加速器品牌",
+        "url": "/network-services/game-accelerators/",
+        "primaryKeyword": "游戏加速器品牌",
+        "publishedArticles": [],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "database",
+        "title": "网络服务品牌数据库",
+        "url": "/network-services/database/",
+        "primaryKeyword": "网络服务品牌数据库",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "cross-border",
+        "title": "跨境网络服务档案",
+        "url": "/network-services/cross-border/",
+        "primaryKeyword": "跨境网络服务档案",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "reviews",
+        "title": "品牌深度评测",
+        "url": "/network-services/reviews/",
+        "primaryKeyword": "品牌深度评测",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "price-compare",
+        "title": "品牌价格对比",
+        "url": "/network-services/price-compare/",
+        "primaryKeyword": "品牌价格对比",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "routes",
+        "title": "品牌线路资料",
+        "url": "/network-services/routes/",
+        "primaryKeyword": "品牌线路资料",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "risks",
+        "title": "品牌风险信息",
+        "url": "/network-services/risks/",
+        "primaryKeyword": "品牌风险信息",
+        "publishedArticles": [],
+        "plannedBacklogCount": 2
+      },
+      {
+        "slug": "alternatives",
+        "title": "品牌替代方案",
+        "url": "/network-services/alternatives/",
+        "primaryKeyword": "品牌替代方案",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      },
+      {
+        "slug": "selection-guide",
+        "title": "服务商选择指南",
+        "url": "/network-services/selection-guide/",
+        "primaryKeyword": "服务商选择指南",
+        "publishedArticles": [],
+        "plannedBacklogCount": 1
+      }
+    ]
+  }
+]

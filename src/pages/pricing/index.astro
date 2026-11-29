@@ -1,0 +1,16 @@
+---
+import SectionHubLayout from '../../layouts/SectionHubLayout.astro';
+import PricingDatabase from '../../components/pricing/PricingDatabase.astro';
+import TrafficCostCalculator from '../../components/pricing/TrafficCostCalculator.astro';
+import { getNavSection } from '../../data/navigation';
+import { getSectionArticles, getPillarEntry } from '../../utils/content';
+
+const section = getNavSection('pricing')!;
+const articles = await getSectionArticles('pricing');
+const pillar = await getPillarEntry('pricing');
+---
+
+<SectionHubLayout section={section} articles={articles} pillar={pillar}>
+  <PricingDatabase initialProductType="all" initialCycle="all" />
+  <TrafficCostCalculator />
+</SectionHubLayout>

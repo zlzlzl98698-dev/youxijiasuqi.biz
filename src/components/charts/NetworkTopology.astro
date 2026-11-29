@@ -1,0 +1,130 @@
+---
+import StatusBadge from '../ui/StatusBadge.astro';
+
+export interface Props {
+  title?: string;
+  accentColor?: string;
+  dataStatus?: string;
+  routeLabel?: string;
+  protocolLabel?: string;
+  destinationLabel?: string;
+  mode?: 'game-accelerator' | 'cross-border';
+  caption?: string;
+}
+
+const {
+  title = '游戏网络路径拓扑参考图',
+  accentColor = '#38BDF8',
+  dataStatus = 'Vendor Data',
+  routeLabel = '专线 / 优化路由段',
+  protocolLabel = 'UDP / TCP',
+  destinationLabel = '目标游戏服务器',
+  mode = 'game-accelerator',
+  caption = '架构示意用于解释网络跳点与传输分层。未标注实测路由追踪结果时，不代表特定节点的真实物理路径。',
+} = Astro.props;
+---
+
+<section class="obs-panel p-4 sm:p-5 overflow-hidden">
+  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-800/80">
+    <div>
+      <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Network Path Observatory</div>
+      <h3 class="text-sm sm:text-base font-semibold text-slate-100">{title}</h3>
+    </div>
+    <StatusBadge status={dataStatus} />
+  </div>
+
+  <div class="w-full rounded-lg border border-slate-800/80 bg-[#070d19] overflow-hidden">
+    <svg
+      viewBox="0 0 600 248"
+      class="w-full h-auto block"
+      role="img"
+      aria-label={`${title}：展示用户设备、本地网络、运营商入口、海外出口与${destinationLabel}的五段连接路径`}
+    >
+      <defs>
+        <pattern id="topoGrid2" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(148,163,184,0.06)" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="600" height="248" fill="#070d19" />
+      <rect width="600" height="248" fill="url(#topoGrid2)" />
+
+      <!-- Row 1 Connectors: Node 1 -> Node 2 -> Node 3 -->
+      <line x1="176" y1="54" x2="218" y2="54" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" />
+      <polygon points="218,54 211,50 211,58" fill="#64748B" />
+      <line x1="380" y1="54" x2="422" y2="54" stroke="#64748B" stroke-width="2" />
+      <polygon points="422,54 415,50 415,58" fill="#94A3B8" />
+
+      <!-- Highlighted Cross-Border Transit Spine: Node 3 down -> across -> Node 4 -->
+      <path
+        d="M 502 88 L 502 118 L 128 118 L 128 144"
+        fill="none"
+        stroke={accentColor}
+        stroke-width="2.5"
+        stroke-linejoin="round"
+      />
+      <polygon points="128,144 123,136 133,136" fill={accentColor} />
+
+      <!-- Centered Pill Badge on Transit Spine (Guaranteed Zero Overlap) -->
+      <rect x="190" y="106" width="220" height="24" rx="12" fill="#0B1324" stroke={accentColor} stroke-opacity="0.55" stroke-width="1.2" />
+      <text x="300" y="122" text-anchor="middle" fill={accentColor} font-size="10.5" font-weight="600">
+        {routeLabel} · {protocolLabel}
+      </text>
+
+      <!-- Row 2 Connector: Node 4 -> Node 5 -->
+      <line x1="264" y1="178" x2="334" y2="178" stroke="#2DD4BF" stroke-width="2.5" />
+      <polygon points="334,178 326,173 326,183" fill="#2DD4BF" />
+
+      <!-- Node 1: User Device -->
+      <g transform="translate(20, 20)">
+        <rect width="156" height="68" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.2" />
+        <circle cx="14" cy="17" r="3.5" fill="#38BDF8" />
+        <text x="24" y="20" fill="#94A3B8" font-size="9" font-family="monospace">01 ENDPOINT</text>
+        <text x="78" y="42" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="700">用户设备</text>
+        <text x="78" y="58" text-anchor="middle" fill="#64748B" font-size="10">PC / 手机 / 游戏主机</text>
+      </g>
+
+      <!-- Node 2: Local Network -->
+      <g transform="translate(222, 20)">
+        <rect width="158" height="68" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.2" />
+        <circle cx="14" cy="17" r="3.5" fill="#94A3B8" />
+        <text x="24" y="20" fill="#94A3B8" font-size="9" font-family="monospace">02 LAN / NAT</text>
+        <text x="79" y="42" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="700">本地网络</text>
+        <text x="79" y="58" text-anchor="middle" fill="#64748B" font-size="10">路由器 / Wi-Fi / 有线</text>
+      </g>
+
+      <!-- Node 3: ISP Entry -->
+      <g transform="translate(424, 20)">
+        <rect width="156" height="68" rx="8" fill="#0F172A" stroke={accentColor} stroke-opacity="0.6" stroke-width="1.2" />
+        <circle cx="14" cy="17" r="3.5" fill={accentColor} />
+        <text x="24" y="20" fill="#94A3B8" font-size="9" font-family="monospace">03 INGRESS</text>
+        <text x="78" y="42" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="700">ISP / 入口节点</text>
+        <text x="78" y="58" text-anchor="middle" fill="#64748B" font-size="10">电信 / 联通 / 移动</text>
+      </g>
+
+      <!-- Node 4: Overseas Exit -->
+      <g transform="translate(20, 144)">
+        <rect width="244" height="68" rx="8" fill="#0F172A" stroke={accentColor} stroke-opacity="0.7" stroke-width="1.4" />
+        <circle cx="14" cy="17" r="3.5" fill="#2DD4BF" />
+        <text x="24" y="20" fill="#94A3B8" font-size="9" font-family="monospace">04 OVERSEAS EGRESS</text>
+        <text x="122" y="42" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="700">海外出口落地节点</text>
+        <text x="122" y="58" text-anchor="middle" fill="#64748B" font-size="10">{mode === 'game-accelerator' ? '邻近区服低抖动出口' : '港 / 台 / 日 / 新 / 美多地区落地'}</text>
+      </g>
+
+      <!-- Node 5: Target Server -->
+      <g transform="translate(336, 144)">
+        <rect width="244" height="68" rx="8" fill="#0F172A" stroke="#10B981" stroke-opacity="0.6" stroke-width="1.3" />
+        <circle cx="14" cy="17" r="3.5" fill="#10B981" />
+        <text x="24" y="20" fill="#94A3B8" font-size="9" font-family="monospace">05 TARGET SERVER</text>
+        <text x="122" y="42" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="700">{destinationLabel}</text>
+        <text x="122" y="58" text-anchor="middle" fill="#64748B" font-size="10">{mode === 'game-accelerator' ? '实时 UDP/TCP 战斗服务器' : '目标站点 / AI / 流媒体服务'}</text>
+      </g>
+
+      <!-- Footer Telemetry Bar -->
+      <text x="20" y="234" fill="#64748B" font-size="9.5" font-family="monospace">
+        TOPOLOGY OBSERVATORY · STATUS: {dataStatus.toUpperCase()} · NO SIMULATED LIVE PING · youxijiasuqi.biz
+      </text>
+    </svg>
+  </div>
+
+  <p class="mt-2.5 text-xs text-slate-400 leading-relaxed">{caption}</p>
+</section>

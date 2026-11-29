@@ -1,0 +1,223 @@
+---
+import { SITE_CONFIG } from '../../data/navigation';
+
+export interface BreadcrumbItem {
+  name: string;
+  href: string;
+}
+
+export interface FAQItem {
+  q: string;
+  a: string;
+}
+
+export interface HowToStep {
+  name: string;
+  text: string;
+}
+
+export interface Props {
+  title: string;
+  headline?: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  pageType?: 'website' | 'article' | 'collection';
+  publishedTime?: string;
+  modifiedTime?: string;
+  category?: string;
+  tags?: string[];
+  breadcrumbs?: BreadcrumbItem[];
+  faq?: FAQItem[];
+  howToSteps?: HowToStep[];
+  itemList?: { name: string; url: string }[];
+}
+
+const {
+  title,
+  headline,
+  description,
+  canonical,
+  ogImage = '/images/og-cover.png',
+  noindex = false,
+  pageType = 'website',
+  publishedTime,
+  modifiedTime = SITE_CONFIG.lastUpdated,
+  category,
+  tags = [],
+  breadcrumbs = [],
+  faq = [],
+  howToSteps = [],
+  itemList = [],
+} = Astro.props;
+
+const fullTitle = title.includes(SITE_CONFIG.name)
+  ? title
+  : `${title} | ${SITE_CONFIG.name}`;
+
+const articleHeadline = headline || title;
+const resolvedOgImage = new URL(ogImage, SITE_CONFIG.siteUrl).toString();
+
+const canonicalUrl = canonical
+  ? new URL(canonical, SITE_CONFIG.siteUrl).toString()
+  : new URL(Astro.url.pathname, SITE_CONFIG.siteUrl).toString();
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.siteUrl,
+    description: SITE_CONFIG.tagline,
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE_CONFIG.siteUrl}/#website`,
+    url: SITE_CONFIG.siteUrl,
+    name: SITE_CONFIG.name,
+    inLanguage: 'zh-CN',
+    publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE_CONFIG.siteUrl}/search/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@type': pageType === 'collection' ? 'CollectionPage' : 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: fullTitle,
+    description,
+    inLanguage: 'zh-CN',
+    isPartOf: { '@id': `${SITE_CONFIG.siteUrl}/#website` },
+    dateModified: modifiedTime,
+  },
+];
+
+if (pageType === 'article') {
+  graph.push({
+    '@type': 'Article',
+    '@id': `${canonicalUrl}#article`,
+    headline: articleHeadline,
+    description,
+    image: [resolvedOgImage],
+    inLanguage: 'zh-CN',
+    datePublished: publishedTime || modifiedTime,
+    dateModified: modifiedTime,
+    ...(category ? { articleSection: category } : {}),
+    ...(tags.length > 0 ? { keywords: tags.join(', ') } : {}),
+    author: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.editorTeam,
+      url: `${SITE_CONFIG.siteUrl}/about/#editorial-team`,
+    },
+    publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+    mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+  });
+}
+
+if (breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: new URL(item.href, SITE_CONFIG.siteUrl).toString(),
+    })),
+  });
+}
+
+if (itemList.length > 0) {
+  graph.push({
+    '@type': 'ItemList',
+    itemListElement: itemList.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      url: new URL(item.url, SITE_CONFIG.siteUrl).toString(),
+    })),
+  });
+}
+
+if (faq.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.a,
+      },
+    })),
+  });
+}
+
+if (howToSteps.length > 0) {
+  graph.push({
+    '@type': 'HowTo',
+    name: title,
+    description,
+    step: howToSteps.map((s, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: s.name,
+      text: s.text,
+    })),
+  });
+}
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': graph,
+});
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/jpeg" href="/images/avatar.jpg" />
+<link rel="apple-touch-icon" href="/images/avatar.jpg" />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+{SITE_CONFIG.webmasterVerification.google && (
+  <meta name="google-site-verification" content={SITE_CONFIG.webmasterVerification.google} />
+)}
+{SITE_CONFIG.webmasterVerification.bing && (
+  <meta name="msvalidate.01" content={SITE_CONFIG.webmasterVerification.bing} />
+)}
+{SITE_CONFIG.webmasterVerification.shenma && (
+  <meta name="shenma-site-verification" content={SITE_CONFIG.webmasterVerification.shenma} />
+)}
+{SITE_CONFIG.webmasterVerification.baidu && (
+  <meta name="baidu-site-verification" content={SITE_CONFIG.webmasterVerification.baidu} />
+)}
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:type" content={pageType === 'article' ? 'article' : 'website'} />
+<meta property="og:site_name" content={SITE_CONFIG.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={resolvedOgImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={fullTitle} />
+{pageType === 'article' && (
+  <>
+    <meta property="article:published_time" content={publishedTime || modifiedTime} />
+    <meta property="article:modified_time" content={modifiedTime} />
+    {category && <meta property="article:section" content={category} />}
+    {tags.map((t) => (
+      <meta property="article:tag" content={t} />
+    ))}
+  </>
+)}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={resolvedOgImage} />
+<script type="application/ld+json" set:html={jsonLd} />

@@ -1,0 +1,2799 @@
+{
+  "generatedAt": "2026-11-29",
+  "note": "严禁编造真实搜索量或难度；未接入 GSC/Bing 前统一标为 unverified。",
+  "summary": {
+    "publishedLevel3Articles": 72,
+    "publishedBrandReviews": 32,
+    "publishedBrandComparisons": 6,
+    "plannedBacklogItems": 122
+  },
+  "entries": [
+    {
+      "keyword": "跨区游戏加速器",
+      "primaryKeyword": "跨区游戏加速器",
+      "secondaryKeywords": [
+        "跨区联机优化",
+        "海外跨服延迟"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/accelerators/",
+      "parentCluster": "/accelerators/overseas/",
+      "targetUrl": "/accelerators/accelerator-for-cross-region-gaming/",
+      "articleTitle": "游戏加速器是否适合跨区游戏：区服匹配、延迟补偿与账号合规边界",
+      "existingUrl": "/accelerators/accelerator-for-cross-region-gaming/",
+      "relatedBrands": [],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏加速器能降低延迟吗",
+      "primaryKeyword": "游戏加速器能降低延迟吗",
+      "secondaryKeywords": [
+        "游戏加速器降低 Ping",
+        "物理延迟下限"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/accelerators/",
+      "parentCluster": "/accelerators/low-latency/",
+      "targetUrl": "/accelerators/does-accelerator-reduce-ping/",
+      "articleTitle": "游戏加速器是否真的能够降低延迟：物理光速边界与降 Ping 成立条件",
+      "existingUrl": "/accelerators/does-accelerator-reduce-ping/",
+      "relatedBrands": [],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "免费游戏加速器",
+      "primaryKeyword": "免费游戏加速器",
+      "secondaryKeywords": [
+        "免费加速器靠谱吗",
+        "游戏加速器免费版区别"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Commercial Investigation",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/accelerators/",
+      "parentCluster": "/accelerators/free/",
+      "targetUrl": "/accelerators/free-vs-paid-game-accelerator/",
+      "articleTitle": "游戏加速器免费版与付费版区别：成本来源、限流机制与适用场景",
+      "existingUrl": "/accelerators/free-vs-paid-game-accelerator/",
+      "relatedBrands": [],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏加速器和 VPN 有什么区别",
+      "primaryKeyword": "游戏加速器和 VPN 有什么区别",
+      "secondaryKeywords": [
+        "游戏加速器 VPN 区别",
+        "代理能当游戏加速器吗"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Comparison",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/accelerators/",
+      "parentCluster": "/accelerators/buying-guide/",
+      "targetUrl": "/accelerators/game-accelerator-vs-vpn/",
+      "articleTitle": "游戏加速器和 VPN 有什么区别：原理、延迟、分流与封号风险全对比",
+      "existingUrl": "/accelerators/game-accelerator-vs-vpn/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏加速器哪个好",
+      "primaryKeyword": "游戏加速器哪个好",
+      "secondaryKeywords": [
+        "游戏加速器怎么选",
+        "游戏加速器选择指南"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Commercial Investigation",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/accelerators/",
+      "parentCluster": "/accelerators/buying-guide/",
+      "targetUrl": "/accelerators/how-to-choose-game-accelerator/",
+      "articleTitle": "游戏加速器应该怎么选：从网络诊断到计费模式的完整决策指南",
+      "existingUrl": "/accelerators/how-to-choose-game-accelerator/",
+      "relatedBrands": [],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "同价位网络服务怎么对比",
+      "primaryKeyword": "同价位网络服务怎么对比",
+      "secondaryKeywords": [
+        "如何比较两个价格接近的机场",
+        "游戏加速器横向对比标准",
+        "怎么看懂评测报告"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Comparison",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "新增三级长尾文章",
+      "parentTopic": "/accelerators/",
+      "parentCluster": "/accelerators/buying-guide/",
+      "targetUrl": "/accelerators/how-to-compare-same-price-services/",
+      "articleTitle": "同价位游戏加速器与跨境网络服务怎么横评？七维度同口径对比框架",
+      "existingUrl": "/accelerators/how-to-compare-same-price-services/",
+      "relatedBrands": [
+        "guangsuyun",
+        "feimao",
+        "ermao",
+        "xingdaomeng",
+        "yifan"
+      ],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏加速器稳定性判断",
+      "primaryKeyword": "游戏加速器稳定性判断",
+      "secondaryKeywords": [
+        "P95 延迟",
+        "晚高峰稳定性评估"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/accelerators/",
+      "parentCluster": "/accelerators/stable/",
+      "targetUrl": "/accelerators/how-to-evaluate-stability/",
+      "articleTitle": "游戏加速器如何判断稳定性：P95 延迟、抖动曲线与晚高峰压力测试指标",
+      "existingUrl": "/accelerators/how-to-evaluate-stability/",
+      "relatedBrands": [],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏加速器长期订阅",
+      "primaryKeyword": "游戏加速器长期订阅",
+      "secondaryKeywords": [
+        "加速器买年卡划算吗",
+        "游戏加速器续费策略"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Commercial Investigation",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/accelerators/",
+      "parentCluster": "/accelerators/buying-guide/",
+      "targetUrl": "/accelerators/long-term-subscription-worth-it/",
+      "articleTitle": "游戏加速器是否需要长期订阅：年卡风险、停玩空置与按小时替代分析",
+      "existingUrl": "/accelerators/long-term-subscription-worth-it/",
+      "relatedBrands": [],
+      "conversionIntent": "价格比价 → 评测 → 注册",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏加速器适合哪些游戏",
+      "primaryKeyword": "游戏加速器适合哪些游戏",
+      "secondaryKeywords": [
+        "哪些游戏需要加速器",
+        "FPS 延迟要求"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/accelerators/",
+      "parentCluster": "/accelerators/pc/",
+      "targetUrl": "/accelerators/which-games-need-accelerator/",
+      "articleTitle": "游戏加速器适合哪些游戏：按联机架构与延迟敏感度分类评估",
+      "existingUrl": "/accelerators/which-games-need-accelerator/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏加速前后对比测试",
+      "primaryKeyword": "游戏加速前后对比测试",
+      "secondaryKeywords": [
+        "加速器评测方法",
+        "对照测试规范"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/diagnostics/",
+      "parentCluster": "/diagnostics/test-methods/",
+      "targetUrl": "/diagnostics/before-after-accelerator-testing/",
+      "articleTitle": "如何进行游戏加速前后对比测试：20 项受控实验标准与反虚构规范",
+      "existingUrl": "/diagnostics/before-after-accelerator-testing/",
+      "relatedBrands": [],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "如何查看游戏服务器 IP",
+      "primaryKeyword": "如何查看游戏服务器 IP",
+      "secondaryKeywords": [
+        "Windows 资源监视器看游戏 IP",
+        "抓取游戏战斗服 IP",
+        "游戏对局服务器 IP 怎么查"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "新增三级长尾文章",
+      "parentTopic": "/diagnostics/",
+      "parentCluster": "/diagnostics/traceroute/",
+      "targetUrl": "/diagnostics/find-game-server-ip-resource-monitor/",
+      "articleTitle": "如何用 Windows 资源监视器精准提取正在对局的游戏服务器 IP（抓服实战）",
+      "existingUrl": "/diagnostics/find-game-server-ip-resource-monitor/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "如何查看游戏服务器路由",
+      "primaryKeyword": "如何查看游戏服务器路由",
+      "secondaryKeywords": [
+        "查看游戏IP",
+        "路由追踪解读"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/diagnostics/",
+      "parentCluster": "/diagnostics/traceroute/",
+      "targetUrl": "/diagnostics/how-to-check-game-server-route/",
+      "articleTitle": "如何查看游戏服务器路由：获取目标 IP 与读懂每一跳的物理含义",
+      "existingUrl": "/diagnostics/how-to-check-game-server-route/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏丢包率如何判断",
+      "primaryKeyword": "游戏丢包率如何判断",
+      "secondaryKeywords": [
+        "丢包率测试",
+        "ICMP 限速误判"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/diagnostics/",
+      "parentCluster": "/diagnostics/packet-loss-test/",
+      "targetUrl": "/diagnostics/how-to-measure-packet-loss/",
+      "articleTitle": "游戏丢包率如何判断：区分真丢包、上行丢包与中间路由 ICMP 限速",
+      "existingUrl": "/diagnostics/how-to-measure-packet-loss/",
+      "relatedBrands": [],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "判断网络问题来自运营商还是本地",
+      "primaryKeyword": "判断网络问题来自运营商还是本地",
+      "secondaryKeywords": [
+        "本地网络故障排查",
+        "运营商出口问题"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/diagnostics/",
+      "parentCluster": "/diagnostics/stability/",
+      "targetUrl": "/diagnostics/isp-vs-local-network-issue/",
+      "articleTitle": "如何判断网络问题来自运营商还是本地：三段二分法快速定界",
+      "existingUrl": "/diagnostics/isp-vs-local-network-issue/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "Jitter 抖动对游戏有什么影响",
+      "primaryKeyword": "Jitter 抖动对游戏有什么影响",
+      "secondaryKeywords": [
+        "网络抖动",
+        "游戏延迟不稳定",
+        "游戏抖动多少正常"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/diagnostics/",
+      "parentCluster": "/diagnostics/jitter-test/",
+      "targetUrl": "/diagnostics/jitter-impact-on-gaming/",
+      "articleTitle": "Jitter 抖动对游戏有什么影响：为什么延迟波动比恒定高 Ping 更致命",
+      "existingUrl": "/diagnostics/jitter-impact-on-gaming/",
+      "relatedBrands": [],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏延迟与网络下载速度有什么区别",
+      "primaryKeyword": "游戏延迟与网络下载速度有什么区别",
+      "secondaryKeywords": [
+        "千兆宽带打游戏卡",
+        "带宽与Ping区别",
+        "游戏需要多少兆宽带"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/diagnostics/",
+      "parentCluster": "/diagnostics/bandwidth/",
+      "targetUrl": "/diagnostics/ping-vs-download-speed/",
+      "articleTitle": "游戏延迟与网络下载速度有什么区别：为什么千兆宽带打游戏依然卡",
+      "existingUrl": "/diagnostics/ping-vs-download-speed/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "Ping 值多少适合游戏",
+      "primaryKeyword": "Ping 值多少适合游戏",
+      "secondaryKeywords": [
+        "游戏延迟多少正常",
+        "Ping 延迟标准",
+        "打游戏多少 Ping 算卡"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/diagnostics/",
+      "parentCluster": "/diagnostics/ping-test/",
+      "targetUrl": "/diagnostics/what-is-good-ping-for-gaming/",
+      "articleTitle": "Ping 值多少适合游戏：按游戏类型划分的延迟阈值与体感标准",
+      "existingUrl": "/diagnostics/what-is-good-ping-for-gaming/",
+      "relatedBrands": [],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏加速器安装完整教程",
+      "primaryKeyword": "游戏加速器安装完整教程",
+      "secondaryKeywords": [
+        "加速器安装步骤",
+        "加速模式怎么选"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/guides/",
+      "parentCluster": "/guides/accelerator-install/",
+      "targetUrl": "/guides/accelerator-install-complete-guide/",
+      "articleTitle": "游戏加速器安装完整教程：安全下载、模式选择与异常回滚步骤",
+      "existingUrl": "/guides/accelerator-install-complete-guide/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "Clash Verge Rev 安装与 TUN 配置",
+      "primaryKeyword": "Clash Verge Rev 安装与 TUN 配置",
+      "secondaryKeywords": [
+        "Clash Verge Rev 怎么导入订阅",
+        "Clash Verge TUN 模式设置",
+        "Clash Verge 无法启动排查"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "新增三级长尾文章",
+      "parentTopic": "/guides/",
+      "parentCluster": "/guides/windows-setup/",
+      "targetUrl": "/guides/clash-verge-rev-setup-and-tun-guide/",
+      "articleTitle": "Clash Verge Rev 安装、导入订阅与 TUN 模式配置完整教程（Windows / macOS / Linux）",
+      "existingUrl": "/guides/clash-verge-rev-setup-and-tun-guide/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "卸载加速器上不了网",
+      "primaryKeyword": "卸载加速器上不了网",
+      "secondaryKeywords": [
+        "卸载代理软件打不开网页",
+        "netsh winsock reset 修复断网",
+        "残留虚拟网卡清理"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Troubleshooting",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "新增三级长尾文章",
+      "parentTopic": "/guides/",
+      "parentCluster": "/guides/accelerator-install/",
+      "targetUrl": "/guides/fix-no-internet-after-uninstalling-accelerator/",
+      "articleTitle": "加速器或代理卸载后上不了网怎么办？残留虚拟网卡、系统代理与 LSP 一键修复指南",
+      "existingUrl": "/guides/fix-no-internet-after-uninstalling-accelerator/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏更新下载异常处理",
+      "primaryKeyword": "游戏更新下载异常处理",
+      "secondaryKeywords": [
+        "游戏更新慢怎么办",
+        "Steam 校验卡死"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/guides/",
+      "parentCluster": "/guides/dns-configuration/",
+      "targetUrl": "/guides/game-update-download-fix/",
+      "articleTitle": "游戏更新下载异常处理：速度归零、校验循环与 CDN 节点切换教程",
+      "existingUrl": "/guides/game-update-download-fix/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "如何选择游戏服务器地区",
+      "primaryKeyword": "如何选择游戏服务器地区",
+      "secondaryKeywords": [
+        "国际服选区指南",
+        "游戏区服选择"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/guides/",
+      "parentCluster": "/guides/console-setup/",
+      "targetUrl": "/guides/how-to-choose-game-region/",
+      "articleTitle": "如何选择游戏服务器地区：延迟、丢包、语言匹配与时段综合决策",
+      "existingUrl": "/guides/how-to-choose-game-region/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "如何检查本地网络问题",
+      "primaryKeyword": "如何检查本地网络问题",
+      "secondaryKeywords": [
+        "家庭内网排查",
+        "网关丢包检查"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/guides/",
+      "parentCluster": "/guides/ethernet-optimization/",
+      "targetUrl": "/guides/local-network-inspection-guide/",
+      "articleTitle": "如何检查本地网络问题：5 分钟排查光猫、路由器、网线与占网设备",
+      "existingUrl": "/guides/local-network-inspection-guide/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "手机游戏网络设置",
+      "primaryKeyword": "手机游戏网络设置",
+      "secondaryKeywords": [
+        "手游网络设置",
+        "手机打游戏不跳Ping"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/guides/",
+      "parentCluster": "/guides/android-setup/",
+      "targetUrl": "/guides/mobile-game-network-guide/",
+      "articleTitle": "手机游戏网络设置教程：Android 与 iOS 稳定低抖动实操指南",
+      "existingUrl": "/guides/mobile-game-network-guide/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "如何判断网络拥堵",
+      "primaryKeyword": "如何判断网络拥堵",
+      "secondaryKeywords": [
+        "晚高峰网络拥堵",
+        "Bufferbloat 检测"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/guides/",
+      "parentCluster": "/guides/wifi-optimization/",
+      "targetUrl": "/guides/network-congestion-diagnosis/",
+      "articleTitle": "如何判断网络拥堵：晚高峰时间窗对比与 Bufferbloat 缓冲膨胀检测",
+      "existingUrl": "/guides/network-congestion-diagnosis/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "PC 共享加速给 PS5 Switch",
+      "primaryKeyword": "PC 共享加速给 PS5 Switch",
+      "secondaryKeywords": [
+        "电脑共享加速器给主机",
+        "Switch 连电脑热点 NAT",
+        "PS5 电脑共享网络设置"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "新增三级长尾文章",
+      "parentTopic": "/guides/",
+      "parentCluster": "/guides/console-setup/",
+      "targetUrl": "/guides/pc-sharing-acceleration-to-ps5-switch/",
+      "articleTitle": "用 Windows 电脑做主机中继网关（共享加速器热点/网口给 PS5 / Switch / Xbox）教程",
+      "existingUrl": "/guides/pc-sharing-acceleration-to-ps5-switch/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "Shadowrocket 添加订阅与排查",
+      "primaryKeyword": "Shadowrocket 添加订阅与排查",
+      "secondaryKeywords": [
+        "小火箭怎么添加订阅",
+        "iPhone 小火箭连接不上怎么办",
+        "Shadowrocket 全局路由设置"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "新增三级长尾文章",
+      "parentTopic": "/guides/",
+      "parentCluster": "/guides/ios-setup/",
+      "targetUrl": "/guides/shadowrocket-ios-setup-troubleshooting/",
+      "articleTitle": "Shadowrocket（小火箭）iOS 添加订阅、分流配置与连不上排查完整指南",
+      "existingUrl": "/guides/shadowrocket-ios-setup-troubleshooting/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "如何使用路由追踪",
+      "primaryKeyword": "如何使用路由追踪",
+      "secondaryKeywords": [
+        "tracert 教程",
+        "MTR 路由追踪"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/guides/",
+      "parentCluster": "/guides/windows-setup/",
+      "targetUrl": "/guides/traceroute-tutorial/",
+      "articleTitle": "如何使用路由追踪（Tracert / MTR / NextTrace）：从命令到瓶颈定位实战",
+      "existingUrl": "/guides/traceroute-tutorial/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "v2rayN 与 v2rayNG 订阅导入教程",
+      "primaryKeyword": "v2rayN 与 v2rayNG 订阅导入教程",
+      "secondaryKeywords": [
+        "v2rayN 怎么导入订阅",
+        "v2rayNG 如何更新订阅",
+        "v2rayNG 断流防杀后台"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "新增三级长尾文章",
+      "parentTopic": "/guides/",
+      "parentCluster": "/guides/android-setup/",
+      "targetUrl": "/guides/v2rayn-and-v2rayng-subscription-guide/",
+      "articleTitle": "v2rayN 与 v2rayNG 订阅导入、核心选择与防杀后台完整教程（Windows / Android）",
+      "existingUrl": "/guides/v2rayn-and-v2rayng-subscription-guide/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "Windows 游戏网络优化教程",
+      "primaryKeyword": "Windows 游戏网络优化教程",
+      "secondaryKeywords": [
+        "Windows 网络调优步骤",
+        "网卡设置教程"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/guides/",
+      "parentCluster": "/guides/windows-setup/",
+      "targetUrl": "/guides/windows-game-network-guide/",
+      "articleTitle": "Windows 游戏网络优化教程：从网卡驱动到防火墙放行的实操清单",
+      "existingUrl": "/guides/windows-game-network-guide/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "CN2 与普通国际线路区别",
+      "primaryKeyword": "CN2 与普通国际线路区别",
+      "secondaryKeywords": [
+        "CN2 GIA",
+        "电信 163 骨干网"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/network-tech/",
+      "parentCluster": "/network-tech/cn2/",
+      "targetUrl": "/network-tech/cn2-vs-standard-international/",
+      "articleTitle": "CN2 与普通国际线路区别：163 骨干网、CN2 GT 与 CN2 GIA 全解析",
+      "existingUrl": "/network-tech/cn2-vs-standard-international/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "DNS 是否能够降低游戏延迟",
+      "primaryKeyword": "DNS 是否能够降低游戏延迟",
+      "secondaryKeywords": [
+        "换 DNS 降延迟",
+        "游戏 DNS 设置"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/network-tech/",
+      "parentCluster": "/network-tech/dns/",
+      "targetUrl": "/network-tech/does-dns-reduce-ping/",
+      "articleTitle": "DNS 是否能够降低游戏延迟：解析原理、CDN 调度与常见误区纠偏",
+      "existingUrl": "/network-tech/does-dns-reduce-ping/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "专线是否一定能够降低游戏延迟",
+      "primaryKeyword": "专线是否一定能够降低游戏延迟",
+      "secondaryKeywords": [
+        "IEPL 打游戏",
+        "专线游戏延迟"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Comparison",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/network-tech/",
+      "parentCluster": "/network-tech/iepl/",
+      "targetUrl": "/network-tech/does-leased-line-lower-ping/",
+      "articleTitle": "专线是否一定能够降低游戏延迟：入口距离、落地质量与超售瓶颈分析",
+      "existingUrl": "/network-tech/does-leased-line-lower-ping/",
+      "relatedBrands": [],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏网络路由如何影响 Ping",
+      "primaryKeyword": "游戏网络路由如何影响 Ping",
+      "secondaryKeywords": [
+        "路由绕道高Ping",
+        "Peering 对等互联"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/network-tech/",
+      "parentCluster": "/network-tech/international-routing/",
+      "targetUrl": "/network-tech/how-routing-affects-ping/",
+      "articleTitle": "游戏网络路由如何影响 Ping：跳数、绕路、Peering 与非对称路径",
+      "existingUrl": "/network-tech/how-routing-affects-ping/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "IEPL 与 IPLC 有什么区别",
+      "primaryKeyword": "IEPL 与 IPLC 有什么区别",
+      "secondaryKeywords": [
+        "IEPL 专线",
+        "IPLC 专线"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/network-tech/",
+      "parentCluster": "/network-tech/iepl/",
+      "targetUrl": "/network-tech/iepl-vs-iplc-differences/",
+      "articleTitle": "IEPL 与 IPLC 有什么区别：二层以太网专线、内网传输与游戏适用边界",
+      "existingUrl": "/network-tech/iepl-vs-iplc-differences/",
+      "relatedBrands": [
+        "guangsuyun",
+        "xingdaomeng",
+        "yifan"
+      ],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "NAT 类型对主机游戏的影响",
+      "primaryKeyword": "NAT 类型对主机游戏的影响",
+      "secondaryKeywords": [
+        "FullCone NAT",
+        "主机 NAT 严格修复"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/network-tech/",
+      "parentCluster": "/network-tech/nat-qos/",
+      "targetUrl": "/network-tech/nat-type-console-gaming/",
+      "articleTitle": "NAT 类型对主机游戏的影响：PS5 / Xbox / Switch 联机架构全解",
+      "existingUrl": "/network-tech/nat-type-console-gaming/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "BGP 线路是什么",
+      "primaryKeyword": "BGP 线路是什么",
+      "secondaryKeywords": [
+        "BGP 网络",
+        "BGP 智能选路"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/network-tech/",
+      "parentCluster": "/network-tech/bgp/",
+      "targetUrl": "/network-tech/what-is-bgp-route/",
+      "articleTitle": "BGP 线路是什么：多线互联、智能选路与游戏网络稳定性原理解析",
+      "existingUrl": "/network-tech/what-is-bgp-route/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "Wi-Fi 与有线网络的区别",
+      "primaryKeyword": "Wi-Fi 与有线网络的区别",
+      "secondaryKeywords": [
+        "网线打游戏优势",
+        "Wi-Fi 6 游戏抖动"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Comparison",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/network-tech/",
+      "parentCluster": "/network-tech/nat-qos/",
+      "targetUrl": "/network-tech/wifi-vs-ethernet-gaming/",
+      "articleTitle": "Wi-Fi 与有线网络的区别：半双工空口竞争、信道干扰与竞技联机选择",
+      "existingUrl": "/network-tech/wifi-vs-ethernet-gaming/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "Android 游戏网络设置",
+      "primaryKeyword": "Android 游戏网络设置",
+      "secondaryKeywords": [
+        "安卓手游延迟高",
+        "安卓游戏断线"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "查找安卓手机玩手游掉线、跳 Ping 与后台加速工具被杀时的系统网络设置方法及排查步骤",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/platforms/",
+      "parentCluster": "/platforms/android/",
+      "targetUrl": "/platforms/android-game-network-settings/",
+      "articleTitle": "Android 游戏网络设置：5G/Wi-Fi 防切换断线、私人 DNS 与后台保活",
+      "existingUrl": "/platforms/android-game-network-settings/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "国际服游戏连接优化",
+      "primaryKeyword": "国际服游戏连接优化",
+      "secondaryKeywords": [
+        "国际服连不上",
+        "海外服延迟优化"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "系统排查国际服游戏注册失败、登录超时、更新卡死以及进对局高延迟掉线等全流程连接问题",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/platforms/",
+      "parentCluster": "/platforms/pc-global/",
+      "targetUrl": "/platforms/global-server-connection-optimization/",
+      "articleTitle": "国际服游戏连接优化全攻略：注册、登录认证、更新与战斗服分段排错",
+      "existingUrl": "/platforms/global-server-connection-optimization/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "iPhone 游戏网络设置",
+      "primaryKeyword": "iPhone 游戏网络设置",
+      "secondaryKeywords": [
+        "iOS 手游卡顿",
+        "iPhone 玩游戏跳 Ping"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "解决 iPhone 和 iPad 玩手游时突然跳 Ping、断线重连以及 Wi-Fi 与 5G 设置导致的延迟波动问题",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/platforms/",
+      "parentCluster": "/platforms/ios/",
+      "targetUrl": "/platforms/iphone-game-network-settings/",
+      "articleTitle": "iPhone 游戏网络设置：关闭无线局域网助理、低数据模式与延迟排查",
+      "existingUrl": "/platforms/iphone-game-network-settings/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "PS5 网络连接优化",
+      "primaryKeyword": "PS5 网络连接优化",
+      "secondaryKeywords": [
+        "PS5 NAT 类型",
+        "PSN 连接失败"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "How-to",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/platforms/",
+      "parentCluster": "/platforms/playstation/",
+      "targetUrl": "/platforms/ps5-network-optimization/",
+      "articleTitle": "PS5 网络连接优化：NAT Type 1/2/3 解析、桥接改拨号与有线调优",
+      "existingUrl": "/platforms/ps5-network-optimization/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "Steam 下载速度与游戏延迟区别",
+      "primaryKeyword": "Steam 下载速度与游戏延迟区别",
+      "secondaryKeywords": [
+        "Steam 下载慢",
+        "网速快游戏卡顿"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "理解为什么 Steam 下载游戏速度很快但进游戏延迟高，以及排查 Steam 商店打不开、下载掉 0 B/s 与联机高 Ping 的分别应对方法",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/platforms/",
+      "parentCluster": "/platforms/steam/",
+      "targetUrl": "/platforms/steam-download-vs-ping/",
+      "articleTitle": "Steam 下载速度与游戏延迟区别：为何满速下载依然进游戏高 Ping",
+      "existingUrl": "/platforms/steam-download-vs-ping/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "Switch NAT 类型说明",
+      "primaryKeyword": "Switch NAT 类型说明",
+      "secondaryKeywords": [
+        "Switch NAT D 怎么办",
+        "Switch 联机优化"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "查明 Nintendo Switch 测出 NAT C、D、F 的原因及互通限制，学习将其优化至 NAT A 或 NAT B 的具体网络设置方法",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/platforms/",
+      "parentCluster": "/platforms/switch/",
+      "targetUrl": "/platforms/switch-nat-type-guide/",
+      "articleTitle": "Nintendo Switch NAT 类型说明（A/B/C/D/F）与 P2P 联机优化方案",
+      "existingUrl": "/platforms/switch-nat-type-guide/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "Windows 游戏网络优化",
+      "primaryKeyword": "Windows 游戏网络优化",
+      "secondaryKeywords": [
+        "Win11 网卡优化",
+        "Windows 降延迟设置"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "系统学习 Windows 10/11 电脑玩游戏降低网络延迟和消除抖动的正确网卡设置、后台清理与命令行排查步骤",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/platforms/",
+      "parentCluster": "/platforms/windows/",
+      "targetUrl": "/platforms/windows-network-optimization/",
+      "articleTitle": "Windows 游戏网络优化完整指南：网卡参数、QoS 与系统代理清理",
+      "existingUrl": "/platforms/windows-network-optimization/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "Xbox 网络连接问题",
+      "primaryKeyword": "Xbox 网络连接问题",
+      "secondaryKeywords": [
+        "Xbox Teredo 失败",
+        "Xbox NAT 严格"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "排查并修复 Xbox Series X|S 或 Xbox One 提示无法获取 Teredo IP、NAT 严格、双层 NAT 以及派对与多人游戏连不上的故障",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/platforms/",
+      "parentCluster": "/platforms/xbox/",
+      "targetUrl": "/platforms/xbox-connection-issues/",
+      "articleTitle": "Xbox 网络连接问题排查：NAT 严格、Teredo 无法获取与多人联机修复",
+      "existingUrl": "/platforms/xbox-connection-issues/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "20 元以内月付机场与加速器",
+      "primaryKeyword": "20 元以内月付机场与加速器",
+      "secondaryKeywords": [
+        "10 元左右套餐怎么选",
+        "便宜月付游戏加速器",
+        "低价月付跨境服务限制"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Commercial Investigation",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "新增三级长尾文章",
+      "parentTopic": "/pricing/",
+      "parentCluster": "/pricing/budget/",
+      "targetUrl": "/pricing/budget-20-yuan-monthly-guide/",
+      "articleTitle": "20 元以内月付跨境服务与游戏加速器怎么选？真实套餐边界与防坑指南",
+      "existingUrl": "/pricing/budget-20-yuan-monthly-guide/",
+      "relatedBrands": [
+        "guangsuyun",
+        "feimao",
+        "ermao",
+        "xingdaomeng",
+        "yifan"
+      ],
+      "conversionIntent": "价格比价 → 评测 → 注册",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "如何计算长期使用成本",
+      "primaryKeyword": "如何计算长期使用成本",
+      "secondaryKeywords": [
+        "加速器长期成本",
+        "多端会员费用核算"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Commercial Investigation",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/pricing/",
+      "parentCluster": "/pricing/value-comparison/",
+      "targetUrl": "/pricing/long-term-cost-analysis/",
+      "articleTitle": "如何计算游戏加速与跨境网络的长期使用成本（TCO 模型）",
+      "existingUrl": "/pricing/long-term-cost-analysis/",
+      "relatedBrands": [],
+      "conversionIntent": "价格比价 → 评测 → 注册",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏加速器多少钱一个月",
+      "primaryKeyword": "游戏加速器多少钱一个月",
+      "secondaryKeywords": [
+        "游戏加速器价格",
+        "加速器月卡费用"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Commercial Investigation",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/pricing/",
+      "parentCluster": "/pricing/monthly/",
+      "targetUrl": "/pricing/monthly-cost-guide/",
+      "articleTitle": "游戏加速器多少钱一个月：不同计费模型与市场价位区间拆解",
+      "existingUrl": "/pricing/monthly-cost-guide/",
+      "relatedBrands": [],
+      "conversionIntent": "价格比价 → 评测 → 注册",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "月付与年付如何选择",
+      "primaryKeyword": "月付与年付如何选择",
+      "secondaryKeywords": [
+        "加速器月付还是年付",
+        "计费周期选择"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Comparison",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/pricing/",
+      "parentCluster": "/pricing/value-comparison/",
+      "targetUrl": "/pricing/monthly-vs-yearly-choice/",
+      "articleTitle": "月付与年付如何选择：四类玩家画像与阶段升级策略",
+      "existingUrl": "/pricing/monthly-vs-yearly-choice/",
+      "relatedBrands": [
+        "guangsuyun",
+        "feimao",
+        "ermao",
+        "yifan"
+      ],
+      "conversionIntent": "价格比价 → 评测 → 注册",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "月付和不限时套餐哪个划算",
+      "primaryKeyword": "月付和不限时套餐哪个划算",
+      "secondaryKeywords": [
+        "不限时流量包限制",
+        "可暂停游戏加速器划算吗",
+        "按量计费与包月对比"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Comparison",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "新增三级长尾文章",
+      "parentTopic": "/pricing/",
+      "parentCluster": "/pricing/one-time/",
+      "targetUrl": "/pricing/one-time-vs-monthly-plan-cost/",
+      "articleTitle": "月付套餐与不限时流量包/时长包哪个更划算？真实使用成本与风险精算",
+      "existingUrl": "/pricing/one-time-vs-monthly-plan-cost/",
+      "relatedBrands": [
+        "guangsuyun",
+        "yifan",
+        "xingdaomeng",
+        "ermao"
+      ],
+      "conversionIntent": "价格比价 → 评测 → 注册",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏加速器退款规则",
+      "primaryKeyword": "游戏加速器退款规则",
+      "secondaryKeywords": [
+        "加速器能退款吗",
+        "取消自动续费"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Transactional",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/pricing/",
+      "parentCluster": "/pricing/value-comparison/",
+      "targetUrl": "/pricing/refund-policy-guide/",
+      "articleTitle": "游戏加速器与网络服务退款规则指南：下单前必查的五项条款",
+      "existingUrl": "/pricing/refund-policy-guide/",
+      "relatedBrands": [],
+      "conversionIntent": "价格比价 → 评测 → 注册",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "流量套餐成本计算",
+      "primaryKeyword": "流量套餐成本计算",
+      "secondaryKeywords": [
+        "不限时流量包划算吗",
+        "每GB成本计算",
+        "流量重置周期区别"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Commercial Investigation",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/pricing/",
+      "parentCluster": "/pricing/value-comparison/",
+      "targetUrl": "/pricing/traffic-cost-calculation/",
+      "articleTitle": "不同流量套餐如何计算成本：月重置、年总流量与一次性不限时包避坑",
+      "existingUrl": "/pricing/traffic-cost-calculation/",
+      "relatedBrands": [
+        "guangsuyun",
+        "xingdaomeng",
+        "ermao",
+        "yifan"
+      ],
+      "conversionIntent": "价格比价 → 评测 → 注册",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "100GB 流量够用多久",
+      "primaryKeyword": "100GB 流量够用多久",
+      "secondaryKeywords": [
+        "机场流量倍率怎么算",
+        "300GB 和 500GB 套餐怎么选",
+        "游戏联机消耗多少流量"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "新增三级长尾文章",
+      "parentTopic": "/pricing/",
+      "parentCluster": "/pricing/value-comparison/",
+      "targetUrl": "/pricing/traffic-multiplier-and-100gb-guide/",
+      "articleTitle": "100GB / 300GB 流量够用多久？节点倍率算法与游戏/AI/视频真实用量测算",
+      "existingUrl": "/pricing/traffic-multiplier-and-100gb-guide/",
+      "relatedBrands": [
+        "guangsuyun",
+        "ermao",
+        "xingdaomeng",
+        "weitu"
+      ],
+      "conversionIntent": "价格比价 → 评测 → 注册",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏加速器年付是否划算",
+      "primaryKeyword": "游戏加速器年付是否划算",
+      "secondaryKeywords": [
+        "加速器年卡划算吗",
+        "年付折扣计算",
+        "游戏加速器买包年还是时长"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Commercial Investigation",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/pricing/",
+      "parentCluster": "/pricing/yearly/",
+      "targetUrl": "/pricing/yearly-plan-worth-it/",
+      "articleTitle": "游戏加速器年付是否划算：折扣换算公式与盈亏平衡点测算",
+      "existingUrl": "/pricing/yearly-plan-worth-it/",
+      "relatedBrands": [],
+      "conversionIntent": "价格比价 → 评测 → 注册",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "国内连接日本游戏服务器延迟高怎么办",
+      "primaryKeyword": "国内连接日本游戏服务器延迟高怎么办",
+      "secondaryKeywords": [
+        "日服延迟高",
+        "东京服务器高Ping"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "查明中国大陆连接日本东京或大阪游戏服务器延迟异常偏高、晚高峰飙升丢包的具体原因，并掌握路由追踪验证与优化路径",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/regions/",
+      "parentCluster": "/regions/japan/",
+      "targetUrl": "/regions/china-to-japan-high-ping/",
+      "articleTitle": "国内连接日本游戏服务器延迟高怎么办：海缆路径、运营商差异与排错",
+      "existingUrl": "/regions/china-to-japan-high-ping/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "跨区匹配网络延迟分析",
+      "primaryKeyword": "跨区匹配网络延迟分析",
+      "secondaryKeywords": [
+        "跨区匹配延迟补偿",
+        "海外组队选服",
+        "跨洲开黑选什么服"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/regions/",
+      "parentCluster": "/regions/cross-region/",
+      "targetUrl": "/regions/cross-region-matchmaking-latency/",
+      "articleTitle": "跨区匹配网络延迟分析：延迟补偿机制、高低 Ping 差与组队选服策略",
+      "existingUrl": "/regions/cross-region-matchmaking-latency/",
+      "relatedBrands": [],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "香港服务器与日本服务器如何选择",
+      "primaryKeyword": "香港服务器与日本服务器如何选择",
+      "secondaryKeywords": [
+        "港服还是日服好",
+        "港服日服延迟对比"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Comparison",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/regions/",
+      "parentCluster": "/regions/hong-kong/",
+      "targetUrl": "/regions/hk-vs-jp-game-server/",
+      "articleTitle": "香港服务器与日本服务器如何选择：地域、运营商与玩家生态综合对比",
+      "existingUrl": "/regions/hk-vs-jp-game-server/",
+      "relatedBrands": [],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "不同运营商连接海外服务器的区别",
+      "primaryKeyword": "不同运营商连接海外服务器的区别",
+      "secondaryKeywords": [
+        "电信联通移动海外延迟",
+        "三网出海对比",
+        "玩外服换什么宽带"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/regions/",
+      "parentCluster": "/regions/overseas-connection/",
+      "targetUrl": "/regions/isp-overseas-routing-differences/",
+      "articleTitle": "不同运营商连接海外服务器的区别：电信、联通、移动宽带路由特征对比",
+      "existingUrl": "/regions/isp-overseas-routing-differences/",
+      "relatedBrands": [],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "海外游戏服务器路由分析",
+      "primaryKeyword": "海外游戏服务器路由分析",
+      "secondaryKeywords": [
+        "去程回程不对称",
+        "国际海缆路由",
+        "游戏路由分段定位"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Informational",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/regions/",
+      "parentCluster": "/regions/overseas-connection/",
+      "targetUrl": "/regions/overseas-server-route-analysis/",
+      "articleTitle": "海外游戏服务器路由分析：从本地光猫到海外机房的 6 段链路拆解",
+      "existingUrl": "/regions/overseas-server-route-analysis/",
+      "relatedBrands": [],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "东南亚游戏服务器连接问题",
+      "primaryKeyword": "东南亚游戏服务器连接问题",
+      "secondaryKeywords": [
+        "新加坡服延迟高",
+        "东南亚服掉线",
+        "亚服新加坡卡顿"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Troubleshooting",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/regions/",
+      "parentCluster": "/regions/southeast-asia/",
+      "targetUrl": "/regions/sea-game-server-issues/",
+      "articleTitle": "东南亚游戏服务器连接问题解析：新加坡枢纽路由、三网绕道与排查方案",
+      "existingUrl": "/regions/sea-game-server-issues/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏加速器连接不上怎么办",
+      "primaryKeyword": "游戏加速器连接不上怎么办",
+      "secondaryKeywords": [
+        "加速器加速失败",
+        "虚拟网卡驱动错误"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Troubleshooting",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/troubleshooting/",
+      "parentCluster": "/troubleshooting/connection-failed/",
+      "targetUrl": "/troubleshooting/accelerator-cannot-connect/",
+      "articleTitle": "游戏加速器连接不上怎么办：虚拟网卡冲突、防火墙与系统代理修复",
+      "existingUrl": "/troubleshooting/accelerator-cannot-connect/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "全部节点超时怎么办",
+      "primaryKeyword": "全部节点超时怎么办",
+      "secondaryKeywords": [
+        "订阅链接更新失败",
+        "节点连接成功但打不开网页",
+        "Clash 订阅为空排查"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Troubleshooting",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "新增三级长尾文章",
+      "parentTopic": "/troubleshooting/",
+      "parentCluster": "/troubleshooting/connection-failed/",
+      "targetUrl": "/troubleshooting/all-nodes-timeout-and-empty-subscription/",
+      "articleTitle": "全部节点突然超时或订阅返回为空怎么办？客户端到服务端全链路排错手册",
+      "existingUrl": "/troubleshooting/all-nodes-timeout-and-empty-subscription/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "更换 DNS 是否有效",
+      "primaryKeyword": "更换 DNS 是否有效",
+      "secondaryKeywords": [
+        "换 DNS 有用吗",
+        "DNS 故障修复"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Troubleshooting",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/troubleshooting/",
+      "parentCluster": "/troubleshooting/dns-error/",
+      "targetUrl": "/troubleshooting/changing-dns-effectiveness/",
+      "articleTitle": "更换 DNS 是否有效：从实测判定到 Windows / 路由器正确配置与回滚",
+      "existingUrl": "/troubleshooting/changing-dns-effectiveness/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "ChatGPT 提示地区不支持怎么办",
+      "primaryKeyword": "ChatGPT 提示地区不支持怎么办",
+      "secondaryKeywords": [
+        "Claude 连接失败排查",
+        "Gemini Something went wrong 解决",
+        "AI 工具对 IP 地区要求"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Troubleshooting",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "新增三级长尾文章",
+      "parentTopic": "/troubleshooting/",
+      "parentCluster": "/troubleshooting/login-failed/",
+      "targetUrl": "/troubleshooting/chatgpt-claude-gemini-region-error-fix/",
+      "articleTitle": "ChatGPT、Claude 与 Gemini 提示地区不支持或连接失败怎么排查？（AI 访问排错）",
+      "existingUrl": "/troubleshooting/chatgpt-claude-gemini-region-error-fix/",
+      "relatedBrands": [
+        "guangsuyun",
+        "feimao",
+        "xingdaomeng",
+        "ermao"
+      ],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏频繁断线如何检查",
+      "primaryKeyword": "游戏频繁断线如何检查",
+      "secondaryKeywords": [
+        "游戏掉线怎么办",
+        "规律性断网排查"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Troubleshooting",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/troubleshooting/",
+      "parentCluster": "/troubleshooting/disconnection/",
+      "targetUrl": "/troubleshooting/frequent-disconnection-check/",
+      "articleTitle": "游戏频繁断线如何检查：PPPoE 重拨、网卡休眠与 NAT 超时排查",
+      "existingUrl": "/troubleshooting/frequent-disconnection-check/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏国际服无法登录怎么办",
+      "primaryKeyword": "游戏国际服无法登录怎么办",
+      "secondaryKeywords": [
+        "国际服登录超时",
+        "海外游戏登不上"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Troubleshooting",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/troubleshooting/",
+      "parentCluster": "/troubleshooting/login-failed/",
+      "targetUrl": "/troubleshooting/global-server-login-failed/",
+      "articleTitle": "游戏国际服无法登录怎么办：认证超时、DNS 异常与证书排错指南",
+      "existingUrl": "/troubleshooting/global-server-login-failed/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏丢包但网速正常怎么办",
+      "primaryKeyword": "游戏丢包但网速正常怎么办",
+      "secondaryKeywords": [
+        "网速正常游戏丢包",
+        "游戏丢包怎么办"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Troubleshooting",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/troubleshooting/",
+      "parentCluster": "/troubleshooting/packet-loss/",
+      "targetUrl": "/troubleshooting/packet-loss-with-normal-speed/",
+      "articleTitle": "游戏丢包但网速正常怎么办：UDP 丢包定位与端到端修复手册",
+      "existingUrl": "/troubleshooting/packet-loss-with-normal-speed/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "路由器导致游戏卡顿的原因",
+      "primaryKeyword": "路由器导致游戏卡顿的原因",
+      "secondaryKeywords": [
+        "路由器卡顿",
+        "游戏路由器设置",
+        "电竞路由器有用吗"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Troubleshooting",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/troubleshooting/",
+      "parentCluster": "/troubleshooting/lag-stutter/",
+      "targetUrl": "/troubleshooting/router-causing-game-lag/",
+      "articleTitle": "路由器导致游戏卡顿的原因：硬件瓶颈、双层 NAT 与 QoS 失效深度排查",
+      "existingUrl": "/troubleshooting/router-causing-game-lag/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "机场或加速器突然停运怎么办",
+      "primaryKeyword": "机场或加速器突然停运怎么办",
+      "secondaryKeywords": [
+        "如何确认网络服务是否跑路",
+        "订阅链接泄露风险",
+        "长期预付套餐止损建议"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Troubleshooting",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "新增三级长尾文章",
+      "parentTopic": "/troubleshooting/",
+      "parentCluster": "/troubleshooting/disconnection/",
+      "targetUrl": "/troubleshooting/service-shutdown-verification-and-switching/",
+      "articleTitle": "网络服务突然失联或疑似停运怎么办？核实步骤、留证止损与安全迁移指南",
+      "existingUrl": "/troubleshooting/service-shutdown-verification-and-switching/",
+      "relatedBrands": [
+        "guangsuyun",
+        "yifan",
+        "xingdaomeng",
+        "feimao"
+      ],
+      "conversionIntent": "方案选型 → 评测/对比",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏 Ping 突然变高怎么办",
+      "primaryKeyword": "游戏 Ping 突然变高怎么办",
+      "secondaryKeywords": [
+        "游戏高延迟",
+        "打游戏突然跳 Ping",
+        "延迟突然飙升恢复"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Troubleshooting",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/troubleshooting/",
+      "parentCluster": "/troubleshooting/high-ping/",
+      "targetUrl": "/troubleshooting/sudden-ping-spike-fix/",
+      "articleTitle": "游戏 Ping 突然变高怎么办：从局内突升排查到快速恢复指南",
+      "existingUrl": "/troubleshooting/sudden-ping-spike-fix/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "游戏延迟不稳定如何排查",
+      "primaryKeyword": "游戏延迟不稳定如何排查",
+      "secondaryKeywords": [
+        "跳 Ping 怎么办",
+        "游戏网络不稳定",
+        "延迟忽高忽低解决"
+      ],
+      "longTailQuestions": [],
+      "searchIntent": "Troubleshooting",
+      "audience": "游戏玩家与跨境网络用户",
+      "contentType": "升级三级深度文章",
+      "parentTopic": "/troubleshooting/",
+      "parentCluster": "/troubleshooting/lag-stutter/",
+      "targetUrl": "/troubleshooting/unstable-ping-troubleshooting/",
+      "articleTitle": "游戏延迟不稳定如何排查：治本消除忽高忽低的跳 Ping 波动",
+      "existingUrl": "/troubleshooting/unstable-ping-troubleshooting/",
+      "relatedBrands": [],
+      "conversionIntent": "问题解决 → 专题留存",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "光速云怎么样",
+      "primaryKeyword": "光速云评测",
+      "secondaryKeywords": [
+        "光速云靠谱吗",
+        "光速云适合谁"
+      ],
+      "longTailQuestions": [
+        "光速云怎么样？",
+        "光速云有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/guangsuyun/",
+      "articleTitle": "光速云独立深度评测",
+      "existingUrl": "/reviews/guangsuyun/",
+      "relatedBrands": [
+        "guangsuyun"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "暮光加速怎么样",
+      "primaryKeyword": "暮光加速评测",
+      "secondaryKeywords": [
+        "暮光加速靠谱吗",
+        "暮光加速适合谁"
+      ],
+      "longTailQuestions": [
+        "暮光加速怎么样？",
+        "暮光加速有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/muguang/",
+      "articleTitle": "暮光加速独立深度评测",
+      "existingUrl": "/reviews/muguang/",
+      "relatedBrands": [
+        "muguang"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "飞猫云怎么样",
+      "primaryKeyword": "飞猫云评测",
+      "secondaryKeywords": [
+        "飞猫云靠谱吗",
+        "飞猫云适合谁"
+      ],
+      "longTailQuestions": [
+        "飞猫云怎么样？",
+        "飞猫云有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/feimao/",
+      "articleTitle": "飞猫云独立深度评测",
+      "existingUrl": "/reviews/feimao/",
+      "relatedBrands": [
+        "feimao"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "微风网络怎么样",
+      "primaryKeyword": "微风网络评测",
+      "secondaryKeywords": [
+        "微风网络靠谱吗",
+        "微风网络适合谁"
+      ],
+      "longTailQuestions": [
+        "微风网络怎么样？",
+        "微风网络有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/weifeng/",
+      "articleTitle": "微风网络独立深度评测",
+      "existingUrl": "/reviews/weifeng/",
+      "relatedBrands": [
+        "weifeng"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "大佬云怎么样",
+      "primaryKeyword": "大佬云评测",
+      "secondaryKeywords": [
+        "大佬云靠谱吗",
+        "大佬云适合谁"
+      ],
+      "longTailQuestions": [
+        "大佬云怎么样？",
+        "大佬云有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/dalaoyun/",
+      "articleTitle": "大佬云独立深度评测",
+      "existingUrl": "/reviews/dalaoyun/",
+      "relatedBrands": [
+        "dalaoyun"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "星岛梦怎么样",
+      "primaryKeyword": "星岛梦评测",
+      "secondaryKeywords": [
+        "星岛梦靠谱吗",
+        "星岛梦适合谁"
+      ],
+      "longTailQuestions": [
+        "星岛梦怎么样？",
+        "星岛梦有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/xingdaomeng/",
+      "articleTitle": "星岛梦独立深度评测",
+      "existingUrl": "/reviews/xingdaomeng/",
+      "relatedBrands": [
+        "xingdaomeng"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "小明Cloud怎么样",
+      "primaryKeyword": "小明Cloud评测",
+      "secondaryKeywords": [
+        "小明Cloud靠谱吗",
+        "小明Cloud适合谁"
+      ],
+      "longTailQuestions": [
+        "小明Cloud怎么样？",
+        "小明Cloud有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/xiaoming/",
+      "articleTitle": "小明Cloud独立深度评测",
+      "existingUrl": "/reviews/xiaoming/",
+      "relatedBrands": [
+        "xiaoming"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "二猫云怎么样",
+      "primaryKeyword": "二猫云评测",
+      "secondaryKeywords": [
+        "二猫云靠谱吗",
+        "二猫云适合谁"
+      ],
+      "longTailQuestions": [
+        "二猫云怎么样？",
+        "二猫云有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/ermao/",
+      "articleTitle": "二猫云独立深度评测",
+      "existingUrl": "/reviews/ermao/",
+      "relatedBrands": [
+        "ermao"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "无忧链接怎么样",
+      "primaryKeyword": "无忧链接评测",
+      "secondaryKeywords": [
+        "无忧链接靠谱吗",
+        "无忧链接适合谁"
+      ],
+      "longTailQuestions": [
+        "无忧链接怎么样？",
+        "无忧链接有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/wuyou/",
+      "articleTitle": "无忧链接独立深度评测",
+      "existingUrl": "/reviews/wuyou/",
+      "relatedBrands": [
+        "wuyou"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "唯兔云怎么样",
+      "primaryKeyword": "唯兔云评测",
+      "secondaryKeywords": [
+        "唯兔云靠谱吗",
+        "唯兔云适合谁"
+      ],
+      "longTailQuestions": [
+        "唯兔云怎么样？",
+        "唯兔云有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/weitu/",
+      "articleTitle": "唯兔云独立深度评测",
+      "existingUrl": "/reviews/weitu/",
+      "relatedBrands": [
+        "weitu"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "Firefly（萤火虫）怎么样",
+      "primaryKeyword": "Firefly（萤火虫）评测",
+      "secondaryKeywords": [
+        "Firefly（萤火虫）靠谱吗",
+        "Firefly（萤火虫）适合谁"
+      ],
+      "longTailQuestions": [
+        "Firefly（萤火虫）怎么样？",
+        "Firefly（萤火虫）有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/firefly/",
+      "articleTitle": "Firefly（萤火虫）独立深度评测",
+      "existingUrl": "/reviews/firefly/",
+      "relatedBrands": [
+        "firefly"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "宇宙云怎么样",
+      "primaryKeyword": "宇宙云评测",
+      "secondaryKeywords": [
+        "宇宙云靠谱吗",
+        "宇宙云适合谁"
+      ],
+      "longTailQuestions": [
+        "宇宙云怎么样？",
+        "宇宙云有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/yuzhou/",
+      "articleTitle": "宇宙云独立深度评测",
+      "existingUrl": "/reviews/yuzhou/",
+      "relatedBrands": [
+        "yuzhou"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "U1S1怎么样",
+      "primaryKeyword": "U1S1评测",
+      "secondaryKeywords": [
+        "U1S1靠谱吗",
+        "U1S1适合谁"
+      ],
+      "longTailQuestions": [
+        "U1S1怎么样？",
+        "U1S1有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/u1s1/",
+      "articleTitle": "U1S1独立深度评测",
+      "existingUrl": "/reviews/u1s1/",
+      "relatedBrands": [
+        "u1s1"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "灵猫网络怎么样",
+      "primaryKeyword": "灵猫网络评测",
+      "secondaryKeywords": [
+        "灵猫网络靠谱吗",
+        "灵猫网络适合谁"
+      ],
+      "longTailQuestions": [
+        "灵猫网络怎么样？",
+        "灵猫网络有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/lingmao/",
+      "articleTitle": "灵猫网络独立深度评测",
+      "existingUrl": "/reviews/lingmao/",
+      "relatedBrands": [
+        "lingmao"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "极连云怎么样",
+      "primaryKeyword": "极连云评测",
+      "secondaryKeywords": [
+        "极连云靠谱吗",
+        "极连云适合谁"
+      ],
+      "longTailQuestions": [
+        "极连云怎么样？",
+        "极连云有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/jilian/",
+      "articleTitle": "极连云独立深度评测",
+      "existingUrl": "/reviews/jilian/",
+      "relatedBrands": [
+        "jilian"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "光年梯怎么样",
+      "primaryKeyword": "光年梯评测",
+      "secondaryKeywords": [
+        "光年梯靠谱吗",
+        "光年梯适合谁"
+      ],
+      "longTailQuestions": [
+        "光年梯怎么样？",
+        "光年梯有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/guangnian/",
+      "articleTitle": "光年梯独立深度评测",
+      "existingUrl": "/reviews/guangnian/",
+      "relatedBrands": [
+        "guangnian"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "一翻云怎么样",
+      "primaryKeyword": "一翻云评测",
+      "secondaryKeywords": [
+        "一翻云靠谱吗",
+        "一翻云适合谁"
+      ],
+      "longTailQuestions": [
+        "一翻云怎么样？",
+        "一翻云有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/yifan/",
+      "articleTitle": "一翻云独立深度评测",
+      "existingUrl": "/reviews/yifan/",
+      "relatedBrands": [
+        "yifan"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "SOGO云怎么样",
+      "primaryKeyword": "SOGO云评测",
+      "secondaryKeywords": [
+        "SOGO云靠谱吗",
+        "SOGO云适合谁"
+      ],
+      "longTailQuestions": [
+        "SOGO云怎么样？",
+        "SOGO云有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/sogo/",
+      "articleTitle": "SOGO云独立深度评测",
+      "existingUrl": "/reviews/sogo/",
+      "relatedBrands": [
+        "sogo"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "可信云怎么样",
+      "primaryKeyword": "可信云评测",
+      "secondaryKeywords": [
+        "可信云靠谱吗",
+        "可信云适合谁"
+      ],
+      "longTailQuestions": [
+        "可信云怎么样？",
+        "可信云有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/kexin/",
+      "articleTitle": "可信云独立深度评测",
+      "existingUrl": "/reviews/kexin/",
+      "relatedBrands": [
+        "kexin"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "速界怎么样",
+      "primaryKeyword": "速界评测",
+      "secondaryKeywords": [
+        "速界靠谱吗",
+        "速界适合谁"
+      ],
+      "longTailQuestions": [
+        "速界怎么样？",
+        "速界有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/sujie/",
+      "articleTitle": "速界独立深度评测",
+      "existingUrl": "/reviews/sujie/",
+      "relatedBrands": [
+        "sujie"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "闪跃怎么样",
+      "primaryKeyword": "闪跃评测",
+      "secondaryKeywords": [
+        "闪跃靠谱吗",
+        "闪跃适合谁"
+      ],
+      "longTailQuestions": [
+        "闪跃怎么样？",
+        "闪跃有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/shanyue/",
+      "articleTitle": "闪跃独立深度评测",
+      "existingUrl": "/reviews/shanyue/",
+      "relatedBrands": [
+        "shanyue"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "全球云怎么样",
+      "primaryKeyword": "全球云评测",
+      "secondaryKeywords": [
+        "全球云靠谱吗",
+        "全球云适合谁"
+      ],
+      "longTailQuestions": [
+        "全球云怎么样？",
+        "全球云有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/quanqiu/",
+      "articleTitle": "全球云独立深度评测",
+      "existingUrl": "/reviews/quanqiu/",
+      "relatedBrands": [
+        "quanqiu"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "闪电鼠怎么样",
+      "primaryKeyword": "闪电鼠评测",
+      "secondaryKeywords": [
+        "闪电鼠靠谱吗",
+        "闪电鼠适合谁"
+      ],
+      "longTailQuestions": [
+        "闪电鼠怎么样？",
+        "闪电鼠有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/shandianshu/",
+      "articleTitle": "闪电鼠独立深度评测",
+      "existingUrl": "/reviews/shandianshu/",
+      "relatedBrands": [
+        "shandianshu"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "云界线怎么样",
+      "primaryKeyword": "云界线评测",
+      "secondaryKeywords": [
+        "云界线靠谱吗",
+        "云界线适合谁"
+      ],
+      "longTailQuestions": [
+        "云界线怎么样？",
+        "云界线有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/yunjiexian/",
+      "articleTitle": "云界线独立深度评测",
+      "existingUrl": "/reviews/yunjiexian/",
+      "relatedBrands": [
+        "yunjiexian"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "榴莲云怎么样",
+      "primaryKeyword": "榴莲云评测",
+      "secondaryKeywords": [
+        "榴莲云靠谱吗",
+        "榴莲云适合谁"
+      ],
+      "longTailQuestions": [
+        "榴莲云怎么样？",
+        "榴莲云有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/liulianyun/",
+      "articleTitle": "榴莲云独立深度评测",
+      "existingUrl": "/reviews/liulianyun/",
+      "relatedBrands": [
+        "liulianyun"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "神行加速怎么样",
+      "primaryKeyword": "神行加速评测",
+      "secondaryKeywords": [
+        "神行加速靠谱吗",
+        "神行加速适合谁"
+      ],
+      "longTailQuestions": [
+        "神行加速怎么样？",
+        "神行加速有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/shenxing/",
+      "articleTitle": "神行加速独立深度评测",
+      "existingUrl": "/reviews/shenxing/",
+      "relatedBrands": [
+        "shenxing"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "环球梯怎么样",
+      "primaryKeyword": "环球梯评测",
+      "secondaryKeywords": [
+        "环球梯靠谱吗",
+        "环球梯适合谁"
+      ],
+      "longTailQuestions": [
+        "环球梯怎么样？",
+        "环球梯有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/huanqiuti/",
+      "articleTitle": "环球梯独立深度评测",
+      "existingUrl": "/reviews/huanqiuti/",
+      "relatedBrands": [
+        "huanqiuti"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "隐形人怎么样",
+      "primaryKeyword": "隐形人评测",
+      "secondaryKeywords": [
+        "隐形人靠谱吗",
+        "隐形人适合谁"
+      ],
+      "longTailQuestions": [
+        "隐形人怎么样？",
+        "隐形人有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/yinxingren/",
+      "articleTitle": "隐形人独立深度评测",
+      "existingUrl": "/reviews/yinxingren/",
+      "relatedBrands": [
+        "yinxingren"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "梯子云怎么样",
+      "primaryKeyword": "梯子云评测",
+      "secondaryKeywords": [
+        "梯子云靠谱吗",
+        "梯子云适合谁"
+      ],
+      "longTailQuestions": [
+        "梯子云怎么样？",
+        "梯子云有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/tiziyun/",
+      "articleTitle": "梯子云独立深度评测",
+      "existingUrl": "/reviews/tiziyun/",
+      "relatedBrands": [
+        "tiziyun"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "灵动云怎么样",
+      "primaryKeyword": "灵动云评测",
+      "secondaryKeywords": [
+        "灵动云靠谱吗",
+        "灵动云适合谁"
+      ],
+      "longTailQuestions": [
+        "灵动云怎么样？",
+        "灵动云有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/lingdong/",
+      "articleTitle": "灵动云独立深度评测",
+      "existingUrl": "/reviews/lingdong/",
+      "relatedBrands": [
+        "lingdong"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "浪网怎么样",
+      "primaryKeyword": "浪网评测",
+      "secondaryKeywords": [
+        "浪网靠谱吗",
+        "浪网适合谁"
+      ],
+      "longTailQuestions": [
+        "浪网怎么样？",
+        "浪网有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/langwang/",
+      "articleTitle": "浪网独立深度评测",
+      "existingUrl": "/reviews/langwang/",
+      "relatedBrands": [
+        "langwang"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "边缘节点 EdgeNova怎么样",
+      "primaryKeyword": "边缘节点 EdgeNova评测",
+      "secondaryKeywords": [
+        "边缘节点 EdgeNova靠谱吗",
+        "边缘节点 EdgeNova适合谁"
+      ],
+      "longTailQuestions": [
+        "边缘节点 EdgeNova怎么样？",
+        "边缘节点 EdgeNova有哪些缺点和资料冲突？"
+      ],
+      "searchIntent": "Commercial Investigation",
+      "audience": "购买前决策用户",
+      "contentType": "品牌独立深度评测",
+      "parentTopic": "/reviews/",
+      "parentCluster": "/network-services/reviews/",
+      "targetUrl": "/reviews/edgenova/",
+      "articleTitle": "边缘节点 EdgeNova独立深度评测",
+      "existingUrl": "/reviews/edgenova/",
+      "relatedBrands": [
+        "edgenova"
+      ],
+      "conversionIntent": "独立评测 → 商业详情 → 注册入口",
+      "contentPriority": "P1",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "光速云 vs 飞猫云",
+      "primaryKeyword": "光速云 vs 飞猫云",
+      "secondaryKeywords": [
+        "光速云 vs 飞猫云哪个好"
+      ],
+      "longTailQuestions": [
+        "光速云 vs 飞猫云深度对比：双模式通用订阅与纯专属客户端怎么选？"
+      ],
+      "searchIntent": "Comparison",
+      "audience": "多品牌横向决策用户",
+      "contentType": "品牌对比文章",
+      "parentTopic": "/compare/",
+      "parentCluster": "/network-services/price-compare/",
+      "targetUrl": "/compare/guangsuyun-vs-feimao/",
+      "articleTitle": "光速云 vs 飞猫云深度对比：双模式通用订阅与纯专属客户端怎么选？",
+      "existingUrl": "/compare/guangsuyun-vs-feimao/",
+      "relatedBrands": [
+        "guangsuyun",
+        "feimao"
+      ],
+      "conversionIntent": "横向对比 → 双方评测 → 商业详情",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "光速云 vs 二猫云",
+      "primaryKeyword": "光速云 vs 二猫云",
+      "secondaryKeywords": [
+        "光速云 vs 二猫云哪个好"
+      ],
+      "longTailQuestions": [
+        "光速云 vs 二猫云套餐与架构对比：月付阶梯、客户端开放度与实测透明度"
+      ],
+      "searchIntent": "Comparison",
+      "audience": "多品牌横向决策用户",
+      "contentType": "品牌对比文章",
+      "parentTopic": "/compare/",
+      "parentCluster": "/network-services/price-compare/",
+      "targetUrl": "/compare/guangsuyun-vs-ermao/",
+      "articleTitle": "光速云 vs 二猫云套餐与架构对比：月付阶梯、客户端开放度与实测透明度",
+      "existingUrl": "/compare/guangsuyun-vs-ermao/",
+      "relatedBrands": [
+        "guangsuyun",
+        "ermao"
+      ],
+      "conversionIntent": "横向对比 → 双方评测 → 商业详情",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "光速云 vs 星岛梦",
+      "primaryKeyword": "光速云 vs 星岛梦",
+      "secondaryKeywords": [
+        "光速云 vs 星岛梦哪个好"
+      ],
+      "longTailQuestions": [
+        "光速云 vs 星岛梦深度对比：9 档细分套餐 vs 6 份跨网实测与双端兼容"
+      ],
+      "searchIntent": "Comparison",
+      "audience": "多品牌横向决策用户",
+      "contentType": "品牌对比文章",
+      "parentTopic": "/compare/",
+      "parentCluster": "/network-services/price-compare/",
+      "targetUrl": "/compare/guangsuyun-vs-xingdaomeng/",
+      "articleTitle": "光速云 vs 星岛梦深度对比：9 档细分套餐 vs 6 份跨网实测与双端兼容",
+      "existingUrl": "/compare/guangsuyun-vs-xingdaomeng/",
+      "relatedBrands": [
+        "guangsuyun",
+        "xingdaomeng"
+      ],
+      "conversionIntent": "横向对比 → 双方评测 → 商业详情",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "光速云 vs 一翻云",
+      "primaryKeyword": "光速云 vs 一翻云",
+      "secondaryKeywords": [
+        "光速云 vs 一翻云哪个好"
+      ],
+      "longTailQuestions": [
+        "光速云 vs 一翻云深度对比：两大第三方通用订阅阵营谁更适合你？"
+      ],
+      "searchIntent": "Comparison",
+      "audience": "多品牌横向决策用户",
+      "contentType": "品牌对比文章",
+      "parentTopic": "/compare/",
+      "parentCluster": "/network-services/price-compare/",
+      "targetUrl": "/compare/guangsuyun-vs-yifan/",
+      "articleTitle": "光速云 vs 一翻云深度对比：两大第三方通用订阅阵营谁更适合你？",
+      "existingUrl": "/compare/guangsuyun-vs-yifan/",
+      "relatedBrands": [
+        "guangsuyun",
+        "yifan"
+      ],
+      "conversionIntent": "横向对比 → 双方评测 → 商业详情",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "飞猫云 vs 星岛梦",
+      "primaryKeyword": "飞猫云 vs 星岛梦",
+      "secondaryKeywords": [
+        "飞猫云 vs 星岛梦哪个好"
+      ],
+      "longTailQuestions": [
+        "飞猫云 vs 星岛梦对比：纯专属端零门槛新手方案 vs 9 档全周期细分选择"
+      ],
+      "searchIntent": "Comparison",
+      "audience": "多品牌横向决策用户",
+      "contentType": "品牌对比文章",
+      "parentTopic": "/compare/",
+      "parentCluster": "/network-services/price-compare/",
+      "targetUrl": "/compare/feimao-vs-xingdaomeng/",
+      "articleTitle": "飞猫云 vs 星岛梦对比：纯专属端零门槛新手方案 vs 9 档全周期细分选择",
+      "existingUrl": "/compare/feimao-vs-xingdaomeng/",
+      "relatedBrands": [
+        "feimao",
+        "xingdaomeng"
+      ],
+      "conversionIntent": "横向对比 → 双方评测 → 商业详情",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "keyword": "自研客户端和第三方客户端哪个好",
+      "primaryKeyword": "自研客户端和第三方客户端哪个好",
+      "secondaryKeywords": [
+        "自研客户端和第三方客户端哪个好哪个好"
+      ],
+      "longTailQuestions": [
+        "专属客户端品牌 vs 第三方通用订阅品牌全面横评（基于 32 家品牌实证）"
+      ],
+      "searchIntent": "Comparison",
+      "audience": "多品牌横向决策用户",
+      "contentType": "品牌对比文章",
+      "parentTopic": "/compare/",
+      "parentCluster": "/network-services/price-compare/",
+      "targetUrl": "/compare/proprietary-client-vs-third-party-subscription/",
+      "articleTitle": "专属客户端品牌 vs 第三方通用订阅品牌全面横评（基于 32 家品牌实证）",
+      "existingUrl": "/compare/proprietary-client-vs-third-party-subscription/",
+      "relatedBrands": [
+        "guangsuyun",
+        "feimao",
+        "yifan",
+        "yinxingren"
+      ],
+      "conversionIntent": "横向对比 → 双方评测 → 商业详情",
+      "contentPriority": "P0",
+      "contentStatus": "published",
+      "searchVolumeStatus": "unverified",
+      "lastReviewedAt": "2026-11-29"
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+---
+import StatusBadge from '../ui/StatusBadge.astro';
+---
+
+<section id="network-diagnostic-tool" class="obs-panel obs-glow-subtle p-5 sm:p-6">
+  <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-slate-800">
+    <div>
+      <div class="text-[10px] font-mono uppercase tracking-wider text-sky-400">
+        Interactive Rule-Based Network Self-Diagnosis Console
+      </div>
+      <h2 class="text-lg sm:text-xl font-bold text-slate-100 mt-0.5">游戏网络故障交互式自查工具</h2>
+    </div>
+    <StatusBadge status="Pending Verification" />
+  </div>
+
+  <!-- Explicit Disclaimer -->
+  <div class="mb-5 rounded-lg bg-sky-500/8 border border-sky-500/25 p-3.5 text-xs text-slate-300 leading-relaxed">
+    <strong class="text-sky-300">工具边界声明：</strong>
+    本工具为<strong>规则引擎辅助诊断系统</strong>，基于您选择的平台、地区、运营商、接入方式与故障表现生成针对性排查清单与命令行验证步骤，<strong>并非真实浏览器 ICMP Ping、真实 UDP 丢包测试或实时游戏服务器监控</strong>。浏览器沙箱无法发送底层 ICMP 探测包，请结合下方给出的本机命令执行实测。
+  </div>
+
+  <form id="diag-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div>
+      <label for="diag-platform" class="block text-xs font-medium text-slate-300 mb-1.5">1. 游戏平台</label>
+      <select id="diag-platform" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 focus:border-sky-400 focus:outline-none">
+        <option value="pc-windows">Windows PC（Steam / 战网 / 独立端）</option>
+        <option value="mobile-android">Android 手机 / 平板</option>
+        <option value="mobile-ios">iPhone / iPad (iOS)</option>
+        <option value="console-ps5">PlayStation 5 / PS4</option>
+        <option value="console-xbox">Xbox Series X|S</option>
+        <option value="console-switch">Nintendo Switch</option>
+        <option value="macos">macOS 苹果电脑</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="diag-game" class="block text-xs font-medium text-slate-300 mb-1.5">2. 游戏类型或名称</label>
+      <input
+        id="diag-game"
+        type="text"
+        placeholder="例如：FPS 射击国际服 / MMO / Steam 联机"
+        value="国际服竞技射击 / Steam 联机"
+        class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+      />
+    </div>
+
+    <div>
+      <label for="diag-region" class="block text-xs font-medium text-slate-300 mb-1.5">3. 所在地区与目标区服</label>
+      <select id="diag-region" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 focus:border-sky-400 focus:outline-none">
+        <option value="cn-hk">中国大陆 → 香港 / 台湾服</option>
+        <option value="cn-jp">中国大陆 → 日本 / 韩国服</option>
+        <option value="cn-sea">中国大陆 → 新加坡 / 东南亚服</option>
+        <option value="cn-us-eu">中国大陆 → 美服 / 欧服（跨洋）</option>
+        <option value="overseas-cn">海外地区 → 国服 / 亚服跨区</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="diag-isp" class="block text-xs font-medium text-slate-300 mb-1.5">4. 网络运营商</label>
+      <select id="diag-isp" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 focus:border-sky-400 focus:outline-none">
+        <option value="ct">中国电信（含普通 163 骨干网）</option>
+        <option value="cu">中国联通</option>
+        <option value="cmcc">中国移动 / 广电</option>
+        <option value="campus">校园网 / 共享宽带 / 酒店网络</option>
+        <option value="overseas">海外本地运营商</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="diag-conn" class="block text-xs font-medium text-slate-300 mb-1.5">5. 网络连接方式</label>
+      <select id="diag-conn" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 focus:border-sky-400 focus:outline-none">
+        <option value="ethernet">千兆有线网线直连主路由</option>
+        <option value="wifi-5g">Wi-Fi 5GHz / Wi-Fi 6 无线连接</option>
+        <option value="wifi-24g">Wi-Fi 2.4GHz / 隔墙弱信号</option>
+        <option value="cellular">4G / 5G 移动蜂窝或手机热点</option>
+        <option value="softrouter">OpenWrt 软路由 / 旁路由网关</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="diag-symptom" class="block text-xs font-medium text-slate-300 mb-1.5">6. 当前故障表现</label>
+      <select id="diag-symptom" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 focus:border-sky-400 focus:outline-none">
+        <option value="high-ping">Ping 延迟持续偏高或晚高峰暴涨</option>
+        <option value="packet-loss">网速正常但频繁丢包、瞬移回弹</option>
+        <option value="jitter">延迟忽高忽低（剧烈抖动卡顿）</option>
+        <option value="disconnect">局内频繁掉线或重连超时</option>
+        <option value="login-fail">国际服无法登录 / 连接服务器失败</option>
+        <option value="nat-strict">主机 NAT 严格 / 无法加入好友房间</option>
+        <option value="slow-update">Steam / 游戏客户端更新下载极慢</option>
+      </select>
+    </div>
+
+    <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center gap-3 pt-1">
+      <button
+        type="submit"
+        class="px-5 py-2.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-sm transition-colors cursor-pointer"
+      >
+        生成排查方案与验证命令
+      </button>
+      <span class="text-xs text-slate-400">全部逻辑在浏览器本地执行，不上传您的个人 IP 或设备信息。</span>
+    </div>
+  </form>
+
+  <!-- Diagnostic Output Panel -->
+  <div id="diag-output" class="mt-6 pt-6 border-t border-slate-800 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 id="diag-result-title" class="text-base font-bold text-sky-300">规则诊断结果（默认示例）</h3>
+      <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-400">
+        RULE ENGINE OUTPUT · NOT LIVE ICMP
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-4">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-amber-300 mb-2">高概率成因定位</h4>
+        <ul id="diag-causes" class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc pl-4"></ul>
+      </div>
+
+      <div class="rounded-lg bg-slate-950/75 border border-slate-800 p-4">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-emerald-300 mb-2">建议排查与修复步骤</h4>
+        <ol id="diag-steps" class="text-xs sm:text-sm text-slate-300 space-y-2 list-decimal pl-4"></ol>
+      </div>
+    </div>
+
+    <div class="rounded-lg bg-[#040811] border border-slate-800 p-4">
+      <h4 class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2">本机命令行自检参考（替代浏览器不可测的 ICMP/路由）</h4>
+      <pre id="diag-commands" class="text-xs font-mono text-teal-300 overflow-x-auto whitespace-pre-wrap"></pre>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 pt-1" id="diag-links"></div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('diag-form');
+  const titleEl = document.getElementById('diag-result-title');
+  const causesEl = document.getElementById('diag-causes');
+  const stepsEl = document.getElementById('diag-steps');
+  const cmdsEl = document.getElementById('diag-commands');
+  const linksEl = document.getElementById('diag-links');
+
+  function runDiagnosis() {
+    const platform = (document.getElementById('diag-platform') as HTMLSelectElement)?.value || 'pc-windows';
+    const game = (document.getElementById('diag-game') as HTMLInputElement)?.value.trim() || '目标游戏';
+    const region = (document.getElementById('diag-region') as HTMLSelectElement)?.value || 'cn-jp';
+    const isp = (document.getElementById('diag-isp') as HTMLSelectElement)?.value || 'ct';
+    const conn = (document.getElementById('diag-conn') as HTMLSelectElement)?.value || 'ethernet';
+    const symptom = (document.getElementById('diag-symptom') as HTMLSelectElement)?.value || 'high-ping';
+
+    const causes: string[] = [];
+    const steps: string[] = [];
+    const links: { label: string; href: string }[] = [
+      { label: '测试方法论与对照实验规范', href: '/diagnostics/before-after-accelerator-testing/' },
+    ];
+
+    // Connection layer rules
+    if (conn === 'wifi-24g' || conn === 'wifi-5g') {
+      causes.push('无线 Wi-Fi 同频干扰、穿墙衰减或路由器空口竞争极易制造隐性 Jitter（抖动）与 1%–5% 随机丢包。');
+      steps.push('优先临时拉网线直连主路由测试 10 分钟，对比延迟曲线，先剥离无线本地段干扰。');
+      links.push({ label: 'Wi-Fi 与有线网络差异解析', href: '/network-tech/wifi-vs-ethernet-gaming/' });
+    } else if (conn === 'cellular') {
+      causes.push('移动蜂窝基站切换、上行调度波动及运营商 NAT 严格（多为对称型 CGNAT）会导致断线或高抖动。');
+      steps.push('锁定信号稳定的 5G/4G 频段并关闭手机后台云同步，避免在高速移动或弱信号室内进行竞技联机。');
+    } else if (conn === 'softrouter') {
+      causes.push('软路由透明代理若开启 Fake-IP 或默认走不支持 FullCone UDP 的节点，容易破坏游戏 P2P 与反作弊通信。');
+      steps.push('先将测试设备网关切回直连或白名单排除，确认是软路由规则/节点引起还是宽带本身问题。');
+      links.push({ label: 'OpenWrt 客户端与软路由配置', href: '/clients/openwrt/' });
+    }
+
+    // ISP & Region rules
+    if (isp === 'ct' && (region === 'cn-jp' || region === 'cn-us-eu' || region === 'cn-sea')) {
+      causes.push('中国电信普通 163 骨干网在晚高峰（20:00–23:00）国际出口负载较高，连接日/新/美服常出现路由绕道与出口拥堵丢包。');
+      steps.push('分别在白天（14:00）与晚高峰（21:00）对网关及目标区服做路由追踪，观察是否在骨干网出国跳点开始出现高延迟或丢包。');
+      links.push({ label: '三大运营商海外路由差异', href: '/regions/isp-overseas-routing-differences/' });
+    } else if (isp === 'cmcc') {
+      causes.push('移动宽带出口常经香港/新加坡中转且部分省网存在 CGNAT 或跨网绕路，直连日韩/美服时路由路径不稳定。');
+      steps.push('使用 Traceroute 检查是否绕经欧美再回亚洲机房，确认绕路时再评估专用游戏加速器路由优化。');
+    } else if (isp === 'campus') {
+      causes.push('校园网/共享宽带存在出口 NAT 严格、防火墙限流 UDP 端口及高峰期带宽抢占问题。');
+      steps.push('检查局域网网关 Ping 是否已高于 10ms；如内网已拥堵，任何外部加速器均无法修复本地拥堵。');
+    }
+
+    if (region === 'cn-us-eu') {
+      causes.push('物理光缆距离决定中国大陆至美西 RTT 理论下限约 130–160ms、至欧洲约 150–200ms，软件无法突破光速限制。');
+      steps.push('将目标预期设定为“稳定无丢包、降低 P95 抖动”，切勿轻信宣称可将美服降至 30ms 的虚假宣传。');
+    }
+
+    // Symptom-specific rules
+    if (symptom === 'high-ping') {
+      causes.push('除跨境绕路外，本机后台上传（网盘/BT/系统更新）引发的 Bufferbloat 缓冲膨胀也会让 Ping 飙升。');
+      steps.push('关闭所有下载与云同步软件，先测试 Ping 本地路由器网关（应稳定 < 2ms），再测目标游戏区服。');
+      links.push({ label: '游戏 Ping 突然变高排查', href: '/troubleshooting/sudden-ping-spike-fix/' });
+    } else if (symptom === 'packet-loss') {
+      causes.push('网速测速走多连接 TCP，而游戏多走实时 UDP；出口拥堵、网线老化或光猫过热都会造成“带宽满速但游戏丢包”。');
+      steps.push('持续发送 100 次以上探测包检查网关丢包与外网丢包分段，排查路由器/光猫散热与网线水晶头。');
+      links.push({ label: '网速正常但游戏丢包怎么办', href: '/troubleshooting/packet-loss-with-normal-speed/' });
+    } else if (symptom === 'jitter') {
+      causes.push('网络抖动（Jitter > 15ms）往往比恒定 80ms Ping 更致命，多由 Wi-Fi 干扰、路由负载波动或同网设备看 4K 视频抢占造成。');
+      steps.push('在路由器开启 QoS / SQM（如 CAKE/fq_codel）限制单设备满载上传，并优先切换有线连接。');
+      links.push({ label: 'Jitter 抖动对游戏的影响', href: '/diagnostics/jitter-impact-on-gaming/' });
+    } else if (symptom === 'disconnect') {
+      causes.push('频繁掉线常与 PPPoE 租约重拨、网卡节能休眠（EEE）、NAT 会话老化或劣质中转节点瞬断有关。');
+      steps.push('查看光猫/路由器系统日志核对是否存在断网重拨记录；Windows 端关闭网卡属性中的“节能以太网”与“允许计算机关闭此设备以节约电源”。');
+      links.push({ label: '游戏频繁断线检查步骤', href: '/troubleshooting/frequent-disconnection-check/' });
+    } else if (symptom === 'login-fail') {
+      causes.push('国际服认证服务器域名解析超时、本地 DNS 污染、Hosts 残留或防火墙阻断登录端口。');
+      steps.push('刷新本地 DNS 缓存并切换稳定公共 DNS 复测登录，排查系统代理残留与安全软件拦截记录。');
+      links.push({ label: '国际服无法登录排查', href: '/troubleshooting/global-server-login-failed/' });
+    } else if (symptom === 'nat-strict') {
+      causes.push('光猫路由模式 + 二级无线路由器造成的“双层 NAT”，或运营商分配内网 IP（CGNAT）导致主机出现 NAT Type 3 / D / 严格。');
+      steps.push('优先联系运营商将光猫改桥接由主路由器拨号，在主路由开启 UPnP 并为主机分配静态内网 IP。');
+      links.push({ label: 'NAT 类型对主机游戏的影响', href: '/network-tech/nat-type-console-gaming/' });
+    } else if (symptom === 'slow-update') {
+      causes.push('游戏补丁下载慢主要取决于 CDN 节点调度、本地 DNS 匹配准确度及硬盘随机写入速度，与游戏内联机延迟机制不同。');
+      steps.push('在 Steam/平台设置中更换就近下载区域并清理下载缓存，检查下载时磁盘占用是否已达 100%。');
+      links.push({ label: 'Steam 下载速度与游戏延迟区别', href: '/platforms/steam-download-vs-ping/' });
+    }
+
+    // Platform specific
+    if (platform.startsWith('console-')) {
+      steps.push('主机端建议统一采用有线网线连接主路由，并在主机网络测试页记录 NAT 类型与上下行吞吐，再决定是否引入硬件加速盒或软路由分流。');
+      links.push({ label: '主机游戏网络优化专题', href: '/accelerators/console/' });
+    }
+
+    // Always add accelerator decision step
+    steps.push('确认本地网关无丢包且故障出在跨境路由段后，再按同一时段执行游戏加速器开启前后的 P50/P95/丢包对比测试，切勿盲目大额年付。');
+    links.push({ label: '游戏加速器应该怎么选', href: '/accelerators/how-to-choose-game-accelerator/' });
+
+    const cmdText =
+      platform === 'macos'
+        ? `# 1. 检查本地路由器网关稳定性（把 192.168.1.1 换成你的路由器 IP）\nping -c 50 192.168.1.1\n\n# 2. 路由追踪（查看在哪一跳开始高延迟或丢包）\ntraceroute -n <目标游戏服务器或地区测试IP>\n\n# 3. 刷新 macOS DNS 缓存\nsudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder`
+        : `# 1. Windows 本地网关连续 50 次延迟与丢包排查（替换为你实际的默认网关）\nping 192.168.1.1 -n 50\n\n# 2. 路由追踪定位运营商出口与绕路跳点\ntracert -d <目标游戏服务器IP>\n\n# 3. 综合丢包路径定位（需等待约 1-3 分钟）\npathping -n <目标游戏服务器IP>\n\n# 4. 清理本机 DNS 缓存\nipconfig /flushdns`;
+
+    if (titleEl) titleEl.textContent = `规则诊断建议：${game}`;
+    if (causesEl) causesEl.innerHTML = causes.map((c) => `<li>${c}</li>`).join('');
+    if (stepsEl) stepsEl.innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
+    if (cmdsEl) cmdsEl.textContent = cmdText;
+    if (linksEl) {
+      linksEl.innerHTML = links
+        .map(
+          (l) =>
+            `<a href="${l.href}" class="inline-flex items-center px-3 py-1.5 rounded-md text-xs font-medium bg-slate-900 hover:bg-slate-800 text-sky-300 border border-slate-700 transition-colors">${l.label} →</a>`
+        )
+        .join('');
+    }
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    runDiagnosis();
+  });
+
+  // Initial render
+  runDiagnosis();
+</script>

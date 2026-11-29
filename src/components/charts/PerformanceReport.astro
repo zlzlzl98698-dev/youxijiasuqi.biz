@@ -1,0 +1,155 @@
+---
+import StatusBadge from '../ui/StatusBadge.astro';
+
+export interface SpeedRow {
+  region: string;
+  latency: string;
+  download: string;
+}
+
+export interface Props {
+  brandName: string;
+  accentColor?: string;
+  reportType: 'game-accelerator' | 'cross-border-snapshot';
+  dataStatus: string;
+  testedAt?: string;
+  toolFamily?: string;
+  protocolDisplayed?: string;
+  image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  vendorRows?: SpeedRow[];
+  vendorCondition?: string;
+  limitations?: string[];
+  gameTestNote?: string;
+}
+
+const {
+  brandName,
+  accentColor = '#38BDF8',
+  reportType,
+  dataStatus,
+  testedAt,
+  toolFamily,
+  protocolDisplayed,
+  image,
+  imageWidth = 1122,
+  imageHeight = 1402,
+  vendorRows = [],
+  vendorCondition,
+  limitations = [],
+  gameTestNote,
+} = Astro.props;
+---
+
+<section class="obs-panel p-4 sm:p-5" style={`border-left: 3px solid ${accentColor};`}>
+  <div class="flex flex-wrap items-start justify-between gap-3 pb-3 mb-4 border-b border-slate-800">
+    <div>
+      <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+        {reportType === 'game-accelerator' ? 'Game Performance Monitoring Report' : 'Cross-Border Node Speedtest Evidence'}
+      </div>
+      <h3 class="text-base font-bold text-slate-100 mt-0.5">
+        {brandName} — {reportType === 'game-accelerator' ? '受控游戏加速对照测试报告' : '跨境代理节点实测快照'}
+      </h3>
+    </div>
+    <StatusBadge status={dataStatus} />
+  </div>
+
+  {reportType === 'game-accelerator' ? (
+    <div class="space-y-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {[
+          { label: 'Ping 中位数 (P50)', val: 'Not Tested' },
+          { label: 'P95 尾延迟', val: 'Not Tested' },
+          { label: 'Jitter 抖动', val: 'Not Tested' },
+          { label: 'Packet Loss 丢包率', val: 'Not Tested' },
+        ].map((metric) => (
+          <div class="rounded-lg bg-slate-950/70 border border-slate-800/90 p-3">
+            <div class="text-[11px] text-slate-400">{metric.label}</div>
+            <div class="mt-1 font-mono text-sm font-semibold text-slate-500">{metric.val}</div>
+          </div>
+        ))}
+      </div>
+      <div class="rounded-lg bg-amber-500/5 border border-amber-500/25 p-3.5 text-xs text-slate-300 leading-relaxed">
+        <strong class="text-amber-300">实测边界声明：</strong>
+        {gameTestNote || '尚未对本产品完成同设备、同运营商、同游戏服务器的加速前后对照采样。下载带宽测速或线路宣传不得替代真实游戏 Ping、抖动与丢包结论。'}
+      </div>
+    </div>
+  ) : (
+    <div class="space-y-4">
+      <!-- Metadata grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+        <div class="rounded-md bg-slate-950/70 border border-slate-800 p-2.5">
+          <span class="text-slate-500 block font-mono text-[10px]">TESTED AT</span>
+          <span class="text-slate-200 font-mono">{testedAt || '未记录独立截图'}</span>
+        </div>
+        <div class="rounded-md bg-slate-950/70 border border-slate-800 p-2.5">
+          <span class="text-slate-500 block font-mono text-[10px]">PROTOCOL DISPLAYED</span>
+          <span class="text-slate-200 font-mono">{protocolDisplayed || 'Pending Verification'}</span>
+        </div>
+        <div class="rounded-md bg-slate-950/70 border border-slate-800 p-2.5">
+          <span class="text-slate-500 block font-mono text-[10px]">TOOL & BACKEND</span>
+          <span class="text-slate-200 font-mono">{toolFamily || '—'}</span>
+        </div>
+      </div>
+
+      {image ? (
+        <figure class="space-y-2">
+          <div class="rounded-lg overflow-hidden border border-slate-800 bg-slate-950">
+            <img
+              src={image}
+              alt={`${brandName} 2026-08-11 节点测速截图，包含节点地区、协议、延迟和速度结果。`}
+              width={imageWidth}
+              height={imageHeight}
+              loading="lazy"
+              class="w-full h-auto max-h-[680px] object-contain mx-auto"
+            />
+          </div>
+          <figcaption class="text-xs text-slate-400 leading-relaxed">
+            测试时间：{testedAt}。本图记录当次测试环境下的跨境代理节点延迟与吞吐结果（原始 PNG 未裁剪未改写数值），仅代表该时间点和测试线路，不代表长期表现、AI/流媒体解锁或游戏加速效果。
+          </figcaption>
+        </figure>
+      ) : (
+        <div class="rounded-lg border border-dashed border-slate-700 bg-slate-950/50 p-4 text-xs text-slate-400">
+          2026-08-11 实测资料包未收录 <strong class="text-slate-200">{brandName}</strong> 的独立测速截图（状态：Not Tested）。本站绝不虚构截图或延迟数据。
+        </div>
+      )}
+
+      {vendorRows.length > 0 && (
+        <div class="pt-2">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-300">原始清单文字记录参考（非晚高峰文本记录，非本站独立受控游戏实测）</span>
+            <StatusBadge status="Historical Data" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400 font-mono">
+                  <th class="py-2 px-3">地区</th>
+                  <th class="py-2 px-3">原文标注延迟</th>
+                  <th class="py-2 px-3">原文标注下载</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/60 font-mono">
+                {vendorRows.map((row) => (
+                  <tr>
+                    <td class="py-2 px-3 text-slate-200 font-sans">{row.region}</td>
+                    <td class="py-2 px-3 text-sky-300">{row.latency}</td>
+                    <td class="py-2 px-3 text-teal-300">{row.download}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {vendorCondition && <p class="text-[11px] text-slate-500 mt-1.5">{vendorCondition}</p>}
+        </div>
+      )}
+
+      {limitations.length > 0 && (
+        <ul class="text-[11px] text-slate-400 space-y-1 pt-2 border-t border-slate-800/80 list-disc pl-4">
+          {limitations.map((lim) => <li>{lim}</li>)}
+        </ul>
+      )}
+    </div>
+  )}
+</section>

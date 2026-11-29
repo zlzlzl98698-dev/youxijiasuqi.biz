@@ -1,0 +1,69 @@
+---
+import StatusBadge from '../ui/StatusBadge.astro';
+
+export interface MatrixEntry {
+  service: string;
+  status: string;
+  detail: string;
+}
+
+export interface Props {
+  brandName: string;
+  dataStatus: string;
+  note: string;
+  ai: MatrixEntry[];
+  media: MatrixEntry[];
+}
+
+const { brandName, dataStatus, note, ai, media } = Astro.props;
+---
+
+<section class="obs-panel p-4 sm:p-5">
+  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+    <div>
+      <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Service Availability Matrix</div>
+      <h3 class="text-base font-bold text-slate-100">{brandName} — AI 与流媒体可用性矩阵</h3>
+    </div>
+    <StatusBadge status={dataStatus} />
+  </div>
+
+  <p class="text-xs text-slate-400 mb-4 leading-relaxed">{note}</p>
+
+  <div class="space-y-5">
+    <!-- AI Services -->
+    <div>
+      <h4 class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2.5">AI 生产力服务（ChatGPT / Claude / Gemini）</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        {ai.map((item) => (
+          <div class="rounded-lg bg-slate-950/75 border border-slate-800/90 p-3 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-slate-100">{item.service}</span>
+              <StatusBadge status={item.status} />
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Streaming Media -->
+    <div>
+      <h4 class="text-xs font-mono uppercase tracking-wider text-teal-400 mb-2.5">海外流媒体服务</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        {media.map((item) => (
+          <div class="rounded-lg bg-slate-950/75 border border-slate-800/90 p-3 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-slate-100">{item.service}</span>
+              <StatusBadge status={item.status} />
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-500">
+    注意：流媒体与 AI 解锁仅反映 IP 地区归属与平台风控策略，与游戏服务器的 UDP 丢包率、抖动及延迟表现无直接因果关系。
+  </div>
+</section>

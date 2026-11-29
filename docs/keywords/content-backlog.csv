@@ -1,0 +1,6 @@
+﻿任务ID,目标关键词,规划URL,所属一级专题,前置条件,优先级,状态
+BL-001,Steam 热门射击游戏亚服延迟对照实测,/diagnostics/quality-reports/,05 网络测速与诊断,需完成同运营商同设备20字段受控实测采样,P0,待实测
+BL-002,主机加速器硬件盒 NAT 改善对照测试,/accelerators/console/,01 游戏加速器推荐,需实测 PS5/Switch 在桥接与双层 NAT 下结果,P1,待实测
+BL-003,Firefly 与云界线推广链接冲突人工核实,/network-services/risks/,10 网络服务品牌库与风险,需运营方确认唯一有效推广代码,P0,待核实
+BL-004,宇宙云/浪网/边缘节点最新官网套餐复核,/network-services/cross-border/,10 网络服务品牌库与风险,需补齐当期套餐截图并校验历史价格变动,P1,待核实
+BL-005,接入 GSC 与 Bing Webmaster 真实搜索词发现,/docs/keywords/keyword-master.csv,全站持续发现,上线部署并完成站长工具验证后接入,P1,待上线

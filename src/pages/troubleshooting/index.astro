@@ -1,0 +1,23 @@
+---
+import SectionHubLayout from '../../layouts/SectionHubLayout.astro';
+import { getNavSection } from '../../data/navigation';
+import { getSectionArticles, getPillarEntry } from '../../utils/content';
+
+const section = getNavSection('troubleshooting')!;
+const articles = await getSectionArticles('troubleshooting');
+const pillar = await getPillarEntry('troubleshooting');
+---
+
+<SectionHubLayout section={section} articles={articles} pillar={pillar}>
+  <div class="obs-panel p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-sky-500/30">
+    <div>
+      <h2 class="text-base font-bold text-slate-100">不确定故障源在本地还是运营商？先用规则引擎生成命令行自检方案</h2>
+      <p class="text-xs text-slate-400 mt-1">
+        所有故障页均严格遵循“现象 → 可能原因 → 检查步骤 → 处理方法 → 结果验证 → FAQ”标准排错框架。
+      </p>
+    </div>
+    <a href="/diagnostics/" class="shrink-0 px-4 py-2 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs">
+      启动规则网络自查 →
+    </a>
+  </div>
+</SectionHubLayout>

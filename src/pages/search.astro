@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/seo/Breadcrumb.astro';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '全站搜索（Pagefind）', href: '/search/' },
+];
+---
+
+<BaseLayout
+  title="全站搜索 — 检索教程、游戏加速器、客户端与 32 家品牌档案"
+  description="基于 Pagefind 静态全文索引，即时检索 youxijiasuqi.biz 全站游戏网络诊断指南、线路科普、24 款客户端与 32 家网络服务品牌档案。"
+  noindex={true}
+  pagefindIgnore={true}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <Breadcrumb items={breadcrumbs} />
+    <section class="obs-panel p-6 sm:p-8 space-y-4">
+      <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400">Pagefind Static Full-Text Search</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-50">全站快速检索</h1>
+      <p class="text-xs sm:text-sm text-slate-400">
+        支持中文分词检索，可搜索“光速云”“NAT 类型”“丢包”“Clash Verge Rev”“IEPL”“日服延迟”等任意关键词。
+      </p>
+      <div id="pagefind-search" class="pt-2"></div>
+      <noscript>
+        <p class="text-xs text-amber-300 mt-3">请启用 JavaScript 使用交互搜索，或直接浏览 <a href="/sitemap/" class="underline">HTML 网站地图</a>。</p>
+      </noscript>
+    </section>
+  </div>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <style is:global>
+    :root {
+      --pagefind-ui-scale: 0.92;
+      --pagefind-ui-primary: #38bdf8;
+      --pagefind-ui-text: #e2e8f0;
+      --pagefind-ui-background: #070d19;
+      --pagefind-ui-border: #1e293b;
+      --pagefind-ui-tag: #0f172a;
+      --pagefind-ui-border-width: 1px;
+      --pagefind-ui-border-radius: 8px;
+      --pagefind-ui-font: inherit;
+    }
+    .pagefind-ui__result-link { color: #38bdf8 !important; }
+    .pagefind-ui__search-input { color: #f8fafc !important; }
+  </style>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof PagefindUI !== 'undefined') {
+        const ui = new PagefindUI({
+          element: '#pagefind-search',
+          showSubResults: true,
+          translations: {
+            placeholder: '输入关键词搜索全站内容（如：光速云、PS5 NAT、丢包、Clash）...',
+            zero_results: '未找到与“[SEARCH_TERM]”相关的页面，请尝试更简短的关键词。',
+            many_results: '共找到 [COUNT] 条相关结果（关键词：[SEARCH_TERM]）',
+            one_result: '找到 1 条相关结果（关键词：[SEARCH_TERM]）',
+          },
+        });
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('q');
+        if (q) ui.triggerSearch(q);
+      }
+    });
+  </script>
+</BaseLayout>

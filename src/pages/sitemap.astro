@@ -1,0 +1,136 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/seo/Breadcrumb.astro';
+import { NAV_SECTIONS } from '../data/navigation';
+import { getArticleSlug } from '../utils/content';
+import clientsData from '../data/clients.json';
+import brandsData from '../data/brands.json';
+import { BRAND_COMPARISONS } from '../data/brand-comparisons';
+
+const allArticles = await getCollection('articles');
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: 'HTML 网站地图', href: '/sitemap/' },
+];
+
+const govPages = [
+  { name: '测试方法与证据分级说明', href: '/methodology/' },
+  { name: '商业推广与利益披露声明', href: '/affiliate-disclosure/' },
+  { name: '关于我们', href: '/about/' },
+  { name: '联系方式与勘误反馈', href: '/contact/' },
+  { name: '隐私政策', href: '/privacy/' },
+  { name: '服务条款', href: '/terms/' },
+];
+---
+
+<BaseLayout
+  title="HTML 网站地图 — 全站 10 大专题、文章、客户端与品牌索引"
+  description="youxijiasuqi.biz 完整 HTML 网站地图，收录全部一级专题、二级栏目、三级技术文章、24 款客户端档案与 32 家跨境网络服务品牌页面。"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <Breadcrumb items={breadcrumbs} />
+    <section class="obs-panel p-6 sm:p-8 space-y-2">
+      <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400">HTML Sitemap · Consistent with sitemap-index.xml</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-50">HTML 网站地图</h1>
+      <p class="text-xs sm:text-sm text-slate-400">
+        本页所有链接均为真实可访问的静态 HTML 页面，并与 XML 网站地图（<a href="/sitemap-index.xml" class="text-sky-400 underline">/sitemap-index.xml</a>）及 <a href="/robots.txt" class="text-sky-400 underline">/robots.txt</a> 保持一致。
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {NAV_SECTIONS.map((sec) => {
+        const secArts = allArticles.filter((a) => a.data.section === sec.slug);
+        return (
+          <section class="obs-panel p-5 space-y-3">
+            <h2 class="text-base font-bold text-slate-100 border-b border-slate-800 pb-2">
+              <a href={sec.href} class="hover:text-sky-300">
+                <span class="font-mono text-sky-400 mr-1.5">{sec.number}</span>{sec.title}
+              </a>
+            </h2>
+            <div>
+              <div class="text-[11px] font-mono text-slate-500 mb-1.5">二级专题（{sec.subcategories.length}）</div>
+              <ul class="grid grid-cols-2 gap-1.5 text-xs text-slate-300">
+                {sec.subcategories.map((sub) => (
+                  <li>
+                    <a href={`${sec.href}${sub.slug}/`} class="hover:text-sky-300">{sub.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {secArts.length > 0 && (
+              <div class="pt-2 border-t border-slate-800/70">
+                <div class="text-[11px] font-mono text-slate-500 mb-1.5">三级深度文章（{secArts.length}）</div>
+                <ul class="space-y-1 text-xs text-slate-400">
+                  {secArts.map((a) => (
+                    <li>
+                      <a href={`/${sec.slug}/${getArticleSlug(a)}/`} class="hover:text-sky-300">{a.data.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {sec.slug === 'clients' && (
+              <div class="pt-2 border-t border-slate-800/70">
+                <div class="text-[11px] font-mono text-slate-500 mb-1.5">独立客户端档案（{clientsData.length}）</div>
+                <ul class="grid grid-cols-2 gap-1 text-xs text-slate-400">
+                  {clientsData.map((c) => (
+                    <li><a href={`/clients/${c.slug}/`} class="hover:text-sky-300">{c.name}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {sec.slug === 'network-services' && (
+              <div class="pt-2 border-t border-slate-800/70">
+                <div class="text-[11px] font-mono text-slate-500 mb-1.5">跨境网络服务独立品牌（{brandsData.length}）</div>
+                <ul class="grid grid-cols-2 sm:grid-cols-3 gap-1 text-xs text-slate-400">
+                  {brandsData.map((b) => (
+                    <li><a href={`/network-services/${b.slug}/`} class="hover:text-sky-300">{b.name}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+        );
+      })}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <section class="obs-panel p-5 space-y-3">
+        <h2 class="text-base font-bold text-slate-100 border-b border-slate-800 pb-2">
+          <a href="/reviews/" class="hover:text-sky-300">品牌独立深度评测库（{brandsData.length} 家）</a>
+        </h2>
+        <ul class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs text-slate-300">
+          {brandsData.map((b) => (
+            <li><a href={`/reviews/${b.slug}/`} class="hover:text-sky-300">{b.name}评测</a></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="obs-panel p-5 space-y-3">
+        <h2 class="text-base font-bold text-slate-100 border-b border-slate-800 pb-2">
+          <a href="/compare/" class="hover:text-sky-300">品牌横向对比中心（{BRAND_COMPARISONS.length} 篇）</a>
+        </h2>
+        <ul class="space-y-1.5 text-xs text-slate-300">
+          {BRAND_COMPARISONS.map((c) => (
+            <li><a href={`/compare/${c.slug}/`} class="hover:text-sky-300">{c.title}</a></li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <section class="obs-panel p-5 space-y-2">
+      <h2 class="text-base font-bold text-slate-100">平台治理与合规说明页面</h2>
+      <div class="flex flex-wrap gap-3 text-xs">
+        <a href="/" class="text-sky-400 hover:underline">首页</a>
+        {govPages.map((p) => (
+          <a href={p.href} class="text-sky-400 hover:underline">{p.name}</a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

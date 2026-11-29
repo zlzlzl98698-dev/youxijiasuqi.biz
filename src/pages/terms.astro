@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/seo/Breadcrumb.astro';
+
+const breadcrumbs = [{ name: '首页', href: '/' }, { name: '服务条款', href: '/terms/' }];
+---
+
+<BaseLayout
+  title="服务条款与免责声明 — youxijiasuqi.biz"
+  description="youxijiasuqi.biz 网站使用条款、信息参考边界、合规使用声明与第三方服务免责说明。"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <Breadcrumb items={breadcrumbs} />
+    <article class="obs-panel p-6 sm:p-8 obs-prose">
+      <h1>服务条款与免责声明</h1>
+      <p>最近更新日期：2026-11-29</p>
+      <h2>1. 信息仅供参考</h2>
+      <p>本站发布的网络优化教程、线路技术科普、套餐价格档案与实测快照仅供学习研究与购买前信息核对参考。网络服务价格、节点在线状态与解锁情况可能随时变动，请以各服务商官方实时结算页及您本人实测结果为准。</p>
+      <h2>2. 非第三方官方主体</h2>
+      <p>本站不运营任何游戏加速器或跨境网络节点服务，不代表任何被评测品牌，亦不对第三方服务的可用性、退款政策、隐私安全或服务延续性作出担保或承诺。</p>
+      <h2>3. 合规使用</h2>
+      <p>用户在使用各类网络诊断工具、代理客户端与游戏联机优化软件时，须严格遵守所在国家与地区的法律法规及各游戏平台的《用户协议》。</p>
+      <h2>4. 数据状态标识说明</h2>
+      <p>本站采用六级数据标签公开每条信息的采集来源：<code>Measured Data</code> 表示保留有原始截图/日志证据的实测记录，<code>Vendor Data</code> 为品牌方公开说明，<code>Historical Data</code> 代表早期尚未复测的档案，<code>Not Tested</code> 表示尚未完成受控实验，<code>Pending Verification</code> 与 <code>Conflict</code> 用于提示待补充及存在前后矛盾的字段。读者做出消费决策前须自行承担最终核对责任。</p>
+      <h2>5. 知识产权与技术引用声明</h2>
+      <p>本站原创结构化对比表格、排错诊断逻辑、实操教程及图表设计归 youxijiasuqi.biz 所有；引用的开源客户端项目名、各游戏及平台商标归各自权利人所有。若涉及版权或勘误争议，请通过 <a href="/contact/">勘误与联系页面</a> 联系处理。</p>
+    </article>
+  </div>
+</BaseLayout>

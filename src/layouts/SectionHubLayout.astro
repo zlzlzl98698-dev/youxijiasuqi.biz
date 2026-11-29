@@ -1,0 +1,158 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/seo/Breadcrumb.astro';
+import StatusBadge from '../components/ui/StatusBadge.astro';
+import PillarGuideBody from '../components/sections/PillarGuideBody.astro';
+import FAQAccordion from '../components/ui/FAQAccordion.astro';
+import type { NavSection } from '../data/navigation';
+import type { FAQItem } from '../components/seo/SEOHead.astro';
+
+export interface ArticleCardItem {
+  title: string;
+  description: string;
+  href: string;
+  primaryKeyword: string;
+  dataStatus: string;
+  updatedAt: string;
+}
+
+export interface Props {
+  section: NavSection;
+  articles: ArticleCardItem[];
+  pillar?: CollectionEntry<'pillars'>;
+  faq?: FAQItem[];
+}
+
+const { section, articles, pillar, faq = [] } = Astro.props;
+
+const effectiveTitle = pillar ? pillar.data.seoTitle : `${section.title} — 专题中心与深度指南`;
+const effectiveDesc = pillar ? pillar.data.seoDescription : section.description;
+const effectiveH1 = pillar ? pillar.data.h1 : section.title;
+const effectiveFaq = pillar ? pillar.data.faq : faq;
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: section.title, href: section.href },
+];
+
+const itemList = [
+  ...section.subcategories.map((s) => ({ name: s.title, url: `${section.href}${s.slug}/` })),
+  ...articles.map((a) => ({ name: a.title, url: a.href })),
+];
+---
+
+<BaseLayout
+  title={effectiveTitle}
+  description={effectiveDesc}
+  pageType="collection"
+  modifiedTime={pillar?.data.updatedAt || '2026-11-29'}
+  breadcrumbs={breadcrumbs}
+  itemList={itemList}
+  faq={effectiveFaq}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <Breadcrumb items={breadcrumbs} />
+
+    <!-- Upgraded Answer-First Pillar Hero -->
+    <section class="obs-panel obs-grid p-6 sm:p-8 space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-mono text-xs px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">
+          PILLAR {section.number}
+        </span>
+        <StatusBadge status={section.contentSystem} />
+        {pillar && (
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-teal-300">
+            {pillar.data.pageLogicType}
+          </span>
+        )}
+        <span class="text-xs font-mono text-slate-400">主关键词：{pillar?.data.primaryKeyword || section.primaryKeyword}</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-50 tracking-tight leading-snug">{effectiveH1}</h1>
+      <p class="text-sm sm:text-base text-slate-300 max-w-4xl leading-relaxed">{effectiveDesc}</p>
+
+      {pillar && (
+        <div class="rounded-lg bg-sky-500/8 border border-sky-500/30 p-4 space-y-1.5">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400">Answer-First · 核心直接结论</div>
+          <p class="text-sm text-slate-100 leading-relaxed font-medium">{pillar.data.directAnswer}</p>
+        </div>
+      )}
+    </section>
+
+    <!-- Slot for section-specific interactive tool / table / topology -->
+    <slot />
+
+    <!-- Deep Pillar Editorial Content + TOC + Next Steps + FAQ -->
+    {pillar && <PillarGuideBody pillar={pillar} />}
+
+    <!-- Level-2 Subcategories Matrix -->
+    <section id="subcategories" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-100">{section.title} · 二级专题栏目（{section.subcategories.length}）</h2>
+        <span class="text-xs font-mono text-slate-500">LEVEL-2 CLUSTER</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {section.subcategories.map((sub) => (
+          <a
+            href={`${section.href}${sub.slug}/`}
+            class="obs-panel obs-panel-hover p-4 sm:p-5 flex flex-col justify-between gap-3 group"
+          >
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-slate-100 group-hover:text-sky-300 transition-colors">
+                  {sub.title}
+                </h3>
+                {sub.badge && (
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                    {sub.badge}
+                  </span>
+                )}
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">{sub.description}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[11px] font-mono">
+              <span class="text-slate-500">{sub.primaryKeyword}</span>
+              <span class="text-sky-400">进入专题 →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Level-3 Deep Articles Matrix -->
+    {articles.length > 0 && (
+      <section id="deep-articles" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-100">本专题配套三级文章（{articles.length}）</h2>
+          <span class="text-xs font-mono text-slate-500">LEVEL-3 CLUSTER</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {articles.map((art) => (
+            <a
+              href={art.href}
+              class="obs-panel obs-panel-hover p-5 flex flex-col justify-between gap-3 group"
+            >
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <StatusBadge status={art.dataStatus} />
+                  <span class="text-[11px] font-mono text-slate-500">{art.updatedAt}</span>
+                </div>
+                <h3 class="text-base font-bold text-slate-100 group-hover:text-sky-300 transition-colors">
+                  {art.title}
+                </h3>
+                <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">{art.description}</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs">
+                <span class="font-mono text-[11px] text-slate-500">词簇：{art.primaryKeyword}</span>
+                <span class="font-semibold text-sky-400">阅读全文 →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {!pillar && faq.length > 0 && <FAQAccordion items={faq} />}
+  </div>
+</BaseLayout>

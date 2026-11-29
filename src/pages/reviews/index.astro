@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import StatusBadge from '../../components/ui/StatusBadge.astro';
+import { ALL_BRAND_REVIEWS } from '../../data/brand-reviews';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '品牌独立深度评测库', href: '/reviews/' },
+];
+
+const tierLabels: Record<string, string> = {
+  'flagship-deep': '旗舰深度评测',
+  'multi-tier-audit': '多档结构评测',
+  'historical-audit': '历史档案审计',
+  'evidence-gap-audit': '精评与缺口审计',
+};
+
+const flagship = ALL_BRAND_REVIEWS.filter((r) => r.reviewTier === 'flagship-deep');
+const multiTier = ALL_BRAND_REVIEWS.filter((r) => r.reviewTier === 'multi-tier-audit');
+const historical = ALL_BRAND_REVIEWS.filter((r) => r.reviewTier === 'historical-audit');
+const gapAudit = ALL_BRAND_REVIEWS.filter((r) => r.reviewTier === 'evidence-gap-audit');
+---
+
+<BaseLayout
+  title="32 家跨境网络服务品牌独立深度评测库 — 客观分析、实测证据与风险边界"
+  description="严格区分客观评测（/reviews/）与商业套餐详情（/network-services/）：收录全部 32 家去重品牌的独立深度评测、优缺点、资料冲突审计与同价位替代建议，绝不编造虚假评分。"
+  pageType="collection"
+  modifiedTime="2026-11-29"
+  breadcrumbs={breadcrumbs}
+  itemList={ALL_BRAND_REVIEWS.map((r) => ({ name: `${r.brand.name}深度评测`, url: r.reviewUrl }))}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <Breadcrumb items={breadcrumbs} />
+
+    <section class="obs-panel obs-grid p-6 sm:p-8 space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-mono text-xs px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/35 text-sky-300">
+          INDEPENDENT REVIEWS · 32 家独立评测矩阵
+        </span>
+        <StatusBadge status="review" />
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-50 tracking-tight">
+        跨境网络服务品牌独立深度评测库（全 32 家去重档案）
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 max-w-4xl leading-relaxed">
+        本评测中心与商业详情页（<a href="/network-services/" class="text-sky-400 hover:underline">/network-services/</a>）严格分离：商业页聚焦全档套餐价目、优惠码与注册入口；本页聚焦<strong>独立客观研判、客户端开放边界、冲突透明审计、适合/不适合人群与同价位横评</strong>。商业展示顺序与客观事实绝不混淆，资料不足的品牌绝不注水凑字。
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1 text-xs">
+        <a href="/compare/" data-track-event="comparison_click" class="px-4 py-2 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold transition-colors">
+          前往品牌横向对比中心（6 篇实证横评） →
+        </a>
+        <a href="/network-services/risks/" class="px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 hover:border-rose-400/50 text-slate-200 transition-colors">
+          查看全站冲突与风险审计中心 →
+        </a>
+        <a href="/network-services/game-accelerators/" class="px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 hover:border-emerald-400/50 text-emerald-300 transition-colors">
+          专用游戏加速器独立档案（品类隔离） →
+        </a>
+      </div>
+    </section>
+
+    {[
+      { title: `一、重点品牌旗舰深度评测（${flagship.length} 家）`, desc: '覆盖重点合作品牌光速云及客户端模式/多档套餐代表品牌，均按品牌独特架构独立撰写。', list: flagship },
+      { title: `二、多档套餐品牌独立评测（${multiTier.length} 家）`, desc: '具备 5–10 档完整套餐记录，结合专属端限制、测速原图与冲突字段独立评估。', list: multiTier },
+      { title: `三、历史档案审慎评测（${historical.length} 家）`, desc: '保留 2026-07 历史测试或历史多档报价，严格标注 Historical Data 时效边界。', list: historical },
+      { title: `四、资料稀疏品牌精评与缺口审计（${gapAudit.length} 家）`, desc: '坚持反注水原则：仅留存 1 档参考报价，如实列明全部待核实缺口，不编造体验。', list: gapAudit },
+    ].map((group) => (
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-100">{group.title}</h2>
+          <p class="text-xs text-slate-400 mt-1">{group.desc}</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {group.list.map((rev) => (
+            <article class="obs-panel obs-panel-hover p-5 flex flex-col justify-between gap-4" style={`border-top: 2px solid ${rev.brand.accentColor};`}>
+              <div class="space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="text-base font-bold text-slate-100">
+                      <a href={rev.reviewUrl} data-track-event="review_click" class="hover:text-sky-300">
+                        {rev.brand.name}深度评测
+                      </a>
+                    </h3>
+                    <div class="text-[11px] font-mono text-slate-400 mt-0.5">
+                      {rev.brand.englishName} · {tierLabels[rev.reviewTier]}
+                    </div>
+                  </div>
+                  <StatusBadge status={rev.brand.dataStatus} />
+                </div>
+                <div class="text-[11px] font-mono text-teal-300">{rev.reviewAngle}</div>
+                <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">{rev.executiveVerdict}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 text-xs">
+                <a href={rev.commercialUrl} data-track-event="pricing_view" class="text-slate-400 hover:text-sky-300">
+                  套餐与入口
+                </a>
+                <a href={rev.reviewUrl} data-track-event="review_click" class="font-semibold text-sky-400 hover:text-sky-300">
+                  阅读完整评测 →
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
